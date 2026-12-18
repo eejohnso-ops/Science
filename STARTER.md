@@ -35,9 +35,15 @@ goal + verifier, calibrate, and run the loop.
    leaves the conversation engine alone. The engine is
    `http://localhost:8096/v1`.
 5. **No network from verify.py or the artifact.**
-6. This box has **no numpy/scipy** — Python 3.13 stdlib only (verified).
-   Treat that as a feature: the challenge is real feature engineering
-   and learning, not calling sklearn.
+6. **Stdl-only is a POLICY, not an environment fact.** The box *has*
+   numpy 2.2.4 + scipy 1.15.3 in system python (apt dist-packages); sklearn is
+   absent. (The brief's original "no numpy (verified)" claim was a broken check:
+   `python3 -c "import numpy"` printing nothing means it *succeeded*.) So verify.py
+   must enforce the policy: AST-walk `rank.py`, reject any top-level import whose
+   module is not in `sys.stdlib_module_names` (Python 3.13 ships the authoritative
+   set), and score 0 with a diff line naming the illegal import if violated. The
+   intent stands — a small model writing its own scaling/learning is the point;
+   sklearn-calling is not.
 
 ## Goal 1 — HTRU2 pulsar-candidate ranking
 
@@ -64,11 +70,11 @@ https://figshare.com/articles/dataset/HTRU2/3080389 — verify the CSV has
 17,898 rows, no header, 9 comma-separated fields per row.)
 
 **Artifact:** one file, `rank.py`. Contract: `rank(data_rows, train_rows)`
-— or whatever shape you define in goal.md — returns the candidate rows
+— or whatever shape you define in goal.json — returns the candidate rows
 ordered most-pulsar-like first. The loop edits only this file
-(`target_file = rank.py` in goal.md).
+(`target_file = "rank.py"` in goal.json).
 
-**Verifier design requirements** (you write `goals/pulsar-rank/verify.py`):
+**Verifier design requirements** (you write `goals/pulsar-rank/checks/verify.py`):
 - Deterministic seeded split: visible training portion (artifact may
   train on it, memorize it, whatever) + held-out portion the verifier
   scores on. Share the split function with the artifact the way
@@ -80,8 +86,9 @@ ordered most-pulsar-like first. The loop edits only this file
   random ranking anchors 0.0.
 - `diff_lines()` feedback must point at the *structural* gap (feature
   transforms, scoring rule), not just the number — mimic
-  `~/Projects/csvstats/goals/csvstats-aggregate/verify.py` (the exemplar:
-  11 fixtures, calibrated reference, spec-edge feedback).
+  `~/Projects/csvstats/goals/csvstats/checks/verify.py` (the exemplar:
+  11 fixtures embedded, calibrated reference, spec-edge feedback; its
+  `goal.json` + `seed.md` next to it are the goal-authoring exemplars too).
 - Anti-cheat: no reading the held-out labels from disk. The CSV contains
   labels on every row, so the split cap must be airtight — think it
   through before writing it, then write a test that a memorizer cannot
@@ -91,19 +98,36 @@ ordered most-pulsar-like first. The loop edits only this file
 curve: does the reseed ladder + `best/` archive + diff feedback climb
 PR-AUC across a night? Record what happens either way.
 
-## Run commands
+## Run commands (verified against persist.py's argparse)
 
 ```bash
-# from this project directory, after scaffold + goal + verify + calibration:
-python3 ~/Projects/loop-kit/persist.py goals/pulsar-rank/goal.md \
-    --rounds 12 --max-calls 40 --branches 3 \
+# scaffold: writes goals/pulsar-rank/{goal.json, seed.md, checks/}
+python3 ~/Projects/loop-kit/persist.py scaffold pulsar-rank
+
+# smoke round from this project directory — small budgets first:
+python3 ~/Projects/loop-kit/persist.py --goal goals/pulsar-rank/goal.json \
+    --branches 3 --iterations 6 \
+    --hold-file /dev/shm/qwen-swap-hold-cpu
+
+# overnight shape (mirrors llm-serve/scripts/bench-order-nightly.sh):
+nice -n 19 python3 ~/Projects/loop-kit/persist.py \
+    --goal goals/pulsar-rank/goal.json \
+    --branches 3 --iterations 40 --wall-s 21600 --yield-poll-s 30 \
     --hold-file /dev/shm/qwen-swap-hold-cpu \
-    --log transcripts/pulsar-night1
+    --engine-log /var/lib/docker/ik_llama.cpp/strata-cmp-iq3s/strata.log
 ```
 
-Start with ONE cheap round (`--rounds 1 --max-calls 6`) as a smoke test,
-watch it, then decide about the overnight run. `scaffold` subcommand:
-`python3 ~/Projects/loop-kit/persist.py scaffold goals/pulsar-rank/goal.md`.
+Rounds/plateau/ladder knobs live in goal.json, not the command line —
+see `~/Projects/csvstats/goals/csvstats/goal.json` for the exact keys:
+`branch {reseed_after, nudge_after, ticket_floor}`,
+`budget {wall_s, iterations, output_tokens, context_tokens}`,
+`stop {plateau_after}`. Transcripts + workspace live under
+`goals/pulsar-rank/` (transcript.jsonl; `--resume` continues it; `best/`
+appears on any pass). Exit codes: 0 = goal passed, 1 = not passed — a
+plateau stop is the experiment ANSWERING, not a crash.
+
+Start with the smoke invocation, watch it, then decide about the
+overnight run.
 
 ## Suggested first moves (in order)
 
@@ -113,8 +137,9 @@ watch it, then decide about the overnight run. `scaffold` subcommand:
 2. Fetch + checksum + inspect the data (row count, label balance,
    feature ranges — a 20-line script, stdlib).
 3. Write the reference solution FIRST, by hand. Run it; note its PR-AUC.
-4. Write goal.md + verify.py around the reference's PR-AUC; calibrate
-   (reference ≥0.90, empty 0.00, memorizer <1.00 — demonstrate all three).
+4. Write goal.json (via scaffold) + seed.md + checks/verify.py around the
+   reference's PR-AUC; calibrate (reference ≥0.90, empty 0.00, memorizer
+   <1.00, numpy-import attempt scores 0 — demonstrate all four).
 5. Let the session draft its own seed `rank.py` (don't copy the
    reference into it — that's the model's first attempt, not yours).
 6. Smoke round, then commit everything to git before any overnight run.
