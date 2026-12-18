@@ -1,0 +1,7 @@
+# reproducible from the URL + md5 in STARTER.md; keep the repo slim
+data/
+# loop-kit run state (regenerated per run; archive deliberately instead)
+goals/*/workspace/
+goals/*/best/
+goals/*/transcript*.jsonl
+__pycache__/
