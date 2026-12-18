@@ -1,0 +1,8 @@
+raw AP=0.923378  pass bar=0.9300  reference=0.9202  prevalence floor=0.0916
+single raw feature AP (best direction): IP:mean 0.833^  IP:std 0.530^  IP:kurt 0.897v  IP:skew 0.829v  DM:mean 0.381v  DM:std 0.351v  DM:kurt 0.349^  DM:skew 0.345^
+top-50 returned: 50 true / 0 false
+profiles [IP mean std kurt skew | DM mean std kurt skew]:
+  your first 10 true pos:  [   14.520    28.296     7.449    57.337    86.327    67.873     0.726     0.041]
+  hidden positives mean:  [   57.022    38.892     3.141    15.773    46.944    55.499     2.942    20.269]
+  hidden negatives mean:  [  116.646    47.375     0.210     0.376     9.129    23.500     8.856   113.606]
+SCORE: 0.9921

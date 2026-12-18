@@ -1,0 +1,55 @@
+goal: rank.py orders the hidden 5,370-row HTRU2 test split most-pulsar-like-first; SCORE = average precisi
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/pulsar-rank/checks/verify.py  branches 3
+   1 fail score 0.0 reuse 0.9929 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 146.4s [b0]
+   2 fail score 0.0 reuse 0.9929 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 32.2s [b1]
+   3 fail score 0.7926 reuse 0.9929 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 114.8s [b2]
+   4 fail score 0.0 reuse 0.2543 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 20.7s [b0]
+   5 fail score 0.0 reuse 0.2052 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 118.2s [b1]
+   6 fail score 0.9614 reuse 0.2027 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 124.0s [b2]
+   7 fail score 0.0 reuse 0.9811 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 136.2s [b0]
+   8 fail score 0.0 reuse 0.9874 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 147.5s [b1]
+   9 fail score 0.9614 reuse 0.9456 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 114.9s [b2]
+branch: retired b0, forked b2 -> b3
+  10 fail score 0.9903 reuse 0.9879 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 51.0s [b1]
+  11 fail score 0.9614 reuse 0.9566 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 115.7s [b2]
+  12 fail score 0.9614 reuse 0.9994 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 114.2s [b3]
+branch: retired b2, forked b1 -> b4
+  13 fail score 0.9903 reuse 0.9705 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 49.0s [b1]
+  14 fail score 0.9614 reuse 0.9697 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 115.2s [b3]
+  15 fail score 0.9903 reuse 0.9995 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 48.9s [b4]
+branch: retired b3, forked b4 -> b5
+  16 fail score 0.9913 reuse 0.8266 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 81.5s [b1]
+  17 fail score 0.9911 reuse 0.8258 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 106.2s [b4]
+  18 fail score 0.9903 reuse 0.9996 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 48.3s [b5]
+branch: retired b5, forked b1 -> b6
+  19 fail score 0.9913 reuse 0.9794 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 81.1s [b1]
+  20 fail score 0.0 reuse 0.8453 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 144.5s [b4]
+  21 fail score 0.9913 reuse 0.9997 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 79.0s [b6]
+branch: retired b4, forked b6 -> b7
+  22 fail score 0.0 reuse 0.8643 cache {'parked': 1, 'restored': 0, 'spilled': 0} in 158.3s [b1]
+  23 fail score 0.9913 reuse 0.8693 cache {'parked': 1, 'restored': 0, 'spilled': 0} in 82.2s [b6]
+  24 fail score 0.9913 reuse 0.9997 cache {'parked': 1, 'restored': 0, 'spilled': 0} in 78.2s [b7]
+reseed(fresh): retired b6, seeded b8 from the seed prompt (best score stuck 2 rounds)
+  25 fail score 0.9897 reuse 0.9968 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 60.0s [b1]
+  26 fail score 0.9877 reuse 0.9842 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 121.3s [b7]
+  27 fail score 0.0 reuse 0.9929 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 134.4s [b8]
+  28 fail score 0.9913 reuse 0.9863 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 79.2s [b1]
+  29 fail score 0.988 reuse 0.9863 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 145.3s [b7]
+  30 fail score None reuse 0.3895 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 28.2s [b8]
+reseed(elite): retired b1, seeded b9 from the archived best (score 0.9913) (best score stuck 4 rounds)
+  31 fail score 0.0 reuse 0.9878 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 143.7s [b7]
+  32 fail score 0.0 reuse 0.9929 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 142.6s [b8]
+  33 fail score 0.9921 reuse 0.2298 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 132.7s [b9]
+branch: retired b7, forked b9 -> b10
+  34 fail score None reuse 0.9875 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 16.3s [b8]
+  35 fail score 0.9913 reuse 0.949 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 79.4s [b9]
+  36 fail score 0.9921 reuse 0.9992 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 126.7s [b10]
+branch: retired b8, forked b10 -> b11
+  37 fail score 0.9913 reuse 0.7231 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 81.0s [b9]
+  38 fail score 0.9913 reuse 0.6768 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 82.3s [b10]
+  39 fail score 0.9913 reuse 0.9994 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 78.6s [b11]
+  40 fail score 0.9913 reuse 0.9678 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 79.6s [b9]
+  41 fail score 0.9913 reuse 0.7941 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 82.7s [b10]
+  42 fail score 0.9917 reuse 0.7943 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 88.2s [b11]
+stop: budget - iterations 42
+box totals over the run: prompt 987187 reused 936037 reuse 0.9482
