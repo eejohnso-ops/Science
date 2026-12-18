@@ -101,9 +101,10 @@ def main():
         if not ok:
             failed += 1
 
-    # cold drafts from the smoke run: gradient sanity, scored offline
+    # cold drafts from smoke run 1 (archived record; smoke 1 was the
+    # reference-anchored calibration run, all three honest cold attempts):
     for b in ("b0", "b1", "b2"):
-        p = ROOT / f"goals/pulsar-rank/workspace/{b}/rank.py"
+        p = ROOT / f"results/smoke-1-anchored-ref/workspace/{b}/rank.py"
         if not p.exists():
             print(f"SKIP  cold {b} not present")
             continue
