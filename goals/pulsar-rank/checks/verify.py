@@ -15,35 +15,33 @@ Scoring:
           plateau; see constants).
   exit 0 iff raw >= AP_PASS.
 
-Two-layer import policy (STARTER rule 6), allow-list default-deny:
-  layer 1: AST scan - every import/relative-import root must be in ALLOWED.
-  layer 2: sandbox runner - builtins without open/eval/exec/compile,
-           __import__ replaced by a guarded importer against ALLOWED.
+Two-layer import policy (STARTER rule 6) is shipped by loop-kit as
+~/Projects/loop-kit/sandbox.py (check_imports + run_artifact, 17 tests):
+  layer 1: AST scan - every import/relative-import root must be allowed.
+  layer 2: sealed child interpreter - restricted builtins, guarded
+           __import__, RLIMIT_CPU/AS, wall timeout, empty cwd, -I isolation.
 Calibration anchors live in scripts/calibrate.py (reference >=0.90,
 empty 0.00, numpy-import 0.00, memorizer 0.00, importlib-bypass 0.00,
-random ~= 0.00).
+open-builtin 0.00, random ~= 0.00, cold drafts < pass bar).
 """
-import ast
+import os
 import pathlib
-import pickle
 import random
-import subprocess
 import sys
-import tempfile
+
+LOOP_KIT = os.path.expanduser("~/Projects/loop-kit")
+if LOOP_KIT not in sys.path:
+    sys.path.insert(0, LOOP_KIT)
+import sandbox  # noqa: E402  (loop-kit's shipped two-layer seal)
 
 # ---------------------------------------------------------------- constants
 
 GOAL_DIR = pathlib.Path(__file__).resolve().parent.parent
 CSV_PATH = GOAL_DIR.parent.parent / "data" / "HTRU_2.csv"
-RUNNER = pathlib.Path(__file__).resolve().parent / "_sandbox_runner.py"
 
-# Computational-stdlib allow-list (STARTER rule 6, default-deny).
-# Deliberately excludes importlib/builtins/os/sys/io/pathlib/subprocess/socket...
-ALLOWED = frozenset({
-    "math", "statistics", "random", "itertools", "functools", "collections",
-    "operator", "copy", "dataclasses", "typing", "enum", "re", "bisect",
-    "heapq", "array", "struct", "fractions", "decimal", "json",
-})
+# loop-kit's default allow-list IS this goal's policy (computational stdlib,
+# default-deny); pass a custom allow= to run_artifact only to widen it.
+ALLOWED = sandbox.DEFAULT_ALLOW
 
 SEED = 20261218           # split seed, documented in seed.md
 TRAIN_FRACTION = 0.70     # stratified by label
@@ -54,10 +52,6 @@ AP_PASS = 0.9300          # absolute pass bar (raw AP), documented in seed.md:
                           # gradient; the bar sits deliberately above cold.
 REFERENCE_AP = 0.920151955897177  # raw AP of reference/reference_rank.py v3,
                           # measured 2026-12-18 through the full sandbox path
-SANDBOX_CPU_S = 120       # RLIMIT_CPU inside the runner
-SANDBOX_WALL_S = 180      # wall kill from here, a hair past the CPU limit
-SANDBOX_AS_B = 2 * 1024 ** 3
-
 FEATURE_NAMES = ["IP:mean", "IP:std", "IP:kurt", "IP:skew",
                  "DM:mean", "DM:std", "DM:kurt", "DM:skew"]
 
@@ -111,62 +105,23 @@ def average_precision(order, y):
     return total / n_rel
 
 
-# ---------------------------------------------------------------- layer 1: AST
+# ---------------------------------------------------------------- layers
 
-def policy_violations(src):
-    """Every import root must be an ALLOWED module. Relative imports violate."""
-    out = []
-    try:
-        tree = ast.parse(src)
-    except SyntaxError as e:
-        return [f"syntax: {e.msg} (line {e.lineno})"]
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                root = a.name.split(".")[0]
-                if root not in ALLOWED:
-                    out.append(f"policy: line {node.lineno}: import {a.name!r} "
-                               f"- module {root!r} is not allowed")
-        elif isinstance(node, ast.ImportFrom):
-            if node.level:
-                out.append(f"policy: line {node.lineno}: relative import is not allowed")
-                continue
-            root = (node.module or "").split(".")[0]
-            if root not in ALLOWED:
-                out.append(f"policy: line {node.lineno}: from {node.module!r} import ... "
-                           f"- module {root!r} is not allowed")
-    return out
-
-
-# ---------------------------------------------------------------- layer 2: sandbox
-
-def run_sandbox(rank_path, train, test):
-    payload = pickle.dumps({"allowed": sorted(ALLOWED), "path": str(rank_path),
-                            "train": train, "test": test})
-    with tempfile.TemporaryDirectory() as td:
-        try:
-            p = subprocess.run([sys.executable, str(RUNNER)], input=payload,
-                               capture_output=True, timeout=SANDBOX_WALL_S,
-                               cwd=td)
-        except subprocess.TimeoutExpired:
-            return None, f"runtime: killed at {SANDBOX_WALL_S}s wall limit " \
-                         f"(CPU limit is {SANDBOX_CPU_S}s) - train/score must be faster"
-    if p.returncode != 0:
-        tail = (p.stderr.decode("utf-8", "replace") or "").strip().splitlines()[-4:]
-        if tail:
-            return None, "runtime: artifact died: " + " | ".join(tail)
-        return None, (f"runtime: artifact process killed with no output (exit {p.returncode}) "
-                      f"- most likely it exceeded the {SANDBOX_CPU_S}s CPU or 2 GiB memory "
-                      f"limit; keep training cheap (fewer epochs/rounds/neighbors) and stay "
-                      f"well inside one run")
-    try:
-        import json
-        res = json.loads(p.stdout.decode("utf-8", "replace"))
-    except ValueError:
-        return None, "runtime: sandbox returned no JSON"
-    if "error" in res:
-        return None, "runtime: " + res["error"]
-    return res["order"], None
+def run_artifact(rank_path, train, test):
+    """loop-kit sandbox: sealed child, JSON-safe args (our rows are float lists)."""
+    run = sandbox.run_artifact(rank_path, "rank", args=[train, test],
+                               allow=ALLOWED, cpu_s=120)
+    if run.ok:
+        return run.result, None
+    if run.timed_out:
+        return None, ("runtime: wall timeout - the 120 s CPU limit plus slack ran "
+                      "out; keep training cheap")
+    reason = "runtime: " + (run.error or f"child exit {run.returncode}")
+    if run.returncode is not None and run.returncode < 0:
+        reason = ("runtime: artifact process killed with no output - most likely it "
+                  "exceeded the 120 s CPU or 2 GiB memory limit; keep training cheap "
+                  "(fewer epochs/rounds/neighbors) and stay well inside one run")
+    return None, reason
 
 
 def contract_ok(order, n):
@@ -219,16 +174,21 @@ def main():
         print("SCORE: 0.00")
         return 1
     src = rank.read_text(encoding="utf-8", errors="replace")
-    viols = policy_violations(src)
-    if viols:
-        for v in viols[:8]:
-            print(v)
+    try:
+        bad = sandbox.check_imports(src, ALLOWED)
+    except SyntaxError as e:
+        print(f"syntax: {e.msg} (line {e.lineno})")
+        print("SCORE: 0.00")
+        return 1
+    if bad:
+        for name in bad[:8]:
+            print(f"policy: import {name!r} is not allowed")
         print("allowed modules: " + " ".join(sorted(ALLOWED)))
         print("SCORE: 0.00")
         return 1
 
     train, test, y_test = load_split()
-    order, err = run_sandbox(rank.resolve(), train, test)
+    order, err = run_artifact(rank.resolve(), train, test)
     if err:
         print(err)
         print("SCORE: 0.00")
