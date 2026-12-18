@@ -35,15 +35,37 @@ goal + verifier, calibrate, and run the loop.
    leaves the conversation engine alone. The engine is
    `http://localhost:8096/v1`.
 5. **No network from verify.py or the artifact.**
-6. **Stdl-only is a POLICY, not an environment fact.** The box *has*
+6. **Stdl-only is a POLICY, enforced in two layers.** The box *has*
    numpy 2.2.4 + scipy 1.15.3 in system python (apt dist-packages); sklearn is
-   absent. (The brief's original "no numpy (verified)" claim was a broken check:
-   `python3 -c "import numpy"` printing nothing means it *succeeded*.) So verify.py
-   must enforce the policy: AST-walk `rank.py`, reject any top-level import whose
-   module is not in `sys.stdlib_module_names` (Python 3.13 ships the authoritative
-   set), and score 0 with a diff line naming the illegal import if violated. The
-   intent stands — a small model writing its own scaling/learning is the point;
-   sklearn-calling is not.
+   absent. (The brief's original "no numpy (verified)" was a broken check:
+   `python3 -c "import numpy"` prints nothing on *success*.) Enforce intent,
+   don't rely on absence — and note WHY layer 1 alone fails: a deterministic
+   split + filesystem access = perfect memorization (the artifact can re-implement
+   the split and read held-out labels from the CSV), so a pure stdlib-allow-list
+   check that still allows os/pathlib fails the memorizer calibration anchor.
+   - **Layer 1, AST import policy (default-deny).** Allow-list ONLY computational
+     stdlib: math, statistics, random, itertools, functools, collections, operator,
+     copy, dataclasses, typing, enum, re, bisect, heapq, array, struct, fractions,
+     decimal, json. Default-deny beats "stdlib_module_names minus a deny-list":
+     the AST sees only `import` statements, so permitting importlib or builtins
+     leaves `importlib.import_module("os")` invisible. Violation = score 0 with a
+     diff line naming the illegal import AND printing the allow-list.
+   - **Layer 2, runtime sandbox.** Run rank.py in a subprocess: builtins with
+     open/eval/exec/compile removed and `__import__` REPLACED by a guarded importer
+     against the allow-list (removing `__import__` outright breaks every import —
+     the `import` statement calls it — which would false-zero honest solutions).
+     cwd = empty scratch dir; RLIMIT_CPU ~120 s; RLIMIT_AS ~2 GiB (RAM courtesy to
+     the engine). Contract reinforces this: rows arrive IN MEMORY as arguments —
+     the artifact has no legitimate reason to touch disk.
+   - **Calibration anchors for the sandbox itself:** memorizer fixture (guarded
+     `__import__("os")` to open the CSV) → 0; importlib-bypass fixture → 0;
+     POSITIVE control — the hand-written reference solution must run through the
+     full sandbox path and still score ≥0.90 (a sandbox that false-zeros good
+     solutions burns loop rounds).
+   - **Honesty:** a pure-Python sandbox deters shortcut-seeking, it does not
+     contain a determined adversary (`__subclasses__` chains exist). The threat
+     model is a small model reaching for an easy look, not an attacker; RLIMITs
+     guard against runaways, not malice.
 
 ## Goal 1 — HTRU2 pulsar-candidate ranking
 
