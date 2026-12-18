@@ -29,11 +29,13 @@ most-pulsar-like first. Anything else scores 0.
 
 Scoring: the verifier holds the hidden true labels of the 5,370 test rows
 (~9.2% pulsars — a ranker that is lazy scores ~0). SCORE is average
-precision of your ordering (step formula), normalized so a random ordering
-scores 0.00 and a hand-written reference logistic baseline scores 1.00.
-Pass means matching that reference. Training on train_rows inside rank()
-is expected; the score is computed only on the hidden rows, so memorizing
-training labels gains nothing.
+precision of your ordering (step formula) normalized so a random ordering
+scores 0.00 and the pass bar — average precision 0.9300 — scores 1.00.
+For context: a hand-written engineered logistic baseline reaches 0.9202,
+and first attempts from earlier runs landed at 0.91-0.92; the bar sits
+above that, so expect to combine and refine models, not just fit one.
+Training on train_rows inside rank() is expected; the score is computed
+only on the hidden rows, so memorizing training labels gains nothing.
 
 Execution environment — strict, plan for it:
 

@@ -9,10 +9,11 @@ artifact its rows IN MEMORY via the sandbox runner.
 Scoring:
   raw   = average precision (step formula) of the order rank() returns,
           against the hidden 30% test split labels.
-  SCORE = (raw - FLOOR) / (AP_REF - FLOOR), clipped to [0, 1], where
+  SCORE = (raw - FLOOR) / (AP_PASS - FLOOR), clipped to [0, 1], where
           FLOOR = test prevalence (expected AP of a random ranking) and
-          AP_REF = raw AP of the hand-written reference solution.
-  exit 0 iff raw >= AP_REF (the artifact matches/beats the reference).
+          AP_PASS is the absolute pass bar (above the cold-capability
+          plateau; see constants).
+  exit 0 iff raw >= AP_PASS.
 
 Two-layer import policy (STARTER rule 6), allow-list default-deny:
   layer 1: AST scan - every import/relative-import root must be in ALLOWED.
@@ -46,9 +47,13 @@ ALLOWED = frozenset({
 
 SEED = 20261218           # split seed, documented in seed.md
 TRAIN_FRACTION = 0.70     # stratified by label
-AP_REF = 0.8989546993180012  # raw AP of reference/reference_rank.py, measured
-                          # 2026-12-18 via scripts/measure_reference.py through
-                          # the full sandbox (exact float, do not round)
+AP_PASS = 0.9300          # absolute pass bar (raw AP), documented in seed.md:
+                          # all three cold smoke drafts (0.9117/0.9141/0.9229)
+                          # sat at the hand-method plateau ~0.92, so anchoring
+                          # pass at the reference would leave the ladder no
+                          # gradient; the bar sits deliberately above cold.
+REFERENCE_AP = 0.920151955897177  # raw AP of reference/reference_rank.py v3,
+                          # measured 2026-12-18 through the full sandbox path
 SANDBOX_CPU_S = 120       # RLIMIT_CPU inside the runner
 SANDBOX_WALL_S = 180      # wall kill from here, a hair past the CPU limit
 SANDBOX_AS_B = 2 * 1024 ** 3
@@ -175,8 +180,8 @@ def _profile(rows):
 
 def structural_feedback(order, test, y_test, ap, floor):
     """Night-4 lesson: point at the structure, not just the number."""
-    lines = [f"raw AP={ap:.6f}  reference={AP_REF:.6f}  prevalence floor={floor:.4f}  "
-             f"SCORE={max(0.0, min(1.0, (ap - floor) / (AP_REF - floor))):.4f}"]
+    lines = [f"raw AP={ap:.6f}  pass bar={AP_PASS:.4f}  reference={REFERENCE_AP:.4f}  "
+             f"prevalence floor={floor:.4f}"]
     base = []
     for j, name in enumerate(FEATURE_NAMES):
         asc = average_precision(sorted(range(len(test)), key=lambda i: test[i][j]), y_test)
@@ -235,9 +240,9 @@ def main():
     ap = average_precision(order, y_test)
     for line in structural_feedback(order, test, y_test, ap, floor):
         print(line)
-    score = max(0.0, min(1.0, (ap - floor) / (AP_REF - floor)))
+    score = max(0.0, min(1.0, (ap - floor) / (AP_PASS - floor)))
     print(f"SCORE: {score:.4f}")
-    return 0 if ap + 1e-9 >= AP_REF else 1
+    return 0 if ap + 1e-9 >= AP_PASS else 1
 
 
 if __name__ == "__main__":

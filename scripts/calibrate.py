@@ -8,6 +8,9 @@ rank.py. Demonstrates:
   reference          >= 0.90   (positive control: a working solution through
                                the sealed sandbox still scores - an over-tight
                                sandbox that false-zeros good code is a bug)
+  cold drafts        <  1.00   (the three smoke-run rankers must NOT pass the
+                               0.93 bar as-is - the nightly ladder needs
+                               gradient to climb)
   empty              =  0.00
   numpy import       =  0.00   (layer 1 AST policy)
   importlib bypass   =  0.00   (layer 1: importlib itself not allow-listed)
@@ -91,14 +94,25 @@ def main():
                (op == "==" and abs(score - bound) < 1e-9) or
                (op == "<" and score < bound)))
         if name == "reference":
-            ok = ok and rc == 0          # the reference must PASS the verifier outright
-        else:
+            ok = ok and rc == 1          # reference: high score, under the pass bar
+        elif name != "cold drafts":
             ok = ok and rc == 1          # anchors that must not pass
-        mark = "PASS" if ok else "FAIL"
+        print(f"{'PASS' if ok else 'FAIL'}  {name:18s} SCORE={score}  exit={rc}  | {(first or '')[:88]}")
         if not ok:
             failed += 1
-        note = (first or "")[:88]
-        print(f"{mark}  {name:18s} SCORE={score}  exit={rc}  | {note}")
+
+    # cold drafts from the smoke run: gradient sanity, scored offline
+    for b in ("b0", "b1", "b2"):
+        p = ROOT / f"goals/pulsar-rank/workspace/{b}/rank.py"
+        if not p.exists():
+            print(f"SKIP  cold {b} not present")
+            continue
+        score, rc, first = run(b, p.read_text(encoding="utf-8"))
+        ok = score is not None and score < 1.0 and rc == 1
+        print(f"{'PASS' if ok else 'FAIL'}  cold {b}            SCORE={score}  exit={rc}  "
+              f"(must stay under 1.00 so the ladder has gradient)")
+        if not ok:
+            failed += 1
     print("calibration:", "ALL ANCHORS HOLD" if failed == 0 else f"{failed} FAILED")
     return 0 if failed == 0 else 1
 

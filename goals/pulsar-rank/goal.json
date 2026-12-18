@@ -1,5 +1,5 @@
 {
-  "objective": "rank.py orders the hidden 5,370-row HTRU2 test split most-pulsar-like-first; SCORE = average precision normalized (random 0.00, hand reference 1.00); pass = match the reference AP",
+  "objective": "rank.py orders the hidden 5,370-row HTRU2 test split most-pulsar-like-first; SCORE = average precision normalized (random 0.00, pass bar AP 0.9300 = 1.00); pass = raw AP >= 0.9300",
   "prompt_file": "seed.md",
   "target_file": "rank.py",
   "verifier": {
