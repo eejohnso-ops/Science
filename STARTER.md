@@ -64,8 +64,12 @@ goal + verifier, calibrate, and run the loop.
      solutions burns loop rounds).
    - **Honesty:** a pure-Python sandbox deters shortcut-seeking, it does not
      contain a determined adversary (`__subclasses__` chains exist). The threat
-     model is a small model reaching for an easy look, not an attacker; RLIMITs
-     guard against runaways, not malice.
+     model is a small model reaching for an easy look, not an attacker; RLIMIT
+     guards against a runaway, not malice.
+   - **Don't build this from scratch:** loop-kit ships it as
+     `~/Projects/loop-kit/sandbox.py` (`check_imports` + `run_artifact`, 17 tests)
+     — same two layers, same guarded-`__import__` subtlety. Start from it; pass a
+     goal-specific `allow=` if `rank.py` needs something outside the default list.
 
 ## Goal 1 — HTRU2 pulsar-candidate ranking
 
