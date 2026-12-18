@@ -1,0 +1,7 @@
+goal: rank.py orders the hidden 1,587-curve Gaia DR1 test split most-anomaly-like-first; SCORE = average p
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/planted-anomaly/checks/verify.py  branches 3
+   1 fail score 0.2203 reuse 0.9925 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 56.5s [b0]
+   2 fail score 0.1278 reuse 0.9925 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 28.8s [b1]
+   3 fail score None reuse 0.9925 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 33.2s [b2]
+stop: budget - iterations 3
+box totals over the run: prompt 263865 reused 263482 reuse 0.9985

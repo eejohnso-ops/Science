@@ -1,5 +1,52 @@
 # Science project — findings
 
+## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal
+
+Data: the brief suggested ASAS-SN/AAVSO; from this box every CfA host is
+NXDOMAIN (asassn/prometheus.cfa.harvard.edu are gone), AAVSO bulk needs a
+key, MAST only answers via --resolve, and VizieR was 503 all afternoon.
+The Gaia archive TAP answered with zero auth, so goal 2 uses
+`gaiadr1.phot_variable_time_series_gfov`: per-epoch G photometry for 3,174
+real variable-candidate stars (25-230 real epochs, ~350 d baselines;
+scripts/fetch_gaia.py, md5 manifest). Task: the verifier seeds a 50/50
+curve split and plants one seeded anomaly (flare / single transit /
+periodic eclipses / step) into exactly half of the hidden test curves;
+rank.py must rank test curves by planted-likeness (AP). The background is
+genuinely hard: all pool stars are real variables with 0.2 mag natural
+wander - 12x the formal photometric error.
+
+Design findings (author-side, pre-loop):
+1. **Seed-replay seal (new anchor class).** Because the labels are
+   *generated*, an artifact that guesses the planting seeds could replay
+   `random.Random(seed).shuffle` and get AP=1.0 from inside the sandbox.
+   The split/plant seeds are now XOR-mixed with the md5 of the data file
+   (unreachable in-memory): the calibrate fixture `seed replay` scores
+   0.03 instead of 1.00. Rule-1 anchor count: 10, all hold.
+2. **Amplitude design = straddle empirical SNR, not formal-error SNR.**
+   First planting (0.15-0.8 flux) was trivially visible to max|z| (AP
+   0.78 cold - the goal-1 cold-solve trap); retuned (0.05-0.35) it sank
+   *below* the 0.21 mag empirical scatter (ceiling ~0.55 even for a hand
+   matched filter). Final mix (flare 0.25-1.0, transit 0.25-0.6, eclipse
+   0.15-0.45, step 0.10-0.28 flux) puts single-epoch hypotheses near
+   detectability and stacked hypotheses (eclipse/step) a few sigma above
+   - a realistic mixed-difficulty band.
+3. **A `_plant_one` column bug faked the whole early probe table** (it
+   wrote to the errs slot, not mags): "step-rev AP 0.87" was an
+   error-column artifact. Caught by instrumenting before/after stats
+   inside the real planting loop (monkeypatch), not by eyeballing.
+   Anchor lesson: always replay a planted curve end-to-end once.
+4. **Reachable band measured:** naive single stats 0.43-0.62;
+   hand reference v3 (residualize range+skew against a linear null model
+   fit on the CLEAN train pool - "excess variability relative to
+   character") = 0.6865 raw through the sandbox; pass bar AP_PASS 0.7000
+   (reference normalizes to 0.93, honoring the goal-1 reference>=0.90 rule).
+   Smoke 1 cold drafts: 0.2203 / 0.1278 / no-fence (raw 0.544/0.525) -
+   a full night of gradient below the bar, none of it cold-solvable.
+5. persist.py detaching: background shells that die take their stdout
+   with them (block-buffered logs stop mid-run and orphaned loops look
+   "stuck"); run long jobs `setsid nohup stdbuf -oL` and watch with
+   `kill -0 PID` (pgrep -f self-matches watchers).
+
 ## Goal 1, night 1 (2026-12-18): the ladder climbs to the simple-model plateau, not past it (42 requests, 14 rounds, budget stop)
 
 Setup: `goals/pulsar-rank/` (HTRU2 hidden-split average precision, pass bar
