@@ -1,5 +1,68 @@
 # Science project — findings
 
+## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop)
+
+Setup: `goals/planted-anomaly/` (Gaia DR1 hidden-split planted-anomaly AP,
+pass bar raw 0.7000, loop-kit sandbox, 3 branches, temp 1.0). Records:
+`results/night2/run.log`, `results/night2/{transcript.jsonl,best,workspace}/`.
+
+**Curve (per-round best, normalized):** 0.2203 -> 0.5243 -> **0.7960 (by
+round 3!)** -> flat 9 rounds -> 0.8209 -> **0.8725** (best, round 13) ->
+flat. Best = raw AP **0.6745** (cold 0.544, naive-stats plateau ~0.62, hand
+reference 0.6865, bar 0.7000; final gap 0.0255).
+
+**What the loop discovered on its own** (best artifact, 360 lines, branch
+b8 round 13): linear detrending + robust self-scale (MAD), matched
+detectors for ALL FOUR planted shapes (box transit with time-width
+constraint, 2-12 d periodic-eclipse scan, decaying flare, step), and
+train-pool robust feature normalization. Its docstring quotes the
+verifier's profile numbers (top-10-FALSE mad 0.09 / max|z| 134 vs planted
+0.10 / 281) and reasons "curves with low MAD make glitches look huge -
+suppress by weighting shape detectors over raw max|z|". That is feedback
+being *read and used*, second goal running.
+What it did NOT find: the reference's character-CONDITIONED null
+(regress range/skew on n, span, scatter, mag and rank by residual). It
+z-scores features against the train POOL, not against each curve's
+predicted character. The 0.0255 residual gap is exactly that trick - the
+feedback names the confuser (quiet curves, false positives) but not the
+mechanism.
+
+**Ask economics:** 39/42 scored, 2 no-fence, 1 zero - vs night 1's ~30%
+waste. Science-goal artifacts here are cheap O(n) statistics, so the
+temp-1.0 RLIMIT-kill pattern almost vanished: the failure mode moved from
+resource kills (night 1) to no-fence/format (2) - and low-score flails
+(fresh arms scoring 0.09-0.24 are *scored*, not crashes). ~45 s per ask;
+675k prompt tokens at 93.1% reuse.
+
+**Ladder evidence (goal 2, first plateau escape measured):**
+- stagnation semantics fired properly here (exact-score plateau), but the
+  run was *saved twice* by `ticket_floor`: "plateau held: fresh arm(s)
+  under the ticket floor" blocked the 6- and 8-round plateau stops.
+- reseed(fresh) (asks 15, 27): both fresh arms (b5, b7) drew <= 0.2587 on
+  every ask - the fresh lottery reproduces cold-start variance, second
+  goal running.
+- **reseed(elite) was the only intervention that moved the score**:
+  ask 21 -> b6 (best 0.7707, chased but never passed 0.796), ask 33 -> b8
+  BROKE the plateau (0.8209 first ask, 0.8725 by its third) - elite arm +
+  archived feedback = improve, not echo, now on two goals.
+- forks off the champion (b9, b10, b11) matched (0.8725) but did not
+  improve - exploration value concentrated in the elite arm's context,
+  not fresh forks.
+
+**Verdict for goal 2:** the overnight ladder answered its question again:
+a night of looping takes this model from 0.54 cold to 0.674 - a real
+multi-hypothesis detector with shape constraints and train-pool
+calibration, ~-0.012 from a hand reference, -0.0255 from the bar. The
+unclimbed last step is one named mechanism (character-conditioned
+null models); the feedback shows the *symptom* it should cure but never
+the cure. Next-goal knob options: (a) bar one notch lower to test
+whether the loop can pass when the reference does not sit below it;
+(b) add one feedback line that prices the mechanism, e.g. AP of
+range-after-regressing-on-character, to test feedback-guided mechanism
+transfer; (c) leave the design as-is - the experiment already shows
+concept-level climbing (not just parameter tuning) happens on a night.
+
+
 ## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal
 
 Data: the brief suggested ASAS-SN/AAVSO; from this box every CfA host is

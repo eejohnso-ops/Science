@@ -1,0 +1,9 @@
+raw AP=0.674464  pass bar=0.7000  prevalence floor=0.4997  reference=0.6865
+single naive stat AP: max|z|^ 0.480  max|z|v 0.519  mad^ 0.482  madv 0.538  range^ 0.433  rangev 0.615  std^ 0.465  stdv 0.556  skew^ 0.487  skewv 0.576
+top-50 returned: 43 planted / 7 clean
+profiles [n_epochs span_d mad_mag med_err max|z|]:
+  your first 10 FALSE:  [    55.43    374.19      0.10      0.01    134.74]
+  your first 10 planted: [    75.00    349.11      0.09      0.01    202.60]
+  planted mean:   [    75.52    348.06      0.15      0.02     98.08]
+  clean mean:     [    71.55    347.79      0.15      0.02     92.05]
+SCORE: 0.8725
