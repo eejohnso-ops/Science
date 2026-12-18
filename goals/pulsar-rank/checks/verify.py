@@ -153,7 +153,12 @@ def run_sandbox(rank_path, train, test):
                          f"(CPU limit is {SANDBOX_CPU_S}s) - train/score must be faster"
     if p.returncode != 0:
         tail = (p.stderr.decode("utf-8", "replace") or "").strip().splitlines()[-4:]
-        return None, "runtime: artifact died: " + " | ".join(tail)
+        if tail:
+            return None, "runtime: artifact died: " + " | ".join(tail)
+        return None, (f"runtime: artifact process killed with no output (exit {p.returncode}) "
+                      f"- most likely it exceeded the {SANDBOX_CPU_S}s CPU or 2 GiB memory "
+                      f"limit; keep training cheap (fewer epochs/rounds/neighbors) and stay "
+                      f"well inside one run")
     try:
         import json
         res = json.loads(p.stdout.decode("utf-8", "replace"))
