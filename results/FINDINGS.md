@@ -1,5 +1,45 @@
 # Science project — findings
 
+## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition
+
+Arms so far (same ruler: DR4 labels, split 20261221, bar 0.9700):
+A. numbers-only disclosure (night 4, cold): 42 asks, best 0.9372 -
+   never reached the 0.9437 incumbent;
+B. code disclosure (nights 5+6, warm): ~84 asks, 0.963625 -> 0.963718,
+   the wall agrees under both feedback regimes.
+C (this goal): code + MECHANISM PROSE. Seed = night-6 best artifact
+   byte-identical (raw 0.963718, disclosed) PLUS a human-notebook
+   paragraph naming the known failure axis: errors concentrate in the
+   lowest-amplitude fifth; additive photometric noise convolves the
+   phase-curve distribution and pulls moments toward Gaussian; the
+   starter ignores the provided per-epoch errs; correction idea =
+   subtract expected noise variance from observed variance, rescale
+   moment-shape statistics, or down-weight shape evidence when noise
+   variance rivals signal variance. (Verified premise: every attempt
+   so far unpacks errs and never uses them.) No formulas, no code in
+   the note - prose level only (scripts/make_hint_seed.py).
+
+PRE-REGISTERED READS (written before launch):
+- BREAK (any ask raw >= 0.9700): disclosure granularity, not model
+  capability, is the binding constraint - prose-level mechanism
+  transfer is sufficient to cross a wall that ~84 code-warm asks
+  could not. The named axis becomes the banked example.
+- NEAR MISS (best in 0.9638-0.9699 with the noise-correction visibly
+  present in the artifact): information helps at the margin but the
+  implementation quality, not the idea, is the limit - check whether
+  the correction is implemented correctly.
+- NO BREAK (best <= 0.9637 again, or no artifact implements the
+  correction): the boundary is a capability line: the model cannot
+  realize a mechanism it has been TOLD about. Code remains the only
+  proven transfer unit.
+Distinguisher for the reads: grep the surviving artifacts for noise-
+variance usage (errs arithmetic) - separates "did not think of it"
+from "tried and it did not help".
+
+Budget: 40 asks / 6 h wall, min_iterations 40 (ceiling measurement),
+same branch config. Verdict with per-artifact sandbox re-grade as
+established.
+
 ## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001
 
 Setup: `goals/rrlyrae-modes-dr4-climb/` (same DR4 ruler as goals 4/5:
