@@ -1,5 +1,58 @@
 # Science project — findings
 
+## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link
+
+Setup: arm C of the transfer experiment (see goal 7 pre-registration in
+the design log). Reads were written before launch. Records:
+`results/night7/`.
+
+**Pre-registered outcome: NO BREAK. Max raw AP over all 42 asks and all
+9 unique artifacts = 0.963718 - exactly the starter.** But the
+distinguisher resolves the WHY decisively: EVERY final artifact contains
+noise-variance arithmetic (var_noise = mean(err^2), var_signal clipping,
+SNR-weighted pseudo-labels). The prose was received, believed, and
+implemented in 100% of branches - and the implementing artifacts scored
+0.932-0.963, i.e. the correction destabilized the working pipeline
+without buying anything. "Did not think of it" is ruled out; "tried,
+did not help" is the verdict.
+
+**Author-side resolution of the hint itself (the honest twist):** the
+named mechanism - moment deconvolution against additive noise - is
+quantitatively weak ON THIS DATA. Median errs ~0.02 mag vs low-amp
+scatter ~0.13 => noise variance is only ~2% of observed variance; the
+deconvolution factor is ~1.02 and cannot move rankings. Measured single
+stats: skew 0.8490 -> 0.8476 corrected, kurt 0.8783 -> ~0.86; reliability
+shrinkage (the scatter-correcting variant) buys <= +0.001. So the
+night-3 claim "low amplitude = noise attenuation axis" is CORRECTED:
+low amplitude is a MARKER of intrinsically borderline stars, not a
+correctable bias in the moments. My own hint was a misattribution -
+a correlation dressed as a mechanism - and NO BREAK therefore cannot be
+attributed to model capability: the loop faithfully executed a recipe
+that does not work, exactly as a researcher given a wrong lab trick
+would.
+
+**Lesson banked (strongest methodological result of the program):**
+disclosing a NAMED AXIS is not disclosing a MECHANISM. Mechanism
+disclosure is only interpretable when the mechanism is VERIFIED to
+help first. The clean arm D requires a verified recipe.
+
+**Verified recipe found in the aftermath (scripts/ensemble_check.py):**
+the two families we own are complementary - rank-fusing the night-6
+champion with the hand moment-blend reference gives **raw 0.9748
+(2:1) / 0.9719 (1:1): the first artifacts past the 0.9700 bar**, and
+they exist outside the loop. Every evolved artifact is a single
+internal pipeline; evolution has never produced an internal ensemble.
+Arm D (goal 8): warm seed + VERIFIED disclosure ("fusing two
+complementary shape families by rank-average reaches 0.975; implement
+both families inside rank.py and fuse") - now the disclosure is known
+good, so NO BREAK would finally mean capability, and BREAK measures
+realization skill.
+
+Night-7 run: 42 asks, 96.1% reuse, budget stop. Branch churn typical
+(best stuck 8 rounds, elite reseed at the end). Ladder: starter
+0.963718, max 0.963718, bar 0.9700 unmet by the loop, met by the
+author-side ensemble.
+
 ## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition
 
 Arms so far (same ruler: DR4 labels, split 20261221, bar 0.9700):
@@ -439,7 +492,10 @@ asteroseismology regimes (RRab fundamentals ~0.40-0.78 d; RRc overtones
   missed too (missed-RRc amps median 0.172). The champion's failure axis
   is noise attenuation at low amplitude, an identified and nameable
   engineering gap (per-curve moment deconvolution by formal error), not a
-  vague ceiling.
+  vague ceiling. [CORRECTED 2026-12-20, night-7 author check: deconvolution
+  is quantitatively negligible here (noise variance ~2% of observed); low
+  amplitude is a marker of borderline stars, not a correctable moment bias.
+  See goal 7 verdict.]
 - **Third-referee check (DR3)**: crossmatched all 7 LABEL_SUSPECT cases
   into gaiadr3.vari_rrlyrae (DR1->DR2->DR3 neighbourhoods). Verdict: the
   three short-period suspects (4663571083115653760, 4660187572313632128,

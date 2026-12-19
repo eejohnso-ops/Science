@@ -1,0 +1,11 @@
+note: min_iterations 40 exceeds the iteration budget 6; the budget wins
+goal: rank.py orders the hidden 1,239-curve Gaia RR Lyrae test split most-RRc-first against GAIA DR4 label
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-hint/checks/verify.py  branches 3
+   1 fail score 0.986 reuse 0.0 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 73.1s [b0]
+   2 fail score None reuse 0.9985 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 32.1s [b1]
+   3 fail score None reuse 0.9985 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 30.5s [b2]
+   4 fail score 0.986 reuse 0.5172 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 64.8s [b0]
+   5 fail score 0.9473 reuse 0.5301 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 70.3s [b1]
+   6 fail score None reuse 0.5301 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 28.4s [b2]
+stop: budget - iterations 6
+box totals over the run: prompt 40638 reused 23325 reuse 0.574
