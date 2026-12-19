@@ -1,5 +1,47 @@
 # Science project — findings
 
+## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes)
+
+Why: after night 2 the harness question was answered twice; the open
+question was whether several hours of looping buys real analysis, not just
+benchmark scores. Goal 3 removes the planted ground truth entirely:
+rank.py must order 1,244 *real* Gaia RR Lyrae curves by pulsation mode -
+first-overtone (RRc) vs fundamental (RRab) - and the labels come from the
+Gaia DR2 variability pipeline (vari_rrlyrae: pf -> RRab, p1_o -> RRc), an
+INDEPENDENT survey generation, joined to our DR1 curves through the
+DR1<->DR2 neighbourhood crossmatch (2,510 matched; 22 both-mode sources
+dropped; pool 2,488). The run's output is a ranked candidate list of real
+stars a human can inspect.
+
+Author-side science findings (the ladder will have to rediscover these):
+1. **The easy version dies instantly**: CEP-vs-RRLYR separation is naive
+   (Abbe 0.972, lag-mad 0.965) - the period scales barely overlap. Mode
+   identification (period ratio 0.744, similar periods, shape-only) is the
+   real, hard version.
+2. **Period folding is a trap on this cadence**: median gap ~5 d vs
+   periods 0.2-0.7 d => severe aliasing; my own hand fold-and-Fourier-ratio
+   reference scored 0.406 (below chance) because the best-coherence period
+   is frequently a spurious fit. But sparse random-phase sampling makes
+   the *sample moments of the magnitude distribution* estimators of the
+   phase-curve moments: raw skew ranks at 0.842 (RRab sawtooth: median skew
+   -0.54; RRc sinusoidal: +0.03), kurtosis alone 0.809.
+3. **Reference (hand, v3)**: offline-calibrated logistic blend of
+   [skew, kurt, amplitude, lag/sd] = 0.9008 raw through the sandbox
+   (fit on TRAIN labels only, generalized clean to test 0.902). Bar
+   AP_PASS 0.9200 sits just above the reference (goal-1's relation).
+4. **Feedback design**: skew is deliberately NOT in the naive-stat row
+   (it would gift the near-champion ranking); std/lag-mad/kurt are. The
+   profile columns (skew, kurt means per class) stay honest.
+5. **Smoke 1 cold capability is genuinely below the trap**: the three
+   cold drafts scored 0.23/0.16 raw (anti-correlated - they invented
+   fold-based detectors, exactly the trap that caught my v1 reference)
+   and one no-fence. All 10 anchors hold.
+
+Deliverables from this run (beyond the score): the champion artifact is a
+real RRc/RRab discriminator; its top-50 calls can be cross-checked against
+DR2/DR3 catalogs, and its disagreements with the DR2 labels are candidate
+mode-misclassification cases for human review.
+
 ## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop)
 
 Setup: `goals/planted-anomaly/` (Gaia DR1 hidden-split planted-anomaly AP,

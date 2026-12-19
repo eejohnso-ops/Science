@@ -1,0 +1,3 @@
+goal: rank.py orders the hidden 1,244-curve Gaia RR Lyrae test split most-first-overtone (RRc)-like-first;
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes/checks/verify.py  branches 3
+yield: engine reading a prompt - waiting 30.0s
