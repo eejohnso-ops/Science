@@ -1,5 +1,50 @@
 # Science project — findings
 
+## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain
+
+Setup: `goals/rrlyrae-modes-dr4-warm/` (DR4 labels, bar 0.9500, night-3
+champion embedded in seed as starting artifact, stop.min_iterations=40
+so a pass doesn't end the run). Records: `results/night5/`.
+
+**Curve (raw, re-measured through the sandbox - see harness note):**
+starter 0.9437 handed in-context; ask 5 PASS at **0.9636**; asks
+6-42: nothing above 0.963625, ever. Final workspace artifacts:
+three passing branches all at raw **0.963625** (same solution family,
+fork lineages of the ask-5 winner); b0 0.9437 (never improved on the
+starter); b2 0.9430 (edits that slightly regressed); b8 0.9451 (fresh
+reseed re-deriving champion level from the seed code); b4/b6 fell off
+(0.38-0.39).
+
+**Ceiling measurement: the warm ladder is a step function.** One
+mechanism change (+0.020: fast 1-harmonic period search + harmonic-ratio
+features on top of pseudo-label training, forced by the 120 s CPU-kill
+feedback) and then 37 asks of motion with no progress. "Best score stuck
+10/12 rounds" triggered fresh+elite reseeds; even fresh arms start at
+the champion's 0.9437 because the seed carries the code. 42 asks, 98.4%
+prompt reuse, whole run ~35 min.
+
+**Harness note (banked for loop-kit, not modified):** normalized SCORE
+is clipped at 1.0, and pass-feedback messages omit the verifier's raw
+AP line, so a post-pass ceiling is INVISIBLE in the run log (37 asks of
+"score 1.0"). Ground-truthing a ceiling needs post-hoc re-grading of
+archived drafts through the sandbox (217 s for 8 unique artifacts) -
+worth making part of every morning's verdict pass.
+
+**Read:** warm-start transfer + one constraint-forced mechanism = bar
+cleared in 5 asks; beyond that, 37 asks discovered no new mechanism.
+0.963625 is this model family's plateau on these curves under clean
+labels, and the named next axis (night-3 review) is the one the ladder
+never reached on its own: per-curve noise deconvolution of moments at
+low amplitude. Whether that gap is closable by the loop or needs a
+human idea is now a well-posed experiment: bar 0.9700, warm seed, and
+see if any of 40 asks touches it.
+
+Ladder summary across the five nights (raw AP as measured on each
+goal's own grading): goal 1 plateau +0.0005/night; goal 2 0.8725 norm
+of 0.70 bar; goal 3 0.9227/0.9200 PASS@10 (DR2 labels); goal 4 cold on
+DR4 0.9372 < incumbent 0.9437 < bar 0.95; goal 5 warm on DR4 0.9636
+PASS@5, ceiling flat.
+
 ## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` = goal 4 verbatim (same DR4
