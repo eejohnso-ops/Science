@@ -118,12 +118,13 @@ confirmation**, with the LLM as the workforce.
 every number above was tuned and selected on the same hidden split it is
 graded on — per-round feedback is computed from test labels, and the
 bars themselves were set from author measurements on that split. **And
-the caveat is now measured, not just stated** (E1,
-`results/holdout_clean.md`): scoring on the 603 stars whose labels
-never entered any verifier feedback, the detectors transfer (arm B
-0.958, arm D 0.961, reference 0.906) but **the D−B rung gap collapses
-from +0.011 to +0.003 (CI includes 0)** — part of the ladder's height
-was ruler-side selection, and the night-3 champion's test-half AP was
+the caveat is now measured, not just stated** (E1/E1b/E1c,
+`results/holdout_clean.md`): on labels no verifier feedback ever saw,
+the lower ladder rungs transfer (arm B beats the hand reference +0.038,
+CI [+0.004, +0.074]) but **the top rung collapses: D−B drops from
++0.011 (in-sample) to +0.003/+0.006 on two clean sets, CIs including
+zero** — the disclosure rung's score gain is real-in-sample but
+unproven out-of-sample, and the night-3 champion's test-half AP was
 inflated by ~0.05. **Uncertainty:**
 all headline APs carry bootstrap CIs (`results/uncertainty.txt`);
 the program's sub-noise readings ("+0.0001", "ceiling = height − 0.0011")

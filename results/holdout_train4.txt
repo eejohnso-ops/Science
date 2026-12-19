@@ -1,0 +1,13 @@
+E1b clean set = full train4: n=1239 RRc prevalence=0.2696
+ref      clean AP=0.9081  95% CI [0.8684, 0.9452]
+n3champ  clean AP=0.8916  95% CI [0.8489, 0.9307]
+B        clean AP=0.9468  95% CI [0.9194, 0.9694]
+D        clean AP=0.9523  95% CI [0.9272, 0.9732]
+paired D-B: mean=+0.0056 95% CI [-0.0034, +0.0158]
+paired D-ref: mean=+0.0423 95% CI [+0.0116, +0.0791]
+paired B-ref: mean=+0.0380 95% CI [+0.0035, +0.0743]
+paired B-n3champ: mean=+0.0541 95% CI [+0.0318, +0.0801]
+paired D-n3champ: mean=+0.0595 95% CI [+0.0379, +0.0829]
+
+# companion, same pattern, test half (for the clean-vs-exposed contrast):
+test-half paired B-ref: mean=+0.0519 95% CI [+0.0154, +0.0899]

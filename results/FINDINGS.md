@@ -1,19 +1,25 @@
 # Science project — findings
 
-## Clean-holdout transfer test E1 (2026-12-19) [committed 2026-12-19]
+## Clean-holdout transfer tests E1/E1b/E1c (2026-12-19) [committed 2026-12-19]
 
-Full write-up: `results/holdout_clean.md`, script
-`scripts/clean_holdout.py`. Headline: scoring the historic detectors on
-the 603 pool stars whose labels NEVER entered any verifier feedback
-(train halves of both split generations): reference 0.9056 (test 0.9102
-- transfers), night-3 champion 0.8926 (test 0.9437 - inflated ~0.05 by
-goal-3 feedback), arm-B attractor 0.9576 (test 0.9637 - transfers),
-arm-D fused 0.9607 (test 0.9750). **Paired D−B on clean labels:
-+0.003, CI [-0.011, +0.020] - the top rung's score gain was selection
-inflation.** The loop's BEHAVIOR claims (verified recipe realized at
-ask 3, code inspected, greps passed) are untouched; the ladder's
-SCORE heights are partly ruler artifacts, now measured rather than
-caveated.
+Full write-up: `results/holdout_clean.md`, scripts
+`scripts/clean_holdout.py` + `results/holdout_train4.txt` +
+`results/xmodel_presplit_20261222.txt`. Scoring the historic detectors
+on labels no verifier feedback ever saw - E1: the 603 stars in the
+train halves of BOTH split generations; E1b: the full 1,239-star train
+half of split 20261221 (clean for the session-4-8 artifacts B/D); E1c:
+a fresh third split (20261222, 50% re-exposed, weaker clean read).
+
+Triangulated D−B: test4 +0.011 [CI excl 0] / fresh split +0.014 [CI
+excl 0] / clean-603 +0.003 [CI incl 0] / clean-1239 +0.0056 [CI incl
+0]. Direction always positive; on clean labels ~half the in-sample
+value, not significant -> the disclosure rung's score gain is
+real-in-sample, UNPROVEN out-of-sample. What DOES transfer
+significantly: B beats hand reference +0.038 [+0.004, +0.074] and the
+night-3 champion +0.054 - the lower ladder rungs are real; the night-3
+champion's test AP was inflated ~0.05 by goal-3 selection. The loop's
+BEHAVIOR claims (verified recipe realized at ask 3, code inspected,
+greps passed) are untouched.
 
 ## Corrections after external review (2026-12-19, Claude Opus, two rounds;
 full texts: `results/reviews/opus_review_2026-12-19.md`,
