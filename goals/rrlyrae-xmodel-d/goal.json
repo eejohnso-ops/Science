@@ -1,0 +1,25 @@
+{
+  "objective": "E2 cross-model arm D: qwen3-coder-27b must REALIZE a disclosed, author-verified mechanism (two-family rank fusion) on third-generation split 20261222; seeded with the arm-B artifact (0.9423 here); pass = raw AP >= 0.9520",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/rrlyrae-xmodel-d/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen3.8-coder:27b-ctx32k",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 7200,
+    "iterations": 12,
+    "output_tokens": 80000,
+    "context_tokens": 30000
+  },
+  "stop": {
+    "plateau_after": 8
+  }
+}

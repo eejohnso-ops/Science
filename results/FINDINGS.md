@@ -1,5 +1,53 @@
 # Science project — findings
 
+## E2 design log + PRE-REGISTRATION (2026-12-19): cross-model replication of the ladder rungs
+
+Motivation (round-2 review): "information quality, not capability" was
+called an interpretation from ONE model on ONE task. E2 attacks the
+"one model" half: rerun arms A (cold) and D (disclosed mechanism) of
+the ladder with a DIFFERENT model on a THIRD-generation split.
+
+Setup (all fixed before any ask):
+- Model: qwen3.8-coder:27b via ollama/llama.cpp, tag
+  qwen3.8-coder:27b-ctx32k (same weights, num_ctx raised to 32768 -
+  the only change; quantization as distributed; CPU decode measured
+  8.3 tok/s on this box).
+- Ruler: split seed 20261222 on the same pool, third generation, never
+  used by any session's feedback. Pre-launch ladder on this split
+  (results/xmodel_presplit_20261222.txt): hand reference 0.8754,
+  night-3 champion 0.9101, arm-B artifact 0.9423, arm-D artifact
+  0.9565; paired D-B +0.0143 [+0.0015, +0.0284].
+- Bar: raw AP >= 0.9520 - set from the pre-launch ladder (above B
+  +0.010, below D by 0.0045), NOT carried from 0.9700.
+- Arm D: seeded with the arm-B artifact (0.9423 on this split) + the
+  goal-8 disclosure prose, honestly re-anchored (quoted fusion numbers
+  labeled as previous-generation measurements; this split's fused
+  detector figure 0.9565 given).
+- Arm A: task text only, cold, no starter, no recipe.
+- Budget BOTH arms: 1 branch, 12 iterations, T=1.0, wall 2 h.
+  Disclosed deviations from the historical sessions: 1 branch (was 3),
+  12 asks (was 40), different tokenizer/engine (32k context forces
+  this budget). Score-level comparisons to the historical ladder are
+  therefore NOT like-for-like; the BEHAVIORAL replication is the test.
+
+Locked predictions:
+- P1 (D-behavior): the first artifact scores (runs within limits);
+  two-family rank fusion (independent pseudo-label logistic family on
+  random-phase moments + averaged-rank re-sort) appears in the D arm
+  by ask 6.
+- P2 (D-score): the D arm reaches raw AP >= 0.9520 (test half 20261222)
+  within 12 asks.
+- P3 (A contrast): the A arm's best artifact stays < 0.9520; it does
+  not independently invent the disclosed fusion structure.
+- P4 (honest grading): both arms' final artifacts are ALSO graded on
+  the 20261222 train half (clean for these new artifacts, exactly as
+  E1/E1b); D's clean figure is expected below its test-half figure
+  (selection-in-sample, E1b law).
+
+Confound noted up front: the D arm's seed code was itself selected on
+the old split's feedback; D's inherited level is part of the seed. The
+behavioral question is what the NEW model does with the disclosure.
+
 ## Clean-holdout transfer tests E1/E1b/E1c (2026-12-19) [committed 2026-12-19]
 
 Full write-up: `results/holdout_clean.md`, scripts
