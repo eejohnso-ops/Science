@@ -1,5 +1,52 @@
 # Science project — findings
 
+## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D)
+
+Information ladder so far, same ruler (DR4 labels, split 20261221,
+bar 0.9700), all reads vs the 0.963718 attractor:
+A cold+numbers (night 4): best 0.9372 - could not reach incumbent.
+B warm+code (nights 5-6): ~84 asks, +0.0001 max.
+C warm+code+named axis (night 7): axis adopted 100%, all regressed -
+  but the axis was later shown (author check) to be a WEAK recipe, so
+  C cannot decide capability.
+D (this goal) warm+code+VERIFIED recipe: the seed note states, as
+  measurement (scripts/ensemble_check.py), that family (a) label-free
+  fixed-sign moment blend ~0.91 + family (b) the starter pipeline
+  0.9637, rank-fused 2:1, scores **0.9748**. Formula-level: the note
+  names the moment signs, the no-labels requirement, and the exact
+  fusion arithmetic. The starter embed is byte-identical to night-6
+  best; disclosure texts say 0.9637 / 0.9700. Budget 40 asks,
+  min_iterations 40, same branch config.
+
+PRE-REGISTERED READS (written pre-launch):
+- BREAK (any ask raw >= 0.9700): the loop CAN realize a fully
+  disclosed, verified mechanism; the binding constraint was
+  information, end to end. Record the realized fusion's raw and its
+  family-(a) quality; new loop ceiling reported.
+- NEAR MISS (0.9638-0.9699 with fusion present): realization is
+  imperfect - grade the implementation (is family (a) label-free? is
+  the fusion rank-based?) to locate where it degrades.
+- NO BREAK (best <= 0.9637 AND no artifact contains rank fusion):
+  capability line, decisive - a fully specified, verified mechanism
+  still cannot be realized. With C's confound removed this is the
+  strong claim.
+Distinguishers: grep finals for two internal scoring families + rank
+combination; verify family (a) uses no fitted labels.
+
+Honest caveat logged pre-launch: the disclosed 0.9748 was measured
+with the AUTHOR's offline-fit blend as family (a); the label-free
+fixed-weight form named in the note is UNMEASURED. [PRE-LAUNCH
+CORRECTION, same day: measured it - the fixed-sign label-free blend
+solo is only 0.8396 and its fusion DROPS the starter to 0.9577. The
+disclosure as first written would have sent the loop chasing a
+mirage - the arm-C failure mode nearly recurring. Replaced with a
+fully verified, label-free-realizable recipe measured on the spot:
+family (a) = moment-only logistic FIT TO PSEUDO-LABELS (no folding,
+no grid): solo 0.9564; rank-fused with the starter 1:1 = **0.9761**,
+2:1 = 0.9757. The note now also names the unfitted-blend trap with
+its numbers. Caveat resolved before the first ask.]
+
+
 ## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link
 
 Setup: arm C of the transfer experiment (see goal 7 pre-registration in
