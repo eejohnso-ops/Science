@@ -38,7 +38,11 @@ goal + verifier, calibrate, and run the loop.
    wall: artifacts run under loop-kit's import policy, which deters and
    names shortcuts but is not containment (attribute chains escape it;
    see loop-kit README "Honest limit" and findings correction 3). The
-   hidden labels are protected by split secrecy, not by the sandbox.
+   hidden labels were protected by split secrecy — but NOTE (round-2
+   review): this repo now COMMITS the split (source_ids + labels) and
+   the seed constant is in verify.py. Historical runs predate that;
+   any FUTURE run on this ruler needs a fresh holdout split or
+   OS-level isolation, not secrecy.
 6. **Stdl-only is a POLICY, enforced in two layers.** The box *has*
    numpy 2.2.4 + scipy 1.15.3 in system python (apt dist-packages); sklearn is
    absent. (The brief's original "no numpy (verified)" was a broken check:

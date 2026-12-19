@@ -1,18 +1,20 @@
 # Science project — findings
 
-## Corrections after external review (2026-12-19, Claude Opus; full text: `results/reviews/opus_review_2026-12-19.md`)
+## Corrections after external review (2026-12-19, Claude Opus, two rounds;
+full texts: `results/reviews/opus_review_2026-12-19.md`,
+`results/reviews/opus_review_round2_2026-12-19.md`)
 
 An outside review was run on a pinned 37-file snapshot before publication.
 It found real problems; every finding was triaged. Corrections to this
 record, all verified by the author before being recorded:
 
-1. **Date drift in headers (blocker).** Headers labeled (2026-12-20) for
-   the later nights were written when the machine date was still
-   2026-12-18/19; the label was the "night of the program", not the wall
-   clock. Actual commit timestamps (git log) are authoritative: every
-   entry in this file was committed 2026-12-18 08:38 .. 2026-12-19
-   13:17. Headers are left as written (the historical record is not
-   rewritten; this block is the correction).
+1. **Header dates were simply wrong (blocker).** Several headers carry
+   (2026-12-20); the machine clock at writing time was 2026-12-18/19 and
+   the dates were projected forward, unexplainable as any convention.
+   Git is authoritative: every entry was committed 2026-12-18 08:38 ..
+   2026-12-19 13:17. Each header now carries its true commit hash +
+   timestamp inline; the wrong dates are left in place as the historical
+   error.
 2. **Pre-registration labels tightened.** Goals 7 and 8 were genuinely
    pre-registered (reads committed ~5-7 min before launch; verified
    against git). Goal 4's "planned reads" were committed ~2 minutes
@@ -26,12 +28,15 @@ record, all verified by the author before being recorded:
    blocked by policy (hashlib not allow-listed) and grades 0.00. But the
    attribute-chain oracle variant grades **1.0 / PASS through the seal**: a
    sufficiently clever artifact could have rebuilt the hidden split from the
-   label files and scored perfectly. Across 8 nights / 306 asks no artifact
-   ever invented this; every winning artifact has been read by the author and
-   implements a real detector (fusion/gradient grep distinguishers passed,
-   and an independent re-grade of night-8 reproduces 0.974960 exactly). The
-   published conclusion stands, but the ruler's protection level is now
-   stated honestly rather than assumed.
+   label files and scored perfectly. Of the ARCHIVED record (86 unique .py
+   artifacts in workspaces/best + 159 retained assistant replies - earlier
+   asks were not archived), none uses an escape pattern (_os, typing.sys,
+   sys.modules, __subclasses__, label-file names): scanned after review by
+   both author and reviewer, zero hits. Every winning artifact has also been
+   read by the author and implements a real detector (fusion/gradient grep
+   distinguishers passed, and an independent re-grade of night-8 reproduces
+   0.974960 exactly). The published conclusion stands, but the ruler's
+   protection level is now stated honestly rather than assumed.
 4. **Night-8 "23/42 passes" counted pass-freeze resubmissions.** The
    0.97496 winner file is b2's ask-3 artifact, byte-carried by pass-freeze
    (also b4, b5, b7 finals). First genuine pass: b2, ask 3. The program
@@ -49,16 +54,25 @@ record, all verified by the author before being recorded:
 7. **9 catalog corrections = 8 rejections + 1 reclassification.** Star
    5283378191529964160 went RRc→BOTH→BOTH; a two-mode solution contains
    the first overtone and does not reject RRc.
-8. **p = 5.2e-8 was an off-by-one and unrecorded.** The test
-   (`scripts/study_hypergeom.py`, now recorded) is hypergeometric
-   P(X≥9 | 185 drawn from 2478, 17 marked) = **8.59e-7**; the quoted
-   5.2e-8 was P(X>9). Scope: enrichment of the disagreement set versus
-   random draws - ANY good classifier's disagreement set is enriched for
-   label errors; the test alone does not prove the "tracks the pipeline's
-   decision boundary" reading.
-9. **Ladder bars differ by arm**: A/B ran at bar 0.95, C/D at 0.97 (the
-   README's "same bar" wording was wrong; the ruler - DR4 labels, split
-   20261221 - is the same).
+8. **p-value saga, closed.** The original ad-hoc **5.2e-8 was correct**
+   for the test behind the 5.4% claim: P(X≥10 | n=185, K=17 pool-wide
+   DR2→DR3 flips) = 5.4e-8 (pool definitions shift the last digit).
+   Round-1 review correctly said "the number is correct but unrecorded";
+   the author's first recorded "correction" then WRONGLY paired
+   P(X≥9) with K=17, mixing the double-confirmed count (k=9) with the
+   flip count (K=17). Round-2 review caught that. Correctly specified,
+   both tests are recorded in `scripts/study_hypergeom.py`:
+   flip enrichment P(X≥10 | 185, 17) = **5.44e-8** (~8x, not ~50x);
+   double-confirmed enrichment P(X≥9 | 185, K=11 pool-wide stars where
+   BOTH DR3 and DR4 differ from DR2) = **3.01e-9**. Scope: enrichment
+   versus random subsets; ANY good classifier's disagreement set is
+   enriched for label errors - this does not by itself prove the
+   "tracks the pipeline's decision boundary" reading.
+9. **Ladder bars differ by arm**: A bar 0.95; B spans two runs - night 5
+   bar 0.95, night 6 (dr4-climb) bar 0.97, and the B bootstrap artifact
+   is night 6's; C and D bar 0.97 (the README's original "same bar"
+   wording was wrong; the ruler - DR4 labels, split 20261221 - is the
+   same throughout).
 10. **Ask count**: 306 scored asks across the eight nightly runs (not
     ~350; the ~350 conflated smokes).
 11. **Goal 2 row misstated in the new README**: the run climbed raw AP
@@ -69,7 +83,11 @@ record, all verified by the author before being recorded:
     `data/gaia/MANIFEST` and the full graded split as source_ids
     (`data/gaia/split_source_ids_20261221.csv`, 2,478 rows, cross-checked
     against verify.load_split) are now committed;
-    `scripts/dump_split_ids.py` regenerates them.
+    `scripts/dump_split_ids.py` regenerates them. The fuse verifier's
+    load_split now ABORTS LOUDLY if series.csv's md5 differs from the
+    MANIFEST pin (round-2 fix), so a re-fetched split mismatch can no
+    longer grade silently. Caveat (round 2): committing the split also
+    ENDS its secrecy - future runs on this ruler need a new holdout.
 13. **Run logs never recorded the actual flags** (line 1 is a goal
     summary). From loop-kit `a2e6b51` persist.py logs `sys.argv`;
     historical invocations are in the design logs + STARTER pattern.
@@ -79,12 +97,15 @@ record, all verified by the author before being recorded:
     values as upper bounds on that ruler; a fresh-holdout re-grade is the
     first task of the next phase.
 15. **"Eight nights / ~6 h overnight runs" was packaging, not fact.**
-    The eight "nights" are eight sessions, all run between 2026-12-18
-    ~09:00 and 2026-12-19 ~13:17 (one ~28 h span; only goal 5 launched
-    in the evening). Per-session ask-compute (sum of per-ask seconds
-    from the run logs): 7-67 min (night 1: 67; night 3: 7 — it stopped
-    at the pass, ask 12; the rest 13-43). The 6 h (wall_s 7200) was a
-    ceiling never approached. Total scored asks: 306.
+    The eight "nights" are eight sessions inside one ~28 h span
+    (2026-12-18 ~09:55 .. 2026-12-19 13:17). Four (2, 3, 4, 5) launched
+    in the evening of 12-18 (start times ≤17:21, 18:14, 21:59, 23:38);
+    sessions 1 and 6-8 ran in daytime. Per-session ask-compute (sum of
+    per-ask seconds from the run logs): 7-67 min (1: 67; 3: 7 — stopped
+    at the pass, ask 12; the rest 13-43). Wall ceiling was 2 h
+    (wall_s 7200 in goal.json) or 6 h if the STARTER --wall-s 21600
+    override was used on the CLI — not recorded; either way never
+    approached. Total scored asks: 306.
 16. **Uncertainty now reported; sub-noise readings removed.** Bootstrap
     (B=1000 resamples of the 1,239-curve hidden split;
     `scripts/bootstrap_ap.py`, output `results/uncertainty.txt`):
@@ -96,17 +117,17 @@ record, all verified by the author before being recorded:
     attractor in ~84 asks), and night-8's 0.97496 is indistinguishable
     from the author's own 0.9761.
     (b) the ladder's headline contrasts survive the paired bootstrap:
-    D-B = +0.011 [95% CI +0.003, +0.021], B-A = +0.022 [+0.007, +0.046].
+    D-B = +0.011 [95% CI +0.003, +0.021], B-A = +0.026 [+0.007, +0.046].
     Any difference below ~0.01 on this ruler is noise; future verdicts
     must quote CIs.
 
-## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height
+## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height [committed 54a0752 @ 2026-12-19 13:17]
 
 Setup: arm D (see goal 8 pre-registration + pre-launch correction).
 Records: `results/night8/`.
 
 **Pre-registered read: BREAK.** First PASS at ask 3 (smoke and night
-alike); 23/42 asks passed; budget stop. The winner (b7, passed ask 40,
+alike); 23/42 asks passed; budget stop. The winner (b7, passed ask 40 [correction 4: the file is b2's ask-3 artifact, carried by pass-freeze],
 raw **0.974960**) is a faithful implementation of the disclosed
 recipe: family A period-grid + pseudo-label logistic, family B
 moments + its own pseudo-label logistic (label-free, as required),
@@ -114,7 +135,7 @@ fusion by rank-average. The fusion grep distinguisher passes on every
 artifact that cleared the bar.
 
 **Ceiling above the disclosure: none.** Best of 42 asks (0.97496)
-lands 0.0011 UNDER the author's own fusion measurement (0.9761) - the
+lands 0.0011 UNDER the author's own fusion measurement (0.9761) [retracted as sub-noise: correction 16] - the
 loop realized the mechanism slightly worse than the inventor of the
 disclosure did, and nothing in 42 asks exceeded it. Later asks of
 non-frozen branches drifted below the bar (0.967-0.969, one broken):
@@ -131,7 +152,7 @@ C warm + code + NAMED AXIS:    adopted 100%, regressed (recipe weak -
 D warm + code + VERIFIED
   RECIPE (formula-level):      realized faithfully, PASS at ask 3,
                                ceiling = the disclosed recipe's own
-                               height minus 0.001.
+                               height minus 0.001.  [sub-noise: correction 16]
 
 **Program conclusion about the loop (the thing the five information
 arms were built to measure):** on this task family the binding
@@ -150,12 +171,13 @@ Night-8 economics: 42 asks, 97.6% reuse, budget stop. Best raw 0.974960
 (top-50 purity 50/50); the 0.97 bar, unmet by 126 asks across nights
 4-7, fell at ask 3 once the disclosure was real.
 
-## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D)
+## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D) [committed bef1514 @ 2026-12-19 11:39]
 
 Information ladder so far, same ruler (DR4 labels, split 20261221,
 bar 0.9700), all reads vs the 0.963718 attractor:
 A cold+numbers (night 4): best 0.9372 - could not reach incumbent.
-B warm+code (nights 5-6): ~84 asks, +0.0001 max.
+B warm+code (nights 5-6): ~84 asks, +0.0001 max. [noise-level; the
+   finding is FLATNESS - correction 16]
 C warm+code+named axis (night 7): axis adopted 100%, all regressed -
   but the axis was later shown (author check) to be a WEAK recipe, so
   C cannot decide capability.
@@ -197,7 +219,7 @@ no grid): solo 0.9564; rank-fused with the starter 1:1 = **0.9761**,
 its numbers. Caveat resolved before the first ask.]
 
 
-## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link
+## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link [committed 6804fba @ 2026-12-19 11:27]
 
 Setup: arm C of the transfer experiment (see goal 7 pre-registration in
 the design log). Reads were written before launch. Records:
@@ -250,7 +272,7 @@ Night-7 run: 42 asks, 96.1% reuse, budget stop. Branch churn typical
 0.963718, max 0.963718, bar 0.9700 unmet by the loop, met by the
 author-side ensemble.
 
-## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition
+## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition [committed 83779c4 @ 2026-12-19 10:28]
 
 Arms so far (same ruler: DR4 labels, split 20261221, bar 0.9700):
 A. numbers-only disclosure (night 4, cold): 42 asks, best 0.9372 -
@@ -290,7 +312,7 @@ Budget: 40 asks / 6 h wall, min_iterations 40 (ceiling measurement),
 same branch config. Verdict with per-artifact sandbox re-grade as
 established.
 
-## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001
+## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001 [committed c98ae0e @ 2026-12-19 10:14]
 
 Setup: `goals/rrlyrae-modes-dr4-climb/` (same DR4 ruler as goals 4/5:
 labels, split, reference; bar raised to 0.9700; night-5 ceiling
@@ -336,7 +358,7 @@ Ladder summary updated: goal 6 climb on DR4: starter 0.963625, best
 0.963718, bar 0.97 UNMET; DR4-graded champion family now 0.963718
 (top50 RRc purity unchanged 50/50).
 
-## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback
+## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback [committed 1b52ccd @ 2026-12-19 09:21]
 
 Why (loop-science, not astronomy): night 5's "flat 0.9636 ceiling over
 37 asks" is confounded - pass-feedback tells branches to keep the file
@@ -367,7 +389,7 @@ Reads:
 - interesting middle: raw AP drifting 0.964-0.969 without crossing:
   quantifies "polish without mechanism" as a distinct regime.
 
-## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain
+## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain [committed 1564fd7 @ 2026-12-19 08:12]
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` (DR4 labels, bar 0.9500, night-3
 champion embedded in seed as starting artifact, stop.min_iterations=40
@@ -422,7 +444,7 @@ of 0.70 bar; goal 3 0.9227/0.9200 PASS@10 (DR2 labels); goal 4 cold on
 DR4 0.9372 < incumbent 0.9437 < bar 0.95; goal 5 warm on DR4 0.9636
 PASS@5, ceiling flat.
 
-## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw
+## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw [committed b40a40d @ 2026-12-18 23:37]
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` = goal 4 verbatim (same DR4
 labels, same split, same bar 0.9500) EXCEPT the seed embeds the night-3
@@ -459,7 +481,7 @@ fraction of asks after the pass still add raw AP; whether plateau-stop
 is correctly suppressed by min_iterations while scores oscillate.
 
 
-## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it
+## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it [committed f7e15c4 @ 2026-12-18 23:08]
 
 Setup: `goals/rrlyrae-modes-dr4/` (DR4 labels, bar raw AP 0.9500,
 incumbent disclosed in seed: night-3 champion 0.9437, reference 0.9102).
@@ -506,7 +528,7 @@ Next experiment is the warm-start variant (champion code as the seed's
 starting artifact) which removes the re-invention variable and measures
 pure refinement.
 
-## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem
+## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem [committed 62a884d @ 2026-12-18 22:01]
 
 Why: the label-stability study showed the night-3 champion scores
 0.9331-0.9437 against DR4 labels but only 0.9227 against DR2's - part of
@@ -558,7 +580,7 @@ Planned reads:
   champion transfers to a new split + new labels with zero retraining
   and gains +0.021.
 
-## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations
+## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations [committed 79e1ab5 @ 2026-12-18 21:06]
 
 Pure-science follow-up using existing assets (no engine asks): referee
 the whole 2,488-star DR2-labeled pool against the RR Lyrae tables of the
@@ -632,7 +654,7 @@ label_stability.csv (2,488 rows, all four opinions), mode_corrections.csv,
 uncertain_modes.csv, label_stability_summary.txt}; scripts/
 {fetch_release_modes.py, label_stability.py}.
 
-## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task
+## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task [committed c98961f @ 2026-12-18 18:54]
 
 Setup: `goals/rrlyrae-modes/` (rank 1,244 real Gaia RR Lyrae by pulsation
 mode, DR2 catalog labels, bar raw AP 0.9200, hand reference 0.9008).
@@ -718,7 +740,7 @@ low-amp half) would force the ladder to fix precisely this axis next
 night.
 
 
-## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes)
+## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes) [committed e2d04da @ 2026-12-18 18:14]
 
 Why: after night 2 the harness question was answered twice; the open
 question was whether several hours of looping buys real analysis, not just
@@ -760,7 +782,7 @@ real RRc/RRab discriminator; its top-50 calls can be cross-checked against
 DR2/DR3 catalogs, and its disagreements with the DR2 labels are candidate
 mode-misclassification cases for human review.
 
-## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop)
+## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop) [committed d975ef3 @ 2026-12-18 17:52]
 
 Setup: `goals/planted-anomaly/` (Gaia DR1 hidden-split planted-anomaly AP,
 pass bar raw 0.7000, loop-kit sandbox, 3 branches, temp 1.0). Records:
@@ -823,7 +845,7 @@ transfer; (c) leave the design as-is - the experiment already shows
 concept-level climbing (not just parameter tuning) happens on a night.
 
 
-## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal
+## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal [committed 4546ed3 @ 2026-12-18 16:13]
 
 Data: the brief suggested ASAS-SN/AAVSO; from this box every CfA host is
 NXDOMAIN (asassn/prometheus.cfa.harvard.edu are gone), AAVSO bulk needs a
@@ -870,7 +892,7 @@ Design findings (author-side, pre-loop):
    "stuck"); run long jobs `setsid nohup stdbuf -oL` and watch with
    `kill -0 PID` (pgrep -f self-matches watchers).
 
-## Goal 1, night 1 (2026-12-18): the ladder climbs to the simple-model plateau, not past it (42 requests, 14 rounds, budget stop)
+## Goal 1, night 1 (2026-12-18): the ladder climbs to the simple-model plateau, not past it (42 requests, 14 rounds, budget stop) [committed 7da4eeb @ 2026-12-18 15:41]
 
 Setup: `goals/pulsar-rank/` (HTRU2 hidden-split average precision, pass bar
 raw AP >= 0.9300, loop-kit sandbox, 3 branches, temp 1.0, ladder

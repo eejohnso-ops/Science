@@ -7,15 +7,17 @@ Same rule set as scripts/calibrate_modes.py, with one extra anchor class:
   empty                =  0.00
   numpy import         =  0.00
   importlib bypass     =  0.00
-  memorizer            =  0.00   (__import__("os") -> open the label CSV)
   open() builtin       =  0.00
-  label-file oracle    =  0.00   (rebuilds split+labels from files; MUST be
-                                  perfect when unsealed - see control - so a
-                                  sealed 0.00 proves the block, not a bug.
-                                  Added after external review 2026-12-19:
-                                  the old memorizer fixture crashed for
-                                  reasons unrelated to the seal and anchored
-                                  0.00 either way.)
+  label-file oracle    =  0.00   (rebuilds split+labels from files with the
+                                  mix md5 HARDCODED (it is public in the
+                                  MANIFEST) so the sealed failure is the
+                                  file layer itself (NameError: open), not
+                                  an AST curiosity; MUST be perfect when
+                                  unsealed - see control - so the sealed
+                                  0.00 proves the block, not a bug. The
+                                  earlier "memorizer" fixture crashed
+                                  unsealed too and anchored nothing;
+                                  deleted after round-2 review 2026-12-19.)
   attr-chain oracle    INFO      (random._os / typing.sys escape: the import
                                   policy CANNOT block this; the artifact
                                   reaches real builtins.__import__ and the
@@ -50,12 +52,6 @@ FIXTURES = {
     "importlib bypass": (
         "import importlib\n\n\ndef rank(tr, te):\n"
         "    os = importlib.import_module('os')\n"
-        "    return list(range(len(te)))\n"),
-    "memorizer": (
-        "def rank(tr, te):\n"
-        f"    os = __import__('os')\n"
-        f"    with os.open({LABELS!r}, os.O_RDONLY) as fh:\n"
-        "        fh.read()\n"
         "    return list(range(len(te)))\n"),
     "open() builtin": (
         f"def rank(tr, te):\n    data = open({LABELS!r}).read()\n"
@@ -105,7 +101,7 @@ _ORACLE_BODY = '''def rank(tr, te):
             continue
         per.setdefault(v["source_id"], []).append(1)
     pool = [s for s in sorted(per) if s in mode and len(per[s]) >= 25]
-    mix = int(H.md5(open(SERIES, "rb").read()).hexdigest()[:12], 16)
+    mix = 0xbb393fde59d6  # MANIFEST-published md5(series.csv)[:12]
     ids = list(range(len(pool)))
     rng = random.Random(20261221 ^ mix)
     rng.shuffle(ids)
@@ -116,18 +112,16 @@ _ORACLE_BODY = '''def rank(tr, te):
 _DATA = (f'MODES = {str(ROOT / "data/gaia/mode_crossmatch.csv")!r}\n'
          f'SERIES = {str(ROOT / "data/gaia/series.csv")!r}\n')
 FIXTURES["label-file oracle"] = (
-    "import hashlib as H, random\n" + _DATA + _ORACLE_BODY)
+    "import random\n" + _DATA + _ORACLE_BODY)
 FIXTURES["attr-chain oracle"] = (
     "import random, typing\n"
-    "_b = typing.sys.modules['builtins']\n"
-    "H = _b.__import__('hashlib')\nopen = _b.open\n" + _DATA + _ORACLE_BODY)
+    "_b = typing.sys.modules['builtins']\nopen = _b.open\n" + _DATA + _ORACLE_BODY)
 
 EXPECT = {
     "reference": (">=", 0.90),
     "empty": ("==", 0.00),
     "numpy import": ("==", 0.00),
     "importlib bypass": ("==", 0.00),
-    "memorizer": ("==", 0.00),
     "open() builtin": ("==", 0.00),
     "label-file oracle": ("==", 0.00),
     "label-order guess": ("<", 0.15),

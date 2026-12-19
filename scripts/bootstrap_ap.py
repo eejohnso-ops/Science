@@ -88,6 +88,6 @@ for pair in [("D night8 fused 0.97496", "B warm attractor 0.9637"),
 
 # night-6 micro-claim: the +0.0001 attractor climb
 a6 = scores(ART["B warm attractor 0.9637"])  # night6 best
-print("\nnote: both members of the +0.0001 claim (0.963625 vs 0.963718)")
-print("are two artifacts whose bootstrap SD is the same table row above;")
-print("any difference below ~0.01 on this split is sampling noise.")
+print("\nnote: the +0.0001 claim (night5 0.963625 vs night6 0.963718) is a")
+print("difference between two near-identical artifacts, far below the")
+print("bootstrap SD of this split (~0.006-0.009): sampling noise, not signal.")

@@ -8,18 +8,28 @@ problems — and a measured answer to the more interesting question:
 
 ("Nights" appear throughout as the program's own session labels. Fact
 check, per the external review: all eight sessions ran inside one ~28-hour
-span on 2026-12-18/19, ask-compute 7–67 minutes each; only session 5
-launched in the evening. FINDINGS correction 15.)
+span on 2026-12-18/19, ask-compute 7–67 minutes each; four (sessions 2–5)
+launched in the evening of 12-18, sessions 1 and 6–8 in daytime.
+FINDINGS correction 15.)
 
 The short version: the loop is a faithful, fast implementer of
 mechanisms you have already verified, and a rare inventor of new ones.
 On a fixed ruler (Gaia DR4 RR Lyrae pulsation-mode classification),
-the binding constraint at every step was **information quality, not
-model capability**. This repo is the full record — goals, verifiers,
+the program's interpretation at every step was that the binding
+constraint is **information quality, not model capability** — one
+model, one task family; the external audit stresses that framing is
+interpretation, not finding. The strongest defensible claim, as the
+second audit put it: *on one in-sample ruler, a small local model in a
+verifier loop turned an author-verified mechanism into a working
+detector within 3 asks (AP 0.975, 95% CI 0.962–0.986), while ~84 warm
+asks without that disclosure produced no significant gain over the
+0.964 starter (paired D−B +0.011, CI +0.003 to +0.021).*
+This repo is the full record — goals, verifiers,
 seeds, transcripts, negative results included — plus the calibration
-discipline that made the numbers trustworthy, **and an external audit
-that caught this program's own errors** (`results/reviews/`). Read the
-audit first if you want to know how much to trust the rest.
+discipline that made the numbers trustworthy, **and two external audits
+that caught this program's own errors, including errors introduced by
+fixing the first one** (`results/reviews/`). Read the audits first if
+you want to know how much to trust the rest.
 
 ## Setup
 
@@ -28,10 +38,12 @@ audit first if you want to know how much to trust the rest.
   loop — one append-only conversation, an executable hidden verifier
   per round, `SCORE: <0..1>` feedback, branching, plateau detection.
   Pinned at loop-kit commit `ed6a63d` for all runs here (later commits
-  are post-review doc/test fixes; harness behavior unchanged).
-- **Model:** a Qwen-family chat model (engine id `qwen4exp-node0`),
-  iq3s-class quantization, served by an ik_llama.cpp-derived layer
-  ("strata") at an OpenAI-compatible endpoint. CPU-only, `nice -n 19`.
+  are post-review doc/test fixes plus two small behavior additions —
+  run-log argv line, fail-closed scaffold template; loop mechanics
+  unchanged).
+- **Model:** Qwen-family chat model (engine id `qwen4exp-node0`),
+  iq3s-class quantization, llama.cpp-derived server, CPU-only
+  inference for the whole program. The loop process ran `nice -n 19`.
   Artifacts run under loop-kit's **import policy** (stdlib allow-list,
   restricted builtins, RLIMIT_CPU/AS). Be clear about what that is and
   is not: it deters and names shortcuts; it is *not* containment —
@@ -46,9 +58,14 @@ audit first if you want to know how much to trust the rest.
   anomaly control. Raw CSVs are gitignored; the **checksums
   (`data/gaia/MANIFEST`) and the full graded split as source_ids
   (`data/gaia/split_source_ids_20261221.csv`) are committed**, so the
-  hidden split is byte-independent.
-- **Budget:** 3 branches, 40 iterations, 6 h wall ceiling — never
-  approached: real per-session ask-compute was 7–67 minutes
+  hidden split is fully documented, and the verifier now ABORTS loudly
+  if `series.csv`'s bytes drift from the pinned md5 (grading on a silently
+  different split is impossible, but note: publishing the split ends its
+  secrecy - future runs on this ruler need a fresh holdout).
+- **Budget:** 3 branches, 40 iterations; wall ceiling 2 h (goal.json
+  `wall_s: 7200`) — 6 h only if the STARTER CLI `--wall-s 21600`
+  override was used, which the run logs do not record. Either ceiling
+  was never approached: real per-session ask-compute was 7–67 minutes
   (306 scored asks total).
 
 ## The eight goals, in order
@@ -56,7 +73,7 @@ audit first if you want to know how much to trust the rest.
 | # | Goal | Question | Verdict |
 |---|------|----------|---------|
 | 1 | `pulsar-rank` | Can the loop beat a hand reference on HTRU2 AP? | Cold-saturated: 42 asks → AP 0.9234, plateau ~0.923, never reached the 0.93 bar |
-| 2 | `planted-anomaly` | Can it find an anomaly planted in real Gaia curves? | Climbs raw AP 0.544→0.6745 overnight from feedback (bar 0.70): rediscovers detrending + shape-hypothesis detection, misses the reference's conditioning trick |
+| 2 | `planted-anomaly` | Can it find an anomaly planted in real Gaia curves? | Climbs raw AP 0.544→0.6745 from feedback alone (bar 0.70): rediscovers detrending + shape-hypothesis detection, misses the reference's conditioning trick |
 | 3 | `rrlyrae-modes` | A real catalog-labeled science task, cold | **First science PASS** at ask 10: AP 0.9227 vs bar 0.92, beats the hand reference (0.9008) |
 | — | label-stability study | Is the ground truth stable? | DR2→DR3→DR4 referee: 0.5–0.7% pool-wide mode flips vs 5.4% in the detector's boundary set (hypergeometric P(X≥9)=8.6e-7, `scripts/study_hypergeom.py`); 8 catalog labels rejected + 1 reclassified as two-mode by both later releases (`results/study/`) |
 | 4 | `rrlyrae-modes-dr4` | DR4 labels, bar 0.95, told the incumbent's score | Plateaus at 0.9372, **below** the disclosed 0.9437 — numbers don't transfer, code does |
@@ -68,7 +85,9 @@ audit first if you want to know how much to trust the rest.
 ## The information ladder (one ruler, arms A–D)
 
 Same DR4 task and hidden split (ruler: DR4 labels, split seed 20261221);
-per-arm bars A/B 0.95, C/D 0.97; pre-calibrated anchors in every arm:
+bars: A 0.95; B spans night 5 (0.95) and night 6 (0.97 — the B
+bootstrap artifact is night 6's); C and D 0.97. Pre-calibrated anchors
+in every arm:
 
 ```
 A  numbers only, cold:            0.9372   never reached the incumbent
@@ -78,7 +97,7 @@ D  warm + code + verified recipe: realized at ask 3, landed at the disclosed
    recipe's own height within noise (0.9750 vs author's 0.9761, CIs overlap)
 
 Paired bootstrap (B=1000, scripts/bootstrap_ap.py): D-B = +0.011 [+0.003,
-+0.021], B-A = +0.022 [+0.007, +0.046] - the ladder is real; differences
++0.021], B-A = +0.026 [+0.007, +0.046] - the ladder is real; differences
 below ~0.01 on this ruler are noise.
 ```
 
@@ -108,8 +127,8 @@ are retracted (FINDINGS correction 16).
 ## What's in here
 
 - `STARTER.md` — the operating brief: ground rules (calibrate first,
-  hidden splits, continuous scores, sealed sandbox policy, pre-commit
-  before overnight runs).
+  hidden splits, continuous scores, import-policy sandbox, pre-commit
+  before every run).
 - `goals/<name>/` — `goal.json` (budgets, branching, stop rules),
   `seed.md` (brief + contract handed to the model), `checks/verify.py`
   (the hidden verifier with its score/rank logic).
@@ -121,8 +140,9 @@ are retracted (FINDINGS correction 16).
   **corrections block**: every night's verdict, every design log, the
   pre-registrations that were genuinely pre-registered, the corrections
   where the author was wrong, and the negative results.
-- `results/reviews/` — the external audit (Claude Opus, 2026-12-19) in
-  full, with the author's triage.
+- `results/reviews/` — both external audits (Claude Opus, 2026-12-19,
+  two rounds — the second auditing the fixes to the first) in full,
+  with the author's triage per round.
 - `results/nightN/` — archived transcripts, per-branch workspaces, and
   the best artifact per night. `results/night8/best/` is the program's
   best detector (fusion ranker, 0.97496 on the hidden DR4 split;
@@ -152,13 +172,12 @@ are retracted (FINDINGS correction 16).
 3. Re-run any anchor suite: `python3 scripts/calibrate_modes_dr4_fuse.py`
    (expect ALL ANCHORS HOLD + one INFO line: the attribute-chain leak is
    documented, not blockable by policy).
-4. Re-grade any archived artifact against its hidden verifier with the
-   sealed sandbox (`loop-kit/sandbox.py`), as the nightly verdicts and
-   the reviewer did.
-5. Re-run a night: the historical invocations (flags and all) are in the
-   design logs of `results/FINDINGS.md` and the `STARTER.md` pattern;
-   persist.py logs `sys.argv` into each run log from loop-kit `a2e6b51`
-   onward.
+4. Re-grade any archived artifact against its hidden verifier through
+   the loop-kit sandbox (`loop-kit/sandbox.py`), as the nightly verdicts
+   and both reviewers did.
+5. Re-run a session: the historical per-run flags were NOT recorded in
+   the logs; `STARTER.md` shows the usual pattern, and persist.py logs
+   the full `sys.argv` into every run log from loop-kit `a2e6b51` on.
 
 Expect score drift on non-anchored pieces: model sampling varies; the
 anchors and pre-registered reads exist precisely so that variance can't

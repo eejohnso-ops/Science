@@ -137,7 +137,27 @@ def load_split():
     if _split_cache is not None:
         return _split_cache
     pool = load_pool()
-    mix = int(hashlib.md5(SERIES.read_bytes()).hexdigest()[:12], 16)
+    series_bytes = SERIES.read_bytes()
+    actual = hashlib.md5(series_bytes).hexdigest()
+    # Loud guard (round-2 review): the committed split
+    # (data/gaia/split_source_ids_20261221.csv) was derived from the
+    # MANIFEST-pinned bytes of series.csv. A re-fetch differing by one
+    # byte silently changes the split seed and every historical number.
+    manifest = DATA_DIR / "MANIFEST"
+    pinned = None
+    if manifest.exists():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[1] == "series.csv":
+                pinned = parts[0]
+    if pinned and actual != pinned:
+        raise SystemExit(
+            f"verify.py: series.csv md5 {actual} != MANIFEST-pinned {pinned}.\n"
+            "The graded split derives from the pinned bytes; grading now would "
+            "silently use a DIFFERENT split.\nRestore the pinned fetch, or "
+            "regenerate via scripts/dump_split_ids.py and void every historical "
+            "number on this data.")
+    mix = int(actual[:12], 16)
     ids = list(range(len(pool)))
     rng = random.Random(SEED_SPLIT ^ mix)
     rng.shuffle(ids)

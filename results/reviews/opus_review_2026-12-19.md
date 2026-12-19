@@ -10,8 +10,13 @@ bootstrapped the AP numbers. Review reproduced below verbatim (pasted
 by the author; findings 3-5 missing from the paste — recovered via the
 bar-quote in the misquote table; the rest may be missing from the record).
 
-Author response: every finding triaged in the commit(s) named at the
-bottom of this file; blockers fixed before publication.
+Author response: every finding triaged; blockers fixed before
+publication (remediation commits listed at the bottom).
+
+Editorial note (round 2): the review text below was pasted by the author
+and is lightly edited - findings 3 and 5, missing from the original
+paste, are restored (full text supplied from the original output); the
+author email quoted in finding 24 is redacted.
 
 ---
 
@@ -51,6 +56,29 @@ contain them, which undermines the pre-registration claim.
      12-18 23:37. Night 8 says 12-20 but was committed 12-19 13:17.
    - Why it matters: an outsider who checks git log sees entries dated
      after they were written, which reads as backdating.
+
+3. BLOCKER: "Eight nights" and "~6 h overnight runs" are false.
+   (README.md:3,33)
+   - Run logs and commits show eight runs of roughly 13-42 minutes
+     each, over about 30 hours of wall clock.
+   - Nights 6, 7 and 8 ran on 12-19 at about 09:21-10:01, 10:33-11:14
+     and 11:46-12:28. Night 1's verdict was committed at 15:41.
+   - Every goal.json sets wall_s: 7200. FINDINGS.md:189 says "6 h wall".
+   - Fix: use "eight runs" or "eight sessions", give the real
+     durations, and state that 6 h was a ceiling that was never
+     reached.
+
+5. FIX-BEFORE-PUBLISH: there's no uncertainty on any AP, and several
+claims are smaller than the noise.
+   - Bootstrap result: 1000 resamples of the 1,239-curve test split
+     give the night-8 best an SD of 0.0063 (95% CI 0.961-0.986).
+   - Claims inside the noise: "+0.0001" (night 6), "stopping 0.0011
+     under the author's own measurement" and "cannot be pushed past
+     the height of the best mechanism" are 0.02-0.2 SD effects.
+   - What holds up: the paired D-B gain has a 95% CI of [+0.0027,
+     +0.0200], so the main ladder result is real.
+   - Fix: report a bootstrap CI for every headline AP. Remove the
+     "ceiling = recipe height - 0.0011" reading.
 
 6. FIX-BEFORE-PUBLISH: everything is tuned and selected on the one split
 it's graded on.
@@ -219,8 +247,8 @@ containing "TODO".
    - Fix: make the template fail closed.
 
 24. NICE-TO-HAVE: publishing the history exposes a personal email. Git
-history carries the author email eejohnso@gmail.com on every commit.
-Rewrite it, or accept it knowingly.
+history carries the author email [author email redacted] on every commit.
+Rewrite it, or accept it knowingly. (Email redacted by the author in this copy.)
 
 ## Claim verification (axis 1)
 
@@ -264,3 +292,16 @@ logs and archived artifacts directly.
   Clean.
 - "Pinned at ed6a63d": true. loop-kit HEAD differs only by LICENSE, and
   ed6a63d predates night 1.
+
+## Author triage - remediation commits (round 1, 2026-12-19)
+
+- loop-kit: `a2e6b51` (sandbox honesty wording + TestDocumentedBoundary
+  regression test, private-project refs marked, exit-code doc fix,
+  fail-closed scaffold template, argv logging).
+- Science: `cb5a067` (corrections block, leak anchors + unsealed
+  controls, committed split + MANIFEST, portable verifiers, README
+  rebuilt, review published), `ccf56c5` (sessions-not-nights +
+  bootstrap uncertainty program).
+
+Round 2 audited these fixes; see
+`results/reviews/opus_review_round2_2026-12-19.md`.

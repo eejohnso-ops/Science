@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Verifier for the rrlyrae-modes-dr4-climb goal: goal 4's ruler (same
-labels, same split, same reference) with the bar raised to 0.9700 - a
-measurement of how far the warm ladder climbs when no ask is ever
-rewarded with pass-feedback freeze.
+"""Verifier for the rrlyrae-modes-dr4-hint goal (arm C): goal 4's ruler
+(same labels, same split, same reference) with the bar raised to 0.9700 -
+does NAMED-AXIS mechanism prose transfer? (Header corrected 2026-12-19
+after external review: cloned from dr4-climb, opening paragraph was
+stale - behavior unchanged.)
 
 No planted signals anywhere. The graded data is entirely real:
   - curves:  data/gaia/series.csv  (Gaia DR1 epoch G photometry, 354 d
