@@ -1,5 +1,46 @@
 # Science project — findings
 
+## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task
+
+Setup: `goals/rrlyrae-modes/` (rank 1,244 real Gaia RR Lyrae by pulsation
+mode, DR2 catalog labels, bar raw AP 0.9200, hand reference 0.9008).
+Records: `results/night3/`.
+
+**Outcome: ask 10 (branch b1, round 4) PASSED: raw AP 0.92273 >= 0.9200**,
+re-verified through the full sandbox path (49/50 of its top-50 are real
+RRc). persist.py then exited by design (`verifier passed` break; note the
+success path, unlike budget/plateau/hold, prints no "stop:" line - the log
+just ends with box totals, which looks like a crash until you read the
+source). Run ended at 12/40 asks because winning IS the stop condition.
+
+Curve: None / 0.0 / 0.0 (cold drafts fall into the aliasing-fold trap
+head-first, anti-correlated at raw 0.23/0.16) -> 0.6293 (ask 8) ->
+**1.0 PASS (ask 10)** -> siblings trail (0.50, 0.26).
+
+**What the champion (231 lines) did that the cold drafts and my v1
+reference could not**: (1) took the kurtosis hint from feedback (0.809)
+as the seed statistic; (2) invented pseudo-label bootstrapping - derives
+labels from the kurtosis ranking of the UNLABELED train pool, then fits
+logistic weights over shape stats (self-distillation of its best single
+feature); (3) tamed the fold trap by constraining the period grid to the
+physically stated 0.19-0.735 d band with coarse+refine passes - folding
+only where aliasing cannot hide, instead of my broad grid. Final raw AP
+0.9227 vs hand reference 0.9008: **the overnight artifact outperforms the
+author's best hand build by +0.022 raw AP on real catalog truth.**
+
+**Real deliverables** (`results/night3/champion_top200.csv`): the 200
+highest-confidence RRc calls on real stars, DR2-annotated: first
+disagreement at position 12; at the RRc-prior budget (top 321) 41
+DISAGREEMENTS with DR2 mode labels - each is either a champion false
+positive or a candidate DR2 mode misclassification; a human review
+shortlist. That is the analysis the several hours were for.
+
+Ask economics: 12 asks, ~50 s each, 98% reuse; the run spent 6/12 asks in
+the fold trap before the kurtosis feedback line reframed the problem -
+the feedback design (naive-stat APs including kurt^ 0.809) is what bought
+the pass, an honest hint-mechanism transfer result to bank.
+
+
 ## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes)
 
 Why: after night 2 the harness question was answered twice; the open

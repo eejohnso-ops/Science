@@ -1,0 +1,18 @@
+goal: rank.py orders the hidden 1,244-curve Gaia RR Lyrae test split most-first-overtone (RRc)-like-first;
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes/checks/verify.py  branches 3
+yield: engine reading a prompt - waiting 30.0s
+   1 fail score None reuse 0.9928 cache {'parked': 1, 'restored': 1, 'spilled': 0} in 30.1s [b0]
+   2 fail score 0.0 reuse 0.9928 cache {'parked': 1, 'restored': 1, 'spilled': 0} in 98.6s [b1]
+   3 fail score 0.0 reuse 0.9928 cache {'parked': 1, 'restored': 1, 'spilled': 0} in 57.8s [b2]
+   4 fail score None reuse 0.1892 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 17.7s [b0]
+   5 fail score 0.0 reuse 0.1835 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 19.5s [b1]
+   6 fail score 0.0 reuse 0.2422 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 53.9s [b2]
+   7 fail score 0.0 reuse 0.9953 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 28.4s [b0]
+   8 fail score 0.6293 reuse 0.9844 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 11.2s [b1]
+   9 fail score 0.5329 reuse 0.9284 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 12.1s [b2]
+branch: retired b0, forked b1 -> b3
+  10 PASS score 1.0 reuse 0.9494 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 57.7s [b1]
+  11 fail score 0.5041 reuse 0.9466 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 15.9s [b2]
+  12 fail score 0.2558 reuse 0.9992 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 24.5s [b3]
+branch: retired b2, forked b1 -> b4
+box totals over the run: prompt 644213 reused 631137 reuse 0.9797
