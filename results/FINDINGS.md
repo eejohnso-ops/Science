@@ -1,5 +1,55 @@
 # Science project — findings
 
+## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height
+
+Setup: arm D (see goal 8 pre-registration + pre-launch correction).
+Records: `results/night8/`.
+
+**Pre-registered read: BREAK.** First PASS at ask 3 (smoke and night
+alike); 23/42 asks passed; budget stop. The winner (b7, passed ask 40,
+raw **0.974960**) is a faithful implementation of the disclosed
+recipe: family A period-grid + pseudo-label logistic, family B
+moments + its own pseudo-label logistic (label-free, as required),
+fusion by rank-average. The fusion grep distinguisher passes on every
+artifact that cleared the bar.
+
+**Ceiling above the disclosure: none.** Best of 42 asks (0.97496)
+lands 0.0011 UNDER the author's own fusion measurement (0.9761) - the
+loop realized the mechanism slightly worse than the inventor of the
+disclosure did, and nothing in 42 asks exceeded it. Later asks of
+non-frozen branches drifted below the bar (0.967-0.969, one broken):
+the pass-freeze regime again pins the archived best while exploration
+oscillates around it.
+
+**The information ladder, complete, same ruler throughout (DR4, split
+20261221, bar 0.9700), all arms pre-calibrated:**
+A numbers-only, cold:          best 0.9372 - never reached the incumbent.
+B warm + code:                 0.963625 -> 0.963718 in ~84 asks.
+C warm + code + NAMED AXIS:    adopted 100%, regressed (recipe weak -
+                               author check: the axis was a correlation
+                               misattributed as mechanism).
+D warm + code + VERIFIED
+  RECIPE (formula-level):      realized faithfully, PASS at ask 3,
+                               ceiling = the disclosed recipe's own
+                               height minus 0.001.
+
+**Program conclusion about the loop (the thing the five information
+arms were built to measure):** on this task family the binding
+constraint is INFORMATION QUALITY, not model capability: give the
+loop a verified recipe at formula level and it converts it into a
+working, label-free implementation in single-digit asks; give it
+budget and a named-but-unverified idea and it executes the idea
+faithfully into a wall. Unsolicited mechanism invention was
+observed exactly once across the program (night 5's fast 1-harmonic
+search, forced by the CPU-kill constraint). Working model of the
+harness for research: AUTHOR verifies candidate mechanisms cheaply
+(ensemble_check.py: 10 minutes), LOOP industrializes them reliably.
+The loop is a faithful, fast implementer and a rare inventor.
+
+Night-8 economics: 42 asks, 97.6% reuse, budget stop. Best raw 0.974960
+(top-50 purity 50/50); the 0.97 bar, unmet by 126 asks across nights
+4-7, fell at ask 3 once the disclosure was real.
+
 ## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D)
 
 Information ladder so far, same ruler (DR4 labels, split 20261221,

@@ -1,0 +1,8 @@
+raw AP=0.974960  pass bar=0.9700  prevalence floor=0.2526  reference=0.9102
+single naive stat AP: std^ 0.504  stdv 0.154  lag-mad^ 0.274  lag-madv 0.196  kurt^ 0.878  kurtv 0.150
+top-50 returned: 50 RRc / 0 RRab
+profiles [n_epochs span_d std_mag skew lag-mad kurt]:
+  your first 10 correct: [  67.2000  357.5647    0.1472    0.2219    0.2192    1.5149]
+  RRc mean:     [  76.4888  348.1057    0.1546   -0.0027    0.2017    1.7540]
+  RRab mean:    [  73.6317  350.5760    0.2328   -0.5532    0.2335    2.2649]
+SCORE: 1.0000
