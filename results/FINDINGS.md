@@ -1,5 +1,52 @@
 # Science project — findings
 
+## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it
+
+Setup: `goals/rrlyrae-modes-dr4/` (DR4 labels, bar raw AP 0.9500,
+incumbent disclosed in seed: night-3 champion 0.9437, reference 0.9102).
+Records: `results/night4/`.
+
+**Outcome: NO PASS. Budget stop at 42 asks. Best raw AP 0.93723**
+(re-verified through the sandbox; top-50 = 50/50 DR4 RRc) - i.e. the
+climb *never reached the disclosed incumbent*, plateauing 0.0065 raw
+below it, 0.0128 below the bar.
+
+Curve: 0.81 cold (branch b1, first ask) -> 0.916 ask 7 -> 0.928 ask 16
+-> 0.935 ask 28 -> oscillating micro-gains 0.9364/0.9367/0.9372 for the
+last 12 asks. Qualitatively different from night 3: no fold-trap
+anti-correlation phase, monotone, cheap asks (9-40 s vs ~50 s; total run
+~25 min, 97% reuse). Cleaner labels + honest disclosure of a working
+approach lifted cold drafts from raw 0.23 to ~0.84 (smoke), and the
+ladder got to reference-level (0.91) in ONE ask pair.
+
+**What the plateau actually was** (the interesting part): the finalist
+(109 lines, vs the champion's 231) is a pure 3-moment blend -
+kurt/skew/std MAD-normalized on train, weights hand-tuned by one decimal
+per ask. Its own code comments record the death spiral: "Previous score
+with weights (-1.0, 1.4, -0.15) got raw AP 0.9368... gains ... are
+diminishing." Pure-sample-moment blending saturates at ~0.937 on this
+problem under clean labels. The two mechanisms that broke through that
+ceiling on night 3 - logistic weights LEARNED from kurtosis-bootstrap
+pseudo-labels, and a physically-bounded period-fold grid for the shape
+signal - were never re-invented, though the seed disclosed that a
+0.9437 detector exists. Top-100 candidate overlap with the champion:
+84/100 - same star family, worse tail.
+
+**Cross-label robustness:** the night-4 finalist graded on DR2 scores
+0.9063 vs the night-3 champion's 0.9227 - the ordering is consistent
+across label generations; night 3's recipe is simply the better detector
+on both truths.
+
+**Read:** the refinement question (can the loop improve past the best
+artifact?) is still OPEN, because the loop first has to REACH the
+incumbent, and score-disclosure without mechanism-disclosure failed to
+transfer it. This is a clean negative result about hint design, the
+complement of night 3's positive one (kurt^ feedback line transferred a
+mechanism): NUMBERS transfer calibration, CODE transfers capability.
+Next experiment is the warm-start variant (champion code as the seed's
+starting artifact) which removes the re-invention variable and measures
+pure refinement.
+
 ## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem
 
 Why: the label-stability study showed the night-3 champion scores
