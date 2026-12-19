@@ -1,0 +1,12 @@
+B=1000 bootstrap over the 1,239-curve hidden split
+D night8 fused 0.97496   point=0.974960  boot SD=0.0064  95% CI [0.9616, 0.9857]
+B warm attractor 0.9637  point=0.963718  boot SD=0.0086  95% CI [0.9436, 0.9785]
+A cold best 0.9372       point=0.937230  boot SD=0.0101  95% CI [0.9158, 0.9556]
+reference 0.9102         point=0.910160  boot SD=0.0202  95% CI [0.8713, 0.9472]
+
+paired D night8 fused 0.97496 - B warm attractor 0.9637: SD=0.0047  95% CI [+0.0026, +0.0211]
+paired B warm attractor 0.9637 - A cold best 0.9372: SD=0.0097  95% CI [+0.0066, +0.0457]
+
+note: both members of the +0.0001 claim (0.963625 vs 0.963718)
+are two artifacts whose bootstrap SD is the same table row above;
+any difference below ~0.01 on this split is sampling noise.

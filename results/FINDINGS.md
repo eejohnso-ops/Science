@@ -78,6 +78,27 @@ record, all verified by the author before being recorded:
     measurements on it, and finals are graded on it. Treat 0.97496-style
     values as upper bounds on that ruler; a fresh-holdout re-grade is the
     first task of the next phase.
+15. **"Eight nights / ~6 h overnight runs" was packaging, not fact.**
+    The eight "nights" are eight sessions, all run between 2026-12-18
+    ~09:00 and 2026-12-19 ~13:17 (one ~28 h span; only goal 5 launched
+    in the evening). Per-session ask-compute (sum of per-ask seconds
+    from the run logs): 7-67 min (night 1: 67; night 3: 7 — it stopped
+    at the pass, ask 12; the rest 13-43). The 6 h (wall_s 7200) was a
+    ceiling never approached. Total scored asks: 306.
+16. **Uncertainty now reported; sub-noise readings removed.** Bootstrap
+    (B=1000 resamples of the 1,239-curve hidden split;
+    `scripts/bootstrap_ap.py`, output `results/uncertainty.txt`):
+    AP sampling SD ~0.006 (fused detector) to ~0.02 (hand reference);
+    night-8 best 95% CI [0.9616, 0.9857]. Consequences:
+    (a) night 6's "+0.0001" and night 8's "ceiling = recipe height
+    - 0.0011" are INSIDE noise and are no longer read as findings -
+    the real night-6 result is FLATNESS (no mechanism beat the
+    attractor in ~84 asks), and night-8's 0.97496 is indistinguishable
+    from the author's own 0.9761.
+    (b) the ladder's headline contrasts survive the paired bootstrap:
+    D-B = +0.011 [95% CI +0.003, +0.021], B-A = +0.022 [+0.007, +0.046].
+    Any difference below ~0.01 on this ruler is noise; future verdicts
+    must quote CIs.
 
 ## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height
 

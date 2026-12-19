@@ -1,10 +1,15 @@
-# Overnight Loops Against Real Survey Data
+# Loop Sessions Against Real Survey Data
 
-Eight nights, one local LLM, one persistent loop, real Gaia data. A
+Eight sessions, one local LLM, one persistent loop, real Gaia data. A
 one-person experiment in whether a small local model driven by a
 verifier-in-the-loop harness can do useful work on genuine astronomy
 problems — and a measured answer to the more interesting question:
 **what information does a loop actually need to improve?**
+
+("Nights" appear throughout as the program's own session labels. Fact
+check, per the external review: all eight sessions ran inside one ~28-hour
+span on 2026-12-18/19, ask-compute 7–67 minutes each; only session 5
+launched in the evening. FINDINGS correction 15.)
 
 The short version: the loop is a faithful, fast implementer of
 mechanisms you have already verified, and a rare inventor of new ones.
@@ -42,7 +47,9 @@ audit first if you want to know how much to trust the rest.
   (`data/gaia/MANIFEST`) and the full graded split as source_ids
   (`data/gaia/split_source_ids_20261221.csv`) are committed**, so the
   hidden split is byte-independent.
-- **Budget:** ~6 h overnight runs, 3 branches, 40 iterations.
+- **Budget:** 3 branches, 40 iterations, 6 h wall ceiling — never
+  approached: real per-session ask-compute was 7–67 minutes
+  (306 scored asks total).
 
 ## The eight goals, in order
 
@@ -54,9 +61,9 @@ audit first if you want to know how much to trust the rest.
 | — | label-stability study | Is the ground truth stable? | DR2→DR3→DR4 referee: 0.5–0.7% pool-wide mode flips vs 5.4% in the detector's boundary set (hypergeometric P(X≥9)=8.6e-7, `scripts/study_hypergeom.py`); 8 catalog labels rejected + 1 reclassified as two-mode by both later releases (`results/study/`) |
 | 4 | `rrlyrae-modes-dr4` | DR4 labels, bar 0.95, told the incumbent's score | Plateaus at 0.9372, **below** the disclosed 0.9437 — numbers don't transfer, code does |
 | 5 | `rrlyrae-modes-dr4-warm` | Same, but the champion's code is seeded in-context | PASS at ask 5 (0.9636); 37 further asks: zero raw gain |
-| 6 | `dr4-climb` | How much do 42 more honest asks buy on the warm starter? | +0.0001 (one rank position). ~84 warm asks agree on the 0.9637 attractor |
+| 6 | `dr4-climb` | How much do 42 more honest asks buy on the warm starter? | +0.0001 — inside sampling noise (<0.01) on this ruler. The real finding is FLATNESS: across ~84 warm asks no mechanism beat the 0.9637 attractor |
 | 7 | `dr4-hint` | Does naming the improvement axis help? | Prose adopted by 100% of branches, everything regressed — the hint itself was a correlation misread as a mechanism |
-| 8 | `dr4-fuse` | Does a **verified** formula-level recipe work as disclosure? | **PASS at ask 3** (b2's ask-3 artifact; 23/42 *ask-level* passes mostly pass-freeze resubmissions), best 0.97496 — a faithful implementation of the disclosed fusion, stopping 0.0011 under the author's own measurement |
+| 8 | `dr4-fuse` | Does a **verified** formula-level recipe work as disclosure? | **PASS at ask 3** (b2's ask-3 artifact; 23/42 *ask-level* passes mostly pass-freeze resubmissions), best 0.97496 (95% CI 0.962–0.986) — a faithful implementation of the disclosed fusion, statistically indistinguishable from the author's own 0.9761 |
 
 ## The information ladder (one ruler, arms A–D)
 
@@ -67,7 +74,12 @@ per-arm bars A/B 0.95, C/D 0.97; pre-calibrated anchors in every arm:
 A  numbers only, cold:            0.9372   never reached the incumbent
 B  warm + champion code:          0.9637   flat over ~84 asks
 C  warm + code + named axis:      adopted 100%, regressed  (axis was weak, not the loop)
-D  warm + code + verified recipe: realized at ask 3, ceiling = recipe's own height - 0.0011
+D  warm + code + verified recipe: realized at ask 3, landed at the disclosed
+   recipe's own height within noise (0.9750 vs author's 0.9761, CIs overlap)
+
+Paired bootstrap (B=1000, scripts/bootstrap_ap.py): D-B = +0.011 [+0.003,
++0.021], B-A = +0.022 [+0.007, +0.046] - the ladder is real; differences
+below ~0.01 on this ruler are noise.
 ```
 
 Arms C and D were genuinely pre-registered (predictions committed ~5–7
@@ -88,7 +100,10 @@ every number above was tuned and selected on the same hidden split it is
 graded on — per-round feedback is computed from test labels, and the
 bars themselves were set from author measurements on that split. Treat
 these as selection-in-sample values; a fresh-holdout re-grade of the
-final detectors is the first task of the next phase.
+final detectors is the first task of the next phase. **Uncertainty:**
+all headline APs carry bootstrap CIs (`results/uncertainty.txt`);
+the program's sub-noise readings ("+0.0001", "ceiling = height − 0.0011")
+are retracted (FINDINGS correction 16).
 
 ## What's in here
 
@@ -117,6 +132,8 @@ final detectors is the first task of the next phase.
   summary with the recorded enrichment test.
 - `data/gaia/MANIFEST`, `data/gaia/split_source_ids_20261221.csv` —
   committed checksums and the exact graded split (2,478 source_ids).
+- `results/uncertainty.txt` (`scripts/bootstrap_ap.py`) — bootstrap
+  CIs/SDs for every headline AP on the DR4 ruler.
 - `reference/` — the hand-written reference solutions used for
   calibration.
 - `results/radio_feasibility.md` — probe record for the next phase:
