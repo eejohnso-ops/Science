@@ -1,0 +1,57 @@
+goal: rank.py orders the hidden 1,239-curve Gaia RR Lyrae test split most-RRc-first against GAIA DR4 mode 
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-climb/checks/verify.py  branches 3
+   1 fail score 0.0 reuse 0.9984 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 147.7s [b0]
+   2 fail score 0.9911 reuse 0.9984 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 38.3s [b1]
+   3 fail score None reuse 0.9984 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 32.9s [b2]
+   4 fail score 0.9911 reuse 0.9991 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 32.3s [b0]
+   5 fail score 0.9911 reuse 0.9992 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 31.8s [b1]
+   6 fail score 0.7634 reuse 0.9992 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 35.7s [b2]
+   7 fail score 0.9911 reuse 0.967 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 31.8s [b0]
+   8 fail score 0.9911 reuse 0.966 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 32.2s [b1]
+   9 fail score 0.9911 reuse 0.9653 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 31.0s [b2]
+reseed(fresh): retired b1, seeded b3 from the seed prompt (best score stuck 2 rounds)
+  10 fail score 0.9912 reuse 0.9715 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 64.0s [b0]
+  11 fail score 0.9911 reuse 0.9766 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 30.2s [b2]
+  12 fail score 0.9556 reuse 0.9984 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 86.9s [b3]
+branch: retired b2, forked b0 -> b4
+  13 fail score 0.9912 reuse 0.9799 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 56.8s [b0]
+  14 fail score 0.9508 reuse 0.957 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 82.6s [b3]
+  15 fail score 0.9911 reuse 0.9996 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 32.1s [b4]
+  16 fail score 0.9912 reuse 0.8422 cache {'parked': 2, 'restored': 1, 'spilled': 1} in 59.4s [b0]
+  17 fail score 0.9508 reuse 0.9652 cache {'parked': 2, 'restored': 1, 'spilled': 1} in 78.5s [b3]
+  18 fail score 0.9911 reuse 0.8385 cache {'parked': 2, 'restored': 1, 'spilled': 1} in 35.9s [b4]
+  19 fail score 0.9912 reuse 0.9834 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 58.1s [b0]
+  20 fail score 0.9508 reuse 0.97 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 77.3s [b3]
+  21 fail score 0.9911 reuse 0.9835 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 30.8s [b4]
+branch: retired b3, forked b4 -> b5
+  22 fail score 0.9912 reuse 0.9854 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 57.3s [b0]
+  23 fail score 0.9911 reuse 0.9854 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 30.6s [b4]
+  24 fail score 0.9911 reuse 0.9998 cache {'parked': 2, 'restored': 2, 'spilled': 0} in 29.4s [b5]
+reseed(elite): retired b4, seeded b6 from the archived best (score 0.9912) (best score stuck 4 rounds)
+  25 fail score 0.9911 reuse 0.9869 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 33.2s [b0]
+  26 fail score 0.9911 reuse 0.9885 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 30.7s [b5]
+  27 fail score 0.9715 reuse 0.5508 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 62.9s [b6]
+  28 fail score 0.9911 reuse 0.9896 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 30.1s [b0]
+  29 fail score 0.9911 reuse 0.9881 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 30.8s [b5]
+  30 fail score 0.9912 reuse 0.9682 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 56.6s [b6]
+reseed(fresh): retired b5, seeded b7 from the seed prompt (best score stuck 6 rounds)
+  31 fail score 0.9912 reuse 0.9891 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 58.6s [b0]
+  32 fail score 0.9912 reuse 0.9753 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 56.4s [b6]
+  33 fail score 0.4659 reuse 0.9984 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 125.3s [b7]
+plateau held: fresh arm(s) b6 b7 still under the ticket floor (4 asks)
+  34 fail score 0.9912 reuse 0.9912 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 56.9s [b0]
+  35 fail score 0.9912 reuse 0.9768 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 56.6s [b6]
+  36 fail score 0.9784 reuse 0.5224 cache {'parked': 3, 'restored': 2, 'spilled': 0} in 116.7s [b7]
+reseed(elite): retired b0, seeded b8 from the archived best (score 0.9912) (best score stuck 8 rounds)
+plateau held: fresh arm(s) b7 b8 still under the ticket floor (4 asks)
+  37 fail score 0.9715 reuse 0.9805 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 58.8s [b6]
+  38 fail score 0.9911 reuse 0.9644 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 32.4s [b7]
+  39 fail score 0.8491 reuse 0.9991 cache {'parked': 3, 'restored': 2, 'spilled': 1} in 92.6s [b8]
+plateau held: fresh arm(s) b7 b8 still under the ticket floor (4 asks)
+  40 fail score 0.9912 reuse 0.9852 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 55.7s [b6]
+  41 fail score 0.4659 reuse 0.9762 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 117.1s [b7]
+  42 fail score 0.9749 reuse 0.9649 cache {'parked': 3, 'restored': 3, 'spilled': 0} in 124.7s [b8]
+reseed(fresh): retired b7, seeded b9 from the seed prompt (best score stuck 10 rounds)
+plateau held: fresh arm(s) b8 b9 still under the ticket floor (4 asks)
+stop: budget - iterations 42
+box totals over the run: prompt 1311293 reused 1285443 reuse 0.9803

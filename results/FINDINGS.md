@@ -1,5 +1,51 @@
 # Science project — findings
 
+## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001
+
+Setup: `goals/rrlyrae-modes-dr4-climb/` (same DR4 ruler as goals 4/5:
+labels, split, reference; bar raised to 0.9700; night-5 ceiling
+artifact 0.963625 embedded byte-identical as starter; NO ask can pass,
+so every one of 42 rounds is live failure feedback with the raw gap
+printed). Records: `results/night6/`.
+
+**Result: max raw AP across all 42 asks AND all 10 saved artifacts =
+0.963718 (+0.000093 = one rank-position swap over the starter).**
+Best artifact (b0, ask 10) re-verified through the sandbox. Final
+branch states: 3 at 0.9636-0.9637 (the attractor), 2 exactly at the
+starter, 4 fell off (0.587-0.952), elite/fresh reseeds (b8 0.952,
+b9 late) re-derived champion-level but never beat it. 42 asks,
+98.0% reuse.
+
+Not fiddling - the plateau is not conservatism. The night's edits
+DID reach for mechanisms: multi-harmonic fits, folded-curve skewness
+(the aliasing trap domain again), combined kurt+skew pseudo-labels -
+the diff from the starter is 20 hunks, a rewrite of the fitting core.
+Every such try landed at or below the attractor. The failure-feedback
+regime produced mechanism SEARCH; what it did not produce is a
+mechanism that WORKS beyond 0.9636.
+
+**Combined with night 5: ~84 warm-seeded asks against the same 0.9636
+line, once with pass-freeze feedback and once with live failure
+feedback: same wall, both regimes.** The flat ceiling survives its
+confound check - the honest negative result the program was built to
+be able to produce.
+
+What this does NOT rule out (and names the next treatment): all arms
+shared one information condition - the loop had the CODE and the
+SCORE, never a VERBAL description of a candidate missing mechanism.
+The transfer experiment is now a clean three-arm design:
+numbers-only (night 4: failed to reach), code (night 5: one
+mechanism, pass), mechanism-description (untested: can prose about
+e.g. per-curve noise deconvolution of moments at low amplitude break
+the 0.9636 attractor?). Pre-registered reads: break = disclosure
+granularity, not just code, is the binding constraint on loop
+capability; no break = the boundary is a capability line of the
+model on this task family, not an information line.
+
+Ladder summary updated: goal 6 climb on DR4: starter 0.963625, best
+0.963718, bar 0.97 UNMET; DR4-graded champion family now 0.963718
+(top50 RRc purity unchanged 50/50).
+
 ## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback
 
 Why (loop-science, not astronomy): night 5's "flat 0.9636 ceiling over
