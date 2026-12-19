@@ -1,0 +1,26 @@
+{
+  "objective": "rank.py orders the hidden 1,244-curve Gaia RR Lyrae test split most-first-overtone (RRc)-like-first; SCORE = average precision normalized (random 0.00, pass bar AP 0.9200 = 1.00); pass = raw AP >= 0.9200",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "verifier": {
+    "cmd": ["python3", "/home/eejohnso/Projects/Science/goals/rrlyrae-modes/checks/verify.py"],
+    "timeout_s": 300
+  },
+  "sampling": {"temperature": 1.0},
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "budget": {
+    "wall_s": 7200,
+    "iterations": 40,
+    "output_tokens": 120000,
+    "context_tokens": 90000
+  },
+  "stop": {
+    "plateau_after": 6
+  }
+}
