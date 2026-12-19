@@ -40,6 +40,39 @@ the fold trap before the kurtosis feedback line reframed the problem -
 the feedback design (naive-stat APs including kurt^ 0.809) is what bought
 the pass, an honest hint-mechanism transfer result to bank.
 
+### Night-3 disagreement review (scripts/review_disagreements.py)
+
+Pre-screened the 41 champion-vs-DR2 disagreements (model says RRc in its
+top-319, DR2 says RRab) and the 41 missed RRc (DR2 RRc ranked below 319).
+Tier rules combine the DR2 period value+error with literature-typical
+asteroseismology regimes (RRab fundamentals ~0.40-0.78 d; RRc overtones
+~0.24-0.52 d) and the random-phase moments.
+
+- **41 disagreements: 7 LABEL_SUSPECT, 34 AMBIGUOUS, 0 obvious-model-error.**
+  The three strongest label suspects are DR2 "RRab" with fundamental
+  periods of 0.364-0.381 d - short for a fundamental mode, with clean
+  small-error photometry and sinusoidal-ish moments:
+  4663571083115653760, 4660187572313632128, 4663559572601398272
+  (candidates for DR2 mode misclassification, or a real short-period RRab
+  population). Three more ("RRab" at P 0.80-0.87 d) are weaker suspects -
+  long-period metal-rich RRab at >0.8 d are real, so regime bounds at the
+  long end are soft.
+- **Both failure modes concentrate at LOW AMPLITUDE**: disagreement
+  amplitudes median 0.131 mag vs pool median 0.202 (q25 0.156) - the
+  bottom fifth of the pool. Additive photometric noise attenuates the
+  phase-curve skew toward sinusoidal exactly when amplitude is small, so
+  genuine RRab with amp ~0.1 look RRc - and genuine low-amp RRc get
+  missed too (missed-RRc amps median 0.172). The champion's failure axis
+  is noise attenuation at low amplitude, an identified and nameable
+  engineering gap (per-curve moment deconvolution by formal error), not a
+  vague ceiling.
+- Files: results/night3/disagreements_review.csv (tiered, 41 rows) and
+  results/night3/missed_rrc.csv (41 rows, ranks 320-56x).
+
+Side note for goal design: an amplitude-stratified pass metric (AP within
+low-amp half) would force the ladder to fix precisely this axis next
+night.
+
 
 ## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes)
 
