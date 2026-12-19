@@ -1,5 +1,20 @@
 # Science project — findings
 
+## Clean-holdout transfer test E1 (2026-12-19) [committed 2026-12-19]
+
+Full write-up: `results/holdout_clean.md`, script
+`scripts/clean_holdout.py`. Headline: scoring the historic detectors on
+the 603 pool stars whose labels NEVER entered any verifier feedback
+(train halves of both split generations): reference 0.9056 (test 0.9102
+- transfers), night-3 champion 0.8926 (test 0.9437 - inflated ~0.05 by
+goal-3 feedback), arm-B attractor 0.9576 (test 0.9637 - transfers),
+arm-D fused 0.9607 (test 0.9750). **Paired D−B on clean labels:
++0.003, CI [-0.011, +0.020] - the top rung's score gain was selection
+inflation.** The loop's BEHAVIOR claims (verified recipe realized at
+ask 3, code inspected, greps passed) are untouched; the ladder's
+SCORE heights are partly ruler artifacts, now measured rather than
+caveated.
+
 ## Corrections after external review (2026-12-19, Claude Opus, two rounds;
 full texts: `results/reviews/opus_review_2026-12-19.md`,
 `results/reviews/opus_review_round2_2026-12-19.md`)
