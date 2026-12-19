@@ -1,0 +1,10 @@
+goal: rank.py orders the hidden 1,239-curve Gaia RR Lyrae test split most-first-overtone (RRc)-like-first 
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4/checks/verify.py  branches 3
+   1 fail score 0.0 reuse 0.0 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 28.5s [b0]
+   2 fail score 0.8026 reuse 0.9933 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 28.0s [b1]
+   3 fail score 0.0 reuse 0.9933 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 35.9s [b2]
+   4 fail score 0.018 reuse 0.2915 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 23.1s [b0]
+   5 fail score 0.8379 reuse 0.2566 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 17.0s [b1]
+   6 fail score 0.0 reuse 0.2011 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 154.6s [b2]
+stop: budget - iterations 6
+box totals over the run: prompt 15797 reused 5155 reuse 0.3263

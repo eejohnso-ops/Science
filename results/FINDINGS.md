@@ -1,5 +1,55 @@
 # Science project — findings
 
+## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem
+
+Why: the label-stability study showed the night-3 champion scores
+0.9331-0.9437 against DR4 labels but only 0.9227 against DR2's - part of
+its "error bar" was DR2 label noise. Re-basing on DR4 makes the labels
+cleaner AND raises the measured difficulty: the ladder's classic
+relation (bar just above the best existing artifact) now sits at 0.95,
+where the champion lands at 0.9437. The scientific question changes
+from "can the loop discover a working recipe" (answered, goal 3) to
+"can it refine beyond the best solution that exists" - the mode
+persist-mode was built for but never measured against a real target.
+
+Setup: goals/rrlyrae-modes-dr4/ cloned from goal 3. Labels: DR4
+vari_rrlyrae via the fetch_release_modes.py crossmatch (dr4_pf/dr4_p1_o);
+DR4 two-mode solutions dropped as ambiguous truth. The pool grows to
+2,478 - 19 stars DR2 called BOTH but DR4 resolves to one mode join the
+task. Split seed NEW: 20261221 (goal 3's hidden half is not reused;
+the champion saw no labels, so its code remains a legitimate entrant).
+Halves 1,239/1,239; RRc prevalence in test 0.2526.
+
+Measured ladder through the exact sandbox path (before any ask):
+  naive: std^ 0.504, lag-mad^ 0.274, kurt^ 0.878 (skew withheld from the
+    feedback row as before, measured 0.849);
+  hand reference v3: 0.9102 (cleaner labels lift it +0.009);
+  night-3 champion: **0.9437** (+0.021 free from cleaner labels);
+  bar AP_PASS 0.9500 - above every artifact in existence.
+Anchor suite scripts/calibrate_modes_dr4.py: 12/12 hold, including the
+NEW anchor class - night-3 champion normalized 0.991 but exit 1: the bar
+is verified to exceed the best thing that exists.
+
+Smoke 1 (results/smoke-modes-dr4-1): cold drafts behave completely
+differently than goal 3's (which anti-correlated at 0.23/0.16). One
+branch reaches raw ~0.81 on its FIRST attempt and 0.84 on the second -
+the seed now honestly discloses that a moments+bounded-grid detector
+reaching 0.9437 exists, and the kurt^ 0.878 feedback line is a wide
+open door under clean labels. Two branches still score 0.0 (contract/
+fold failures). Interpretation for the night: cold-start dispersion is
+high (0.0 vs 0.84); the interesting measurement is what happens between
+0.84 and the 0.9437 incumbent, and whether anything crosses it.
+
+Planned reads:
+- pass (>=0.9500) = the loop refines past the best artifact on cleaner
+  truth - the strongest end-to-end result the harness can produce;
+- plateau just below 0.9437-0.95 = invention ceiling located precisely
+  (and with clean labels, plateau residuals become astrophysically
+  interpretable again);
+- champion-as-baseline also tests label-rebase generality: the goal-3
+  champion transfers to a new split + new labels with zero retraining
+  and gains +0.021.
+
 ## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations
 
 Pure-science follow-up using existing assets (no engine asks): referee
