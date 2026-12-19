@@ -1,5 +1,36 @@
 # Science project — findings
 
+## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback
+
+Why (loop-science, not astronomy): night 5's "flat 0.9636 ceiling over
+37 asks" is confounded - pass-feedback tells branches to keep the file
+frozen (persist.py line ~611). The measurement we want is: GIVEN the
+best artifact (night-5 winner embedded byte-identical, raw 0.9636) and
+NEVER letting any ask taste pass-feedback, does the ladder climb?
+
+Setup: goals/rrlyrae-modes-dr4-climb/ - goal 4/5's exact ruler (same
+DR4 labels, same split 20261221, same reference) with AP_PASS 0.9700.
+Ladder: reference 0.9102, night-3 champion 0.9437, seeded starter
+0.963625, bar 0.9700. stop.min_iterations=40 (no early stop either
+way - plateau_after can still fire). Seed = goal-5 warm seed re-based:
+night-5 artifact verbatim, disclosures say 0.9636/0.9700.
+Anchors (scripts/calibrate_modes_dr4_climb.py): 13/13 hold; the
+ceiling artifact itself is the anchor that must fail (0.9911 norm,
+exit 1). Smoke 1: all asks now honest failure feedback with the raw
+gap visible (b1 resubmits 0.9636 at ask 2; a denser-grid attempt CPU-
+kills at 151.7 s on b0 - the constraint teaches again, apparently).
+
+Reads:
+- climb past 0.9700 within 40 asks: night 5's flatness was the
+  feedback regime, and the loop CAN do mechanism invention on demand
+  when the gradient stays live; the new ceiling gets a number;
+- plateau again at ~0.9636 despite live failure feedback: the
+  invention boundary is REAL - same number, confound removed. That
+  would be the cleanest negative result of the program: ~140 warm-
+  seeded asks (nights 5+6) agreeing on a hard capability line;
+- interesting middle: raw AP drifting 0.964-0.969 without crossing:
+  quantifies "polish without mechanism" as a distinct regime.
+
 ## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` (DR4 labels, bar 0.9500, night-3
@@ -29,6 +60,16 @@ AP line, so a post-pass ceiling is INVISIBLE in the run log (37 asks of
 "score 1.0"). Ground-truthing a ceiling needs post-hoc re-grading of
 archived drafts through the sandbox (217 s for 8 unique artifacts) -
 worth making part of every morning's verdict pass.
+
+**ADDENDUM (same day) - the flat ceiling has a CONFOUND.** Reading
+persist.py: after a pass, every feedback turn says "The verifier passed.
+Reply with the same whole file ... changed only if you spot a real
+violation of the brief." The harness literally instructed 37 asks to
+freeze (its purpose is cache-steady-state accounting, not improvement).
+So "0.9636 flat over 37 asks" measures the PASS-FEEDBACK regime, not
+the invention ceiling. Goal 6 (dr4-climb) removes the confound: same
+ruler, bar 0.9700 - no ask can pass, every round is failure feedback
+with the raw gap printed. See goal 6 design log.
 
 **Read:** warm-start transfer + one constraint-forced mechanism = bar
 cleared in 5 asks; beyond that, 37 asks discovered no new mechanism.
