@@ -34,7 +34,11 @@ goal + verifier, calibrate, and run the loop.
    `--hold-file /dev/shm/qwen-swap-hold-cpu` so the GPU swap unit
    leaves the conversation engine alone. The engine is
    `http://localhost:8096/v1`.
-5. **No network from verify.py or the artifact.**
+5. **No network from verify.py or the artifact** — a policy, not a
+   wall: artifacts run under loop-kit's import policy, which deters and
+   names shortcuts but is not containment (attribute chains escape it;
+   see loop-kit README "Honest limit" and findings correction 3). The
+   hidden labels are protected by split secrecy, not by the sandbox.
 6. **Stdl-only is a POLICY, enforced in two layers.** The box *has*
    numpy 2.2.4 + scipy 1.15.3 in system python (apt dist-packages); sklearn is
    absent. (The brief's original "no numpy (verified)" was a broken check:
@@ -114,7 +118,10 @@ ordered most-pulsar-like first. The loop edits only this file
   transforms, scoring rule), not just the number — mimic
   `~/Projects/csvstats/goals/csvstats/checks/verify.py` (the exemplar:
   11 fixtures embedded, calibrated reference, spec-edge feedback; its
-  `goal.json` + `seed.md` next to it are the goal-authoring exemplars too).
+  `goal.json` + `seed.md` next to it are the goal-authoring exemplars
+  too. NOTE: the `csvstats` and `llm-serve` projects referenced in this
+  brief are private and not published; `goals/rrlyrae-modes-dr4-fuse/`
+  in this repo is a published exemplar of the same patterns.)
 - Anti-cheat: no reading the held-out labels from disk. The CSV contains
   labels on every row, so the split cap must be airtight — think it
   through before writing it, then write a test that a memorizer cannot
@@ -135,7 +142,8 @@ python3 ~/Projects/loop-kit/persist.py --goal goals/pulsar-rank/goal.json \
     --branches 3 --iterations 6 \
     --hold-file /dev/shm/qwen-swap-hold-cpu
 
-# overnight shape (mirrors llm-serve/scripts/bench-order-nightly.sh):
+# overnight shape (mirrors the origin project's nightly script - private,
+# unpublished):
 nice -n 19 python3 ~/Projects/loop-kit/persist.py \
     --goal goals/pulsar-rank/goal.json \
     --branches 3 --iterations 40 --wall-s 21600 --yield-poll-s 30 \
@@ -157,9 +165,10 @@ overnight run.
 
 ## Suggested first moves (in order)
 
-1. Read loop-kit README + design doc, and skim
-   `~/Projects/llm-serve/bench-results/FINDINGS.md` (entries Dec 14-18)
-   — it is the experiment log of the four nights that shaped the rules above.
+1. Read loop-kit README + design doc; the four prehistory nights that
+   shaped the rules below live in `~/Projects/llm-serve/bench-results/FINDINGS.md`
+   (private, unpublished — their conclusions are restated in this repo's
+   STARTER rules and loop-kit's design record).
 2. Fetch + checksum + inspect the data (row count, label balance,
    feature ranges — a 20-line script, stdlib).
 3. Write the reference solution FIRST, by hand. Run it; note its PR-AUC.

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Verifier for the rrlyrae-modes-dr4-climb goal: goal 4's ruler (same
-labels, same split, same reference) with the bar raised to 0.9700 - a
-measurement of how far the warm ladder climbs when no ask is ever
-rewarded with pass-feedback freeze.
+"""Verifier for the rrlyrae-modes-dr4-fuse goal (arm D): goal 4's ruler
+(same labels, same split, same reference) with the bar raised to 0.9700 -
+can the loop REALIZE a disclosed, verified fusion recipe without seeing
+its author's code?
+
+(Header corrected 2026-12-19 after external review: this file was cloned
+from dr4-climb and its opening paragraph + anchor pointer were stale -
+behavior unchanged.)
 
 No planted signals anywhere. The graded data is entirely real:
   - curves:  data/gaia/series.csv  (Gaia DR1 epoch G photometry, 354 d
@@ -29,7 +33,11 @@ Scoring:
 
 Split seeds are md5-mixed with the data file (same as goal 2). Import
 policy: loop-kit sandbox (check_imports + run_artifact). Anchors:
-scripts/calibrate_modes_dr4.py.
+scripts/calibrate_modes_dr4_fuse.py. NOTE (post-review): the seal is an
+import POLICY, not containment - attribute chains on allow-listed modules
+(random._os, typing.sys) reach the filesystem, and the hidden label files
+would let an artifact rebuild this exact split. The policy deters and
+names shortcuts; label-sensitive rulers need OS-level isolation.
 """
 import hashlib
 import os
@@ -37,7 +45,7 @@ import pathlib
 import random
 import sys
 
-LOOP_KIT = os.path.expanduser("~/Projects/loop-kit")
+LOOP_KIT = os.environ.get("LOOP_KIT") or str(pathlib.Path(__file__).resolve().parents[4] / "loop-kit")
 if LOOP_KIT not in sys.path:
     sys.path.insert(0, LOOP_KIT)
 import sandbox  # noqa: E402

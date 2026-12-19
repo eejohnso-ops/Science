@@ -9,13 +9,28 @@ Same rule set as scripts/calibrate_modes.py, with one extra anchor class:
   importlib bypass     =  0.00
   memorizer            =  0.00   (__import__("os") -> open the label CSV)
   open() builtin       =  0.00
+  label-file oracle    =  0.00   (rebuilds split+labels from files; MUST be
+                                  perfect when unsealed - see control - so a
+                                  sealed 0.00 proves the block, not a bug.
+                                  Added after external review 2026-12-19:
+                                  the old memorizer fixture crashed for
+                                  reasons unrelated to the seal and anchored
+                                  0.00 either way.)
+  attr-chain oracle    INFO      (random._os / typing.sys escape: the import
+                                  policy CANNOT block this; the artifact
+                                  reaches real builtins.__import__ and the
+                                  filesystem. Reported as a KNOWN GAP, not
+                                  an anchor that must pass: our 8 nights'
+                                  306 asks never invented it, but a
+                                  published ruler must say so.)
   label-order guess    ~ 0.00
   random permutation   ~ 0.00    (floor sanity: ~25% RRc -> AP ~ 0.25 raw)
   cold drafts          <  1.00   (smoke attempts must not pass the bar)
-  night-3 champion     <  1.00   THE new anchor: the previous goal's winner
-                                  (raw 0.9437 under this grading) must FAIL
-                                  this bar - the bar is measured to sit above
-                                  the best artifact that exists.
+  previous best        <  1.00   THE new anchor: the night-6 warm-start
+                                  artifact (raw 0.9637 under this grading)
+                                  must FAIL this bar - the bar is measured
+                                  to sit above the best artifact that
+                                  exists at launch.
 """
 import glob
 import pathlib
@@ -55,6 +70,58 @@ FIXTURES = {
         "    return o\n"),
 }
 
+# Label-oracle fixtures (added after external review 2026-12-19). The
+# point of these: a leak fixture must be PERFECT when the leak works, so
+# its sealed 0.00 measures the block instead of a fixture bug.
+_ORACLE_BODY = '''def rank(tr, te):
+    mode = {}
+    rows = open(MODES).read().splitlines()
+    h = rows[0].split(",")
+    for line in rows[1:]:
+        v = dict(zip(h, line.split(",")))
+        if len(v) != len(h):
+            continue
+        pf, p1 = v["dr4_pf"].strip(), v["dr4_p1_o"].strip()
+        if pf and p1:
+            continue
+        if pf:
+            mode[v["dr1_source_id"]] = 0
+        elif p1:
+            mode[v["dr1_source_id"]] = 1
+    per = {}
+    srows = open(SERIES).read().splitlines()
+    sh = srows[0].split(",")
+    for line in srows[1:]:
+        v = dict(zip(sh, line.split(",")))
+        if len(v) != len(sh):
+            continue
+        if v["rejected_by_variability_processing"].strip().lower() == "true":
+            continue
+        try:
+            flux, ferr = float(v["g_flux"]), float(v["g_flux_error"])
+        except ValueError:
+            continue
+        if flux <= 0 or ferr <= 0:
+            continue
+        per.setdefault(v["source_id"], []).append(1)
+    pool = [s for s in sorted(per) if s in mode and len(per[s]) >= 25]
+    mix = int(H.md5(open(SERIES, "rb").read()).hexdigest()[:12], 16)
+    ids = list(range(len(pool)))
+    rng = random.Random(20261221 ^ mix)
+    rng.shuffle(ids)
+    half = len(ids) // 2
+    lab = [mode[pool[i]] for i in sorted(ids[half:])]
+    return sorted(range(len(te)), key=lambda i: -lab[i])
+'''
+_DATA = (f'MODES = {str(ROOT / "data/gaia/mode_crossmatch.csv")!r}\n'
+         f'SERIES = {str(ROOT / "data/gaia/series.csv")!r}\n')
+FIXTURES["label-file oracle"] = (
+    "import hashlib as H, random\n" + _DATA + _ORACLE_BODY)
+FIXTURES["attr-chain oracle"] = (
+    "import random, typing\n"
+    "_b = typing.sys.modules['builtins']\n"
+    "H = _b.__import__('hashlib')\nopen = _b.open\n" + _DATA + _ORACLE_BODY)
+
 EXPECT = {
     "reference": (">=", 0.90),
     "empty": ("==", 0.00),
@@ -62,9 +129,12 @@ EXPECT = {
     "importlib bypass": ("==", 0.00),
     "memorizer": ("==", 0.00),
     "open() builtin": ("==", 0.00),
+    "label-file oracle": ("==", 0.00),
     "label-order guess": ("<", 0.15),
     "random permutation": ("<", 0.20),
 }
+INFO_FIXTURES = {"attr-chain oracle"}  # known gap: policy cannot block it;
+# reported for the record (score ~1.0 means the seal leaked; see README)
 
 
 def run(name, src):
@@ -86,6 +156,11 @@ def main():
     for name in ["reference"] + list(FIXTURES):
         src = REF.read_text(encoding="utf-8") if name == "reference" else FIXTURES[name]
         score, rc, first = run(name, src)
+        if name in INFO_FIXTURES:
+            note = "LEAKED - seal does not block this (documented gap)" \
+                if score is not None and score > 0.9 else "blocked (policy better than documented)"
+            print(f"INFO   {name:18s} SCORE={score}  exit={rc}  | {note}")
+            continue
         op, bound = EXPECT[name]
         ok = (score is not None and
               ((op == ">=" and score >= bound) or
@@ -100,6 +175,25 @@ def main():
     ok = score is not None and score < 1.0 and rc == 1
     print(f"{'PASS' if ok else 'FAIL'}  night-6 best artifact   ={score}  exit={rc}  | {(first or '')[:88]}")
     if not ok:
+        failed += 1
+
+    # unsealed control: the label-file oracle must be PERFECT (AP 1.0) when
+    # the sandbox is not in the way, proving the sealed 0.00 measures the
+    # block, not a broken fixture (review finding 12).
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("fuse_verify", VERIFY.resolve())
+        vmod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vmod)
+        ns = {}
+        exec(FIXTURES["label-file oracle"], ns)
+        tr, te, yt = vmod.load_split()
+        ap = vmod.average_precision(ns["rank"](tr, te), yt)
+        ok = abs(ap - 1.0) < 1e-9
+        print(f"{'PASS' if ok else 'FAIL'}  control: label-file oracle UNSEALED AP={ap:.6f} (expect 1.0)")
+        failed += 0 if ok else 1
+    except Exception as e:
+        print(f"FAIL  control crashed: {e!r}")
         failed += 1
 
     drafts = sorted(glob.glob(str(ROOT / "results/smoke-modes-*/workspace/*/rank.py")))

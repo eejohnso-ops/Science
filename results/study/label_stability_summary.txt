@@ -46,3 +46,15 @@ champion AP graded on DR4 labels: 0.9244 (test-like subset n=2459, RRc prevalenc
    held-out-split only: 0.9331 (n=1228)
 
 wrote label_stability.csv (2488), mode_corrections.csv (9), uncertain_modes.csv (179)
+
+ENRICHMENT TEST (recorded 2026-12-19 after external review; earlier the
+figure was computed ad hoc and misquoted as 5.2e-8, an off-by-one on the
+hypergeometric tail):
+  test: P(X >= 9 | draw n=185 from N=2478 containing K=17 pool-wide
+        double-confirmed DR3+DR4 flips) = 8.5865e-07
+  script: scripts/study_hypergeom.py
+  scope: the champion's boundary-disagreement set is enriched ~50x (9/185
+  vs 17/2478 base) in stars where the survey itself flips the mode label.
+  This is enrichment vs random subsets; ANY good classifier's disagreement
+  set is enriched for label errors. It does not by itself prove the
+  "tracks the pipeline's decision boundary" interpretation.

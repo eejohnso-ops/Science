@@ -1,5 +1,10 @@
-# reproducible from the URL + md5 in STARTER.md; keep the repo slim
-data/
+# reproducible from the URL + md5 in STARTER.md / data/gaia/MANIFEST (the
+# MANIFEST and the graded-split source_id list ARE committed); keep the rest slim
+data/*
+!data/gaia/
+data/gaia/*
+!data/gaia/MANIFEST
+!data/gaia/split_source_ids_20261221.csv
 # loop-kit run state (regenerated per run; archive deliberately instead)
 goals/*/workspace/
 goals/*/best/

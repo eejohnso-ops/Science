@@ -1,0 +1,6 @@
+fetched 2026-12-18 22:01 UTC
+source: Gaia TAP https://gea.esac.esa.int/tap-server/tap/sync (gaiadr1.phot_variable_time_series_gfov)
+d719d5d59b2883cf869a89593d3eb03b  params.csv
+bb393fde59d68391a174227d2479e88d  series.csv
+fetched 2026-12-18 21:1x UTC via scripts/fetch_release_modes.py (TAP chain gaiadr2.dr1_neighbourhood -> gaiadr3.dr2_neighbourhood+vari_rrlyrae -> gaiadr4.dr3_neighbourhood+vari_rrlyrae; chunk caches in data/gaia/xm/)
+bcea697653ffce32e8e8f27aa69c0e21    mode_crossmatch.csv

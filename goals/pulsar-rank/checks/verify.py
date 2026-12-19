@@ -29,7 +29,7 @@ import pathlib
 import random
 import sys
 
-LOOP_KIT = os.path.expanduser("~/Projects/loop-kit")
+LOOP_KIT = os.environ.get("LOOP_KIT") or str(pathlib.Path(__file__).resolve().parents[4] / "loop-kit")
 if LOOP_KIT not in sys.path:
     sys.path.insert(0, LOOP_KIT)
 import sandbox  # noqa: E402  (loop-kit's shipped two-layer seal)

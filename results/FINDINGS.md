@@ -1,5 +1,84 @@
 # Science project — findings
 
+## Corrections after external review (2026-12-19, Claude Opus; full text: `results/reviews/opus_review_2026-12-19.md`)
+
+An outside review was run on a pinned 37-file snapshot before publication.
+It found real problems; every finding was triaged. Corrections to this
+record, all verified by the author before being recorded:
+
+1. **Date drift in headers (blocker).** Headers labeled (2026-12-20) for
+   the later nights were written when the machine date was still
+   2026-12-18/19; the label was the "night of the program", not the wall
+   clock. Actual commit timestamps (git log) are authoritative: every
+   entry in this file was committed 2026-12-18 08:38 .. 2026-12-19
+   13:17. Headers are left as written (the historical record is not
+   rewritten; this block is the correction).
+2. **Pre-registration labels tightened.** Goals 7 and 8 were genuinely
+   pre-registered (reads committed ~5-7 min before launch; verified
+   against git). Goal 4's "planned reads" were committed ~2 minutes
+   AFTER its launch; goal 6's reads landed at launch. Those two are
+   same-session design logs, not pre-registrations.
+3. **The sandbox is an import POLICY, not containment (blocker).**
+   Confirmed independently: `random._os` and `typing.sys.modules["builtins"]`
+   escape it with only allow-listed imports. A re-run calibration (2026-12-19,
+   `scripts/calibrate_modes_dr4_fuse.py`) adds a label-file oracle anchor -
+   unsealed it grades AP 1.000000 (proving the anchor is real), sealed it is
+   blocked by policy (hashlib not allow-listed) and grades 0.00. But the
+   attribute-chain oracle variant grades **1.0 / PASS through the seal**: a
+   sufficiently clever artifact could have rebuilt the hidden split from the
+   label files and scored perfectly. Across 8 nights / 306 asks no artifact
+   ever invented this; every winning artifact has been read by the author and
+   implements a real detector (fusion/gradient grep distinguishers passed,
+   and an independent re-grade of night-8 reproduces 0.974960 exactly). The
+   published conclusion stands, but the ruler's protection level is now
+   stated honestly rather than assumed.
+4. **Night-8 "23/42 passes" counted pass-freeze resubmissions.** The
+   0.97496 winner file is b2's ask-3 artifact, byte-carried by pass-freeze
+   (also b4, b5, b7 finals). First genuine pass: b2, ask 3. The program
+   conclusion (verified recipe realized at ask 3) is unaffected; the
+   pass-count phrasing is inflated.
+5. **Arm D disclosure deviation.** `goals/rrlyrae-modes-dr4-fuse/goal.json`
+   objective still cited the WITHDRAWN pre-launch measurement ("0.9748");
+   the corrected 0.9761 1:1 recipe lived in seed.md. The model saw both.
+   Logged as a protocol deviation for arm D.
+6. **Label exposure in "held-out" language.** The night-3 champion was
+   never trained on labels, but it WAS selected by label-derived feedback
+   on the goal-3 test half; its 0.9437 on goal 4's new (overlapping) split
+   and the study's use of it are selection, not blind grading. Inline
+   corrections added where it claimed "no labels".
+7. **9 catalog corrections = 8 rejections + 1 reclassification.** Star
+   5283378191529964160 went RRc→BOTH→BOTH; a two-mode solution contains
+   the first overtone and does not reject RRc.
+8. **p = 5.2e-8 was an off-by-one and unrecorded.** The test
+   (`scripts/study_hypergeom.py`, now recorded) is hypergeometric
+   P(X≥9 | 185 drawn from 2478, 17 marked) = **8.59e-7**; the quoted
+   5.2e-8 was P(X>9). Scope: enrichment of the disagreement set versus
+   random draws - ANY good classifier's disagreement set is enriched for
+   label errors; the test alone does not prove the "tracks the pipeline's
+   decision boundary" reading.
+9. **Ladder bars differ by arm**: A/B ran at bar 0.95, C/D at 0.97 (the
+   README's "same bar" wording was wrong; the ruler - DR4 labels, split
+   20261221 - is the same).
+10. **Ask count**: 306 scored asks across the eight nightly runs (not
+    ~350; the ~350 conflated smokes).
+11. **Goal 2 row misstated in the new README**: the run climbed raw AP
+    0.544 → 0.6745 (bar 0.70, reference 0.6865) - it did not merely tie
+    its cold ceiling.
+12. **Reproduction was byte-dependent**: the split seed XORs
+    md5(series.csv), and series.csv/MANIFEST were gitignored. Fixed:
+    `data/gaia/MANIFEST` and the full graded split as source_ids
+    (`data/gaia/split_source_ids_20261221.csv`, 2,478 rows, cross-checked
+    against verify.load_split) are now committed;
+    `scripts/dump_split_ids.py` regenerates them.
+13. **Run logs never recorded the actual flags** (line 1 is a goal
+    summary). From loop-kit `a2e6b51` persist.py logs `sys.argv`;
+    historical invocations are in the design logs + STARTER pattern.
+14. **Every number here is selection-in-sample**: feedback per round is
+    computed from the hidden split's labels, bars were set from author
+    measurements on it, and finals are graded on it. Treat 0.97496-style
+    values as upper bounds on that ruler; a fresh-holdout re-grade is the
+    first task of the next phase.
+
 ## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height
 
 Setup: arm D (see goal 8 pre-registration + pre-launch correction).
@@ -423,7 +502,9 @@ vari_rrlyrae via the fetch_release_modes.py crossmatch (dr4_pf/dr4_p1_o);
 DR4 two-mode solutions dropped as ambiguous truth. The pool grows to
 2,478 - 19 stars DR2 called BOTH but DR4 resolves to one mode join the
 task. Split seed NEW: 20261221 (goal 3's hidden half is not reused;
-the champion saw no labels, so its code remains a legitimate entrant).
+the champion was never trained on labels, though it was selected by
+label-derived feedback on that half - see correction 6, so its code is a
+legitimate warm entrant, not a blind one).
 Halves 1,239/1,239; RRc prevalence in test 0.2526.
 
 Measured ladder through the exact sandbox path (before any ask):
@@ -483,7 +564,11 @@ budget (646) over the full pool: 94 champion-RRc/DR2-RRab disagreements +
 pool-wide 0.7%**. The overnight model's disagreement region is where the
 SURVEY pipeline itself changes its mind across release generations. The
 model is not merely noisy against the labels; it tracks the label
-pipeline's own decision boundary.
+pipeline's own decision boundary. *(Scope added after review: the
+hypergeometric enrichment test - P(X≥9)=8.6e-7, scripts/study_hypergeom.py -
+shows enrichment vs random subsets; since any good classifier's
+disagreement set is enriched for label errors, the "tracks the pipeline
+boundary" reading is a plausible interpretation, not a proven one.)*
 
 **3. Corrections (results/study/mode_corrections.csv, 9 rows).** Boundary
 cases where both later generations side with the champion against DR2
@@ -505,7 +590,9 @@ two-mode candidate).
 generation's labels rises monotonically with release recency:
 0.9175 (DR2) / 0.9207 (DR3) / 0.9244 (DR4) over the full pool; on the
 held-out half 0.9228 / 0.9245 / **0.9331**. A model that never saw any
-labels agrees better with each successive pipeline. Three independent
+labels *(corrected: never TRAINED on labels; it was selected by
+label-derived feedback on this same half - correction 6)* agrees better
+with each successive pipeline. Three independent
 pipelines and one evolved detector are converging on the same physical
 quantity - and the DR4-graded held-out AP (0.9331) would have cleared
 the night-3 bar (0.92) by a wide margin: the bar was partly a statement

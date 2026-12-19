@@ -12,7 +12,9 @@ On a fixed ruler (Gaia DR4 RR Lyrae pulsation-mode classification),
 the binding constraint at every step was **information quality, not
 model capability**. This repo is the full record — goals, verifiers,
 seeds, transcripts, negative results included — plus the calibration
-discipline that made the numbers trustworthy.
+discipline that made the numbers trustworthy, **and an external audit
+that caught this program's own errors** (`results/reviews/`). Read the
+audit first if you want to know how much to trust the rest.
 
 ## Setup
 
@@ -20,16 +22,26 @@ discipline that made the numbers trustworthy.
   (`persist.py` + `sandbox.py`, two stdlib files): a persistent-mode
   loop — one append-only conversation, an executable hidden verifier
   per round, `SCORE: <0..1>` feedback, branching, plateau detection.
-  Pinned at loop-kit commit `ed6a63d` for all runs here.
-- **Model:** a local Qwen engine (OpenAI-compatible endpoint), CPU-only,
-  `nice -n 19`, no network from the sandbox. Artifacts run sealed
-  (stdlib-only import policy, restricted builtins, RLIMIT_CPU/AS).
+  Pinned at loop-kit commit `ed6a63d` for all runs here (later commits
+  are post-review doc/test fixes; harness behavior unchanged).
+- **Model:** a Qwen-family chat model (engine id `qwen4exp-node0`),
+  iq3s-class quantization, served by an ik_llama.cpp-derived layer
+  ("strata") at an OpenAI-compatible endpoint. CPU-only, `nice -n 19`.
+  Artifacts run under loop-kit's **import policy** (stdlib allow-list,
+  restricted builtins, RLIMIT_CPU/AS). Be clear about what that is and
+  is not: it deters and names shortcuts; it is *not* containment —
+  attribute chains (`random._os`, `typing.sys`) escape it, and the
+  calibration suite now proves a label-leak artifact would score 1.0
+  (FINDINGS correction 3). Ruler honesty here rests on the author
+  reading every winning artifact + independent re-grades, not on the
+  sandbox.
 - **Data:** Gaia DR1→DR4 light curves and RR Lyrae mode labels via the
   Gaia TAP archive (`scripts/fetch_gaia.py`,
   `scripts/fetch_release_modes.py`); HTRU2 pulsar candidates; a planted
-  anomaly control. Data is gitignored (URL + md5 recorded in
-  `STARTER.md` and `data/`'s manifest) so the repo stays slim and every
-  score re-derivable.
+  anomaly control. Raw CSVs are gitignored; the **checksums
+  (`data/gaia/MANIFEST`) and the full graded split as source_ids
+  (`data/gaia/split_source_ids_20261221.csv`) are committed**, so the
+  hidden split is byte-independent.
 - **Budget:** ~6 h overnight runs, 3 branches, 40 iterations.
 
 ## The eight goals, in order
@@ -37,19 +49,19 @@ discipline that made the numbers trustworthy.
 | # | Goal | Question | Verdict |
 |---|------|----------|---------|
 | 1 | `pulsar-rank` | Can the loop beat a hand reference on HTRU2 AP? | Cold-saturated: 42 asks → AP 0.9234, plateau ~0.923, never reached the 0.93 bar |
-| 2 | `planted-anomaly` | Can it find an anomaly planted in real Gaia curves? | Rediscovers shape-hypothesis detection overnight; ties its own cold ceiling |
+| 2 | `planted-anomaly` | Can it find an anomaly planted in real Gaia curves? | Climbs raw AP 0.544→0.6745 overnight from feedback (bar 0.70): rediscovers detrending + shape-hypothesis detection, misses the reference's conditioning trick |
 | 3 | `rrlyrae-modes` | A real catalog-labeled science task, cold | **First science PASS** at ask 10: AP 0.9227 vs bar 0.92, beats the hand reference (0.9008) |
-| — | label-stability study | Is the ground truth stable? | DR2→DR3→DR4 referee: 0.5–0.7% pool-wide mode flips vs 5.4% in the detector's boundary set (p = 5.2e-8); 9 catalog labels rejected by both later releases (`results/study/`) |
+| — | label-stability study | Is the ground truth stable? | DR2→DR3→DR4 referee: 0.5–0.7% pool-wide mode flips vs 5.4% in the detector's boundary set (hypergeometric P(X≥9)=8.6e-7, `scripts/study_hypergeom.py`); 8 catalog labels rejected + 1 reclassified as two-mode by both later releases (`results/study/`) |
 | 4 | `rrlyrae-modes-dr4` | DR4 labels, bar 0.95, told the incumbent's score | Plateaus at 0.9372, **below** the disclosed 0.9437 — numbers don't transfer, code does |
 | 5 | `rrlyrae-modes-dr4-warm` | Same, but the champion's code is seeded in-context | PASS at ask 5 (0.9636); 37 further asks: zero raw gain |
 | 6 | `dr4-climb` | How much do 42 more honest asks buy on the warm starter? | +0.0001 (one rank position). ~84 warm asks agree on the 0.9637 attractor |
 | 7 | `dr4-hint` | Does naming the improvement axis help? | Prose adopted by 100% of branches, everything regressed — the hint itself was a correlation misread as a mechanism |
-| 8 | `dr4-fuse` | Does a **verified** formula-level recipe work as disclosure? | **PASS at ask 3**, 23/42 passes, best 0.97496 — a faithful implementation of the disclosed fusion, stopping 0.0011 under the author's own measurement |
+| 8 | `dr4-fuse` | Does a **verified** formula-level recipe work as disclosure? | **PASS at ask 3** (b2's ask-3 artifact; 23/42 *ask-level* passes mostly pass-freeze resubmissions), best 0.97496 — a faithful implementation of the disclosed fusion, stopping 0.0011 under the author's own measurement |
 
 ## The information ladder (one ruler, arms A–D)
 
-Same DR4 task, same hidden split, same bar (0.97), pre-calibrated
-anchors in every arm:
+Same DR4 task and hidden split (ruler: DR4 labels, split seed 20261221);
+per-arm bars A/B 0.95, C/D 0.97; pre-calibrated anchors in every arm:
 
 ```
 A  numbers only, cold:            0.9372   never reached the incumbent
@@ -58,36 +70,53 @@ C  warm + code + named axis:      adopted 100%, regressed  (axis was weak, not t
 D  warm + code + verified recipe: realized at ask 3, ceiling = recipe's own height - 0.0011
 ```
 
-The program's conclusion, pre-registered before arm D ran: the loop
-converts verified mechanisms into working, label-free implementations
-in single-digit asks, and cannot be pushed past the height of the best
-mechanism it was given. One unsolicited new mechanism appeared in
-eight nights of ~350 asks — and it was forced by a CPU-kill constraint.
-That matches how real "AI discovers an object" stories actually work
+Arms C and D were genuinely pre-registered (predictions committed ~5–7
+minutes before launch; verified against git); arms A and B were designed
+the same session as their launches — an honest labeling the external
+review forced on us. The pre-registered **BREAK read for arm D was met**;
+the conclusion drawn from the ladder: the loop converts verified
+mechanisms into working, label-free implementations in single-digit
+asks, and over 306 scored asks (eight runs) produced exactly one
+unsolicited new mechanism — forced by a CPU-kill constraint. That
+matches how real "AI discovers an object" stories actually work
 (shift-and-stack for TNOs, re-run classifiers for exoplanets, re-search
 of pulsar archives): **verified algorithm × un-mined data × cheap
 confirmation**, with the LLM as the workforce.
 
+**Honest caveat (from the external review; see FINDINGS correction 14):**
+every number above was tuned and selected on the same hidden split it is
+graded on — per-round feedback is computed from test labels, and the
+bars themselves were set from author measurements on that split. Treat
+these as selection-in-sample values; a fresh-holdout re-grade of the
+final detectors is the first task of the next phase.
+
 ## What's in here
 
 - `STARTER.md` — the operating brief: ground rules (calibrate first,
-  hidden splits, continuous scores, sealed sandbox, pre-commit before
-  overnight runs).
+  hidden splits, continuous scores, sealed sandbox policy, pre-commit
+  before overnight runs).
 - `goals/<name>/` — `goal.json` (budgets, branching, stop rules),
   `seed.md` (brief + contract handed to the model), `checks/verify.py`
   (the hidden verifier with its score/rank logic).
-- `scripts/calibrate*.py` — the anchor suite per goal: empty file 0.00,
-  memorizer 0.00, hand reference ≥0.90. No run launched without this.
-- `results/FINDINGS.md` — the full chronological record: every night's
-  verdict, every design log, every **pre-registration** (predictions
-  written before the run), the corrections where the author was wrong,
-  and the negative results.
+- `scripts/calibrate*.py` — the anchor suite per goal: empty 0.00,
+  leak fixtures 0.00 *with unsealed controls proving the fixture works*,
+  hand reference ≥0.90, prior winner must fail a raised bar. No run
+  launched without this.
+- `results/FINDINGS.md` — the full chronological record plus a dated
+  **corrections block**: every night's verdict, every design log, the
+  pre-registrations that were genuinely pre-registered, the corrections
+  where the author was wrong, and the negative results.
+- `results/reviews/` — the external audit (Claude Opus, 2026-12-19) in
+  full, with the author's triage.
 - `results/nightN/` — archived transcripts, per-branch workspaces, and
   the best artifact per night. `results/night8/best/` is the program's
-  best detector (fusion ranker, 0.97496 on the hidden DR4 split).
-- `results/study/` — the science deliverables from the label-stability
-  study: `mode_corrections.csv` (9 rejected DR2 labels),
-  `uncertain_modes.csv`, `label_stability.csv` (full 2,488-star referee).
+  best detector (fusion ranker, 0.97496 on the hidden DR4 split;
+  re-graded identically by the external reviewer).
+- `results/study/` — the label-stability deliverables:
+  `mode_corrections.csv`, `uncertain_modes.csv`, `label_stability.csv`,
+  summary with the recorded enrichment test.
+- `data/gaia/MANIFEST`, `data/gaia/split_source_ids_20261221.csv` —
+  committed checksums and the exact graded split (2,478 source_ids).
 - `reference/` — the hand-written reference solutions used for
   calibration.
 - `results/radio_feasibility.md` — probe record for the next phase:
@@ -96,14 +125,23 @@ confirmation**, with the LLM as the workforce.
 ## Reproducing
 
 1. Install `loop-kit` (separate repo, stdlib-only) and any local
-   OpenAI-compatible engine.
-2. Fetch data per `scripts/fetch_*.py` (checksums in the logs and
-   `MANIFEST`).
-3. Re-run any anchor suite: `python3 scripts/calibrate_modes_dr4_fuse.py`.
+   OpenAI-compatible engine. The verifiers expect loop-kit at
+   `~/Projects/loop-kit` by default; set `LOOP_KIT=/path/to/loop-kit`
+   otherwise. `goals/*/goal.json` carry the author's absolute paths —
+   adjust the `verifier.cmd` path to your clone.
+2. Fetch data per `scripts/fetch_*.py`, or bypass byte-exactness
+   entirely: the graded split is committed
+   (`data/gaia/split_source_ids_20261221.csv`).
+3. Re-run any anchor suite: `python3 scripts/calibrate_modes_dr4_fuse.py`
+   (expect ALL ANCHORS HOLD + one INFO line: the attribute-chain leak is
+   documented, not blockable by policy).
 4. Re-grade any archived artifact against its hidden verifier with the
-   sealed sandbox (`loop-kit/sandbox.py`), as the nightly verdicts did.
-5. Re-run a night: the exact `persist.py` invocation is at the top of
-   each `results/nightN-run.log`.
+   sealed sandbox (`loop-kit/sandbox.py`), as the nightly verdicts and
+   the reviewer did.
+5. Re-run a night: the historical invocations (flags and all) are in the
+   design logs of `results/FINDINGS.md` and the `STARTER.md` pattern;
+   persist.py logs `sys.argv` into each run log from loop-kit `a2e6b51`
+   onward.
 
 Expect score drift on non-anchored pieces: model sampling varies; the
 anchors and pre-registered reads exist precisely so that variance can't
