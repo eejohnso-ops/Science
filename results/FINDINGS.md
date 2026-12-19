@@ -66,6 +66,15 @@ asteroseismology regimes (RRab fundamentals ~0.40-0.78 d; RRc overtones
   is noise attenuation at low amplitude, an identified and nameable
   engineering gap (per-curve moment deconvolution by formal error), not a
   vague ceiling.
+- **Third-referee check (DR3)**: crossmatched all 7 LABEL_SUSPECT cases
+  into gaiadr3.vari_rrlyrae (DR1->DR2->DR3 neighbourhoods). Verdict: the
+  three short-period suspects (4663571083115653760, 4660187572313632128,
+  4663559572601398272 - and 4662008127322635008, 4 cases total with
+  P 0.364-0.381 d) are RRC in DR3: **DR2 mislabeled them RRab and the
+  overnight model + review screen found it.** The three P>0.8 d suspects
+  remain RRAB in DR3 - long-period RRab are real and my 0.78 d regime
+  bound was the soft part of the screen. Scorecard: 4 catalog label
+  corrections independently confirmed, 3 screen false alarms.
 - Files: results/night3/disagreements_review.csv (tiered, 41 rows) and
   results/night3/missed_rrc.csv (41 rows, ranks 320-56x).
 
