@@ -1,0 +1,48 @@
+pool: 2488 stars, DR2 RRc = 646 (prior budget 646)
+coverage: in DR3 RRlyr table 2478/2488 (99.6%); in DR4 2467/2488 (99.2%)
+
+DR2 -> DR3 (both present: 2478):
+   RRab -> BOTH     5  <-- MODE FLIP
+   RRab -> RRab  1824
+   RRab -> RRc      7  <-- MODE FLIP
+    RRc -> BOTH     2  <-- MODE FLIP
+    RRc -> RRab     3  <-- MODE FLIP
+    RRc -> RRc    637
+  flip rate: 17/2478 = 0.7%
+
+DR3 -> DR4 (both present: 2467):
+   BOTH -> BOTH     2
+   BOTH -> RRab     5  <-- MODE FLIP
+   RRab -> BOTH     6  <-- MODE FLIP
+   RRab -> RRab  1815
+   RRab -> RRc      1  <-- MODE FLIP
+    RRc -> RRc    638
+  flip rate: 12/2467 = 0.5%
+
+DR2 -> DR4 (both present: 2467):
+   RRab -> BOTH     6  <-- MODE FLIP
+   RRab -> RRab  1818
+   RRab -> RRc      7  <-- MODE FLIP
+    RRc -> BOTH     2  <-- MODE FLIP
+    RRc -> RRab     2  <-- MODE FLIP
+    RRc -> RRc    632
+  flip rate: 17/2467 = 0.7%
+
+amplitude quintile vs DR2->DR3 flip rate:
+  Q1 amp [0.059,0.147): 5/487 = 1.0%
+  Q2 amp [0.147,0.179): 4/501 = 0.8%
+  Q3 amp [0.179,0.223): 1/490 = 0.2%
+  Q4 amp [0.223,0.278): 4/502 = 0.8%
+  Q5 amp [0.278,1000000000.000): 3/498 = 0.6%
+
+full-pool boundary cases: 94 champion-RRc vs DR2-RRab; 94 DR2-RRc missed by champion budget
+boundary verdicts: {'VINDICATED_2GEN': 9, 'VINDICATED_1GEN': 0, 'REFEREE_SPLIT': 1, 'DR2_HELD': 3, 'NO_REFEREE': 175}
+boundary cases with DR3 present: 185; of those DR2->DR3 flips: 10  (pool-wide: 17/2478)
+champion AP graded on DR2 labels: 0.9175 (test-like subset n=2488, RRc prevalence 0.260)
+   held-out-split only: 0.9228 (n=1244)
+champion AP graded on DR3 labels: 0.9207 (test-like subset n=2471, RRc prevalence 0.261)
+   held-out-split only: 0.9245 (n=1232)
+champion AP graded on DR4 labels: 0.9244 (test-like subset n=2459, RRc prevalence 0.260)
+   held-out-split only: 0.9331 (n=1228)
+
+wrote label_stability.csv (2488), mode_corrections.csv (9), uncertain_modes.csv (179)

@@ -1,5 +1,73 @@
 # Science project — findings
 
+## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations
+
+Pure-science follow-up using existing assets (no engine asks): referee
+the whole 2,488-star DR2-labeled pool against the RR Lyrae tables of the
+next two survey generations, with the night-3 champion as a fourth,
+independent opinion. Chain: gaiadr2.dr1_neighbourhood ->
+gaiadr3.dr2_neighbourhood+vari_rrlyrae -> gaiadr4.dr3_neighbourhood+
+vari_rrlyrae (scripts/fetch_release_modes.py; caches in data/gaia/xm/;
+mode_crossmatch.csv md5-manifested). Champion re-run through the
+sandbox over ALL 2,488 curves (deterministic; test-half-restricted AP
+reproduces the graded 0.9227 - the model is mildly transductive in its
+score scaling).
+
+**1. Coverage and stability.** 99.6% of pool stars are in DR3's RR Lyrae
+table, 99.2% in DR4's. Mode labels are stable across generations:
+DR2->DR3 flip 17/2478 (0.7%), DR3->DR4 12/2467 (0.5%), DR2->DR4 0.7%.
+Flips include transitions to BOTH (two-mode solutions): dual-mode/
+Blazhko candidates surface and dissolve across releases (7 RRab->BOTH
+into DR3; 5 BOTH->RRab into DR4).
+
+**2. The boundary enrichment (the headline).** At the champion's prior
+budget (646) over the full pool: 94 champion-RRc/DR2-RRab disagreements +
+94 missed DR2-RRc = 188 boundary cases. Of the 185 with DR3 present,
+**10 flip between DR2 and DR3 - 5.4%, an ~8x enrichment over the
+pool-wide 0.7%**. The overnight model's disagreement region is where the
+SURVEY pipeline itself changes its mind across release generations. The
+model is not merely noisy against the labels; it tracks the label
+pipeline's own decision boundary.
+
+**3. Corrections (results/study/mode_corrections.csv, 9 rows).** Boundary
+cases where both later generations side with the champion against DR2
+and neither supports the DR2 label:
+- 6 stars DR2 called RRab, DR3 AND DR4 both call RRc (all champion
+  top-646): the 4 night-3 suspects (4663571083115653760,
+  4660187572313632128, 4663559572601398272, 4662008127322635008) now
+  double-confirmed with DR4, PLUS two new ones from the TRAIN half
+  (4659505741948527616, 4662124984802631808) - the night-3 review only
+  covered the test half.
+- 3 stars DR2 called RRc that DR3 AND DR4 both reject (2 RRab, 1 BOTH)
+  and the champion missed - reverse-direction label errors.
+Plus 3 DR2_HELD (both referees back DR2 against the champion - genuine
+model errors, incl. the night-3 long-period suspect 5285165752620681984)
+and 1 REFEREE_SPLIT (4660524061505276288: RRab->BOTH->RRab - itself a
+two-mode candidate).
+
+**4. Convergence measurement.** Champion AP graded against each
+generation's labels rises monotonically with release recency:
+0.9175 (DR2) / 0.9207 (DR3) / 0.9244 (DR4) over the full pool; on the
+held-out half 0.9228 / 0.9245 / **0.9331**. A model that never saw any
+labels agrees better with each successive pipeline. Three independent
+pipelines and one evolved detector are converging on the same physical
+quantity - and the DR4-graded held-out AP (0.9331) would have cleared
+the night-3 bar (0.92) by a wide margin: the bar was partly a statement
+about DR2 label noise, not detector capability.
+
+**5. Amplitude stratification, weaker than expected.** Pool-wide DR2->DR3
+flip rate by amplitude quintile: Q1 1.0%, Q2 0.8%, Q3 0.2%, Q4 0.8%,
+Q5 0.6% - mild low-amp tilt, not clean. The champion's low-amplitude
+failure mode (night-3 review) is about ITS statistics degrading under
+noise, not about the catalog flipping there; the two noise effects are
+separable and the boundary enrichment is dominated by genuinely
+borderline stars (short-period RRab labels, two-mode cases).
+
+Artifacts: results/study/{champion_fullpool_ranks.csv,
+label_stability.csv (2,488 rows, all four opinions), mode_corrections.csv,
+uncertain_modes.csv, label_stability_summary.txt}; scripts/
+{fetch_release_modes.py, label_stability.py}.
+
 ## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task
 
 Setup: `goals/rrlyrae-modes/` (rank 1,244 real Gaia RR Lyrae by pulsation

@@ -1,0 +1,26 @@
+pool stars: 2510
+  dr1_to_dr2.csv: chunk 0 -> 400 rows (cached 400/2510)
+  dr1_to_dr2.csv: chunk 1 -> 400 rows (cached 800/2510)
+  dr1_to_dr2.csv: chunk 2 -> 400 rows (cached 1200/2510)
+  dr1_to_dr2.csv: chunk 3 -> 400 rows (cached 1600/2510)
+  dr1_to_dr2.csv: chunk 4 -> 400 rows (cached 2000/2510)
+  dr1_to_dr2.csv: chunk 5 -> 400 rows (cached 2400/2510)
+  dr1_to_dr2.csv: chunk 6 -> 110 rows (cached 2510/2510)
+dr2 ids: 2510
+  dr2_to_dr3.csv: chunk 0 -> 400 rows (cached 400/2510)
+  dr2_to_dr3.csv: chunk 1 -> 400 rows (cached 800/2510)
+  dr2_to_dr3.csv: chunk 2 -> 398 rows (cached 1198/2510)
+  dr2_to_dr3.csv: chunk 3 -> 398 rows (cached 1596/2510)
+  dr2_to_dr3.csv: chunk 4 -> 398 rows (cached 1994/2510)
+  dr2_to_dr3.csv: chunk 5 -> 396 rows (cached 2390/2510)
+  dr2_to_dr3.csv: chunk 6 -> 110 rows (cached 2500/2510)
+matched into DR3: 2500
+  dr3_to_dr4.csv: chunk 0 -> 400 rows (cached 400/2500)
+  dr3_to_dr4.csv: chunk 1 -> 397 rows (cached 797/2500)
+  dr3_to_dr4.csv: chunk 2 -> 397 rows (cached 1194/2500)
+  dr3_to_dr4.csv: chunk 3 -> 400 rows (cached 1594/2500)
+  dr3_to_dr4.csv: chunk 4 -> 398 rows (cached 1992/2500)
+  dr3_to_dr4.csv: chunk 5 -> 399 rows (cached 2391/2500)
+  dr3_to_dr4.csv: chunk 6 -> 98 rows (cached 2489/2500)
+matched into DR4: 2489
+wrote /home/eejohnso/Projects/Science/data/gaia/mode_crossmatch.csv
