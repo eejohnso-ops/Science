@@ -1,5 +1,42 @@
 # Science project — findings
 
+## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw
+
+Setup: `goals/rrlyrae-modes-dr4-warm/` = goal 4 verbatim (same DR4
+labels, same split, same bar 0.9500) EXCEPT the seed embeds the night-3
+champion byte-identical as the STARTING artifact with a complete-file
+instruction (scripts/make_warm_seed.py builds the seed from
+results/night3/best/rank.py; single-fence reply rule). This is the
+code-vs-numbers complement of night 4: night 4 disclosed only the score
+0.9437 and the plateau landed BELOW it; goal 5 hands over the code.
+
+Warm-smoke 1 (results/smoke-modes-warm-1): a REAL failure mode of code
+seeding - 2/3 branches never produced a file (diff/prose replies or
+truncation: "No fenced block" x4). A 231-line starter invites the model
+to reply with just the change. Fixed in the seed text (complete-file,
+one fence, "a diff or snippet scores 0", CPU-budget note), not in the
+harness.
+
+Warm-smoke 2 (results/smoke-modes-warm-2, 6 asks): **PASS at ask 5,
+raw AP 0.963625** (verified through the sandbox; top-50 = 50/50 RRc) -
++0.020 raw OVER the incumbent it was handed, and above goal 4's entire
+42-ask climb by +0.026. The winning branch b1: first rewrite blew the
+120 s CPU budget (denser fold grid, killed at 150 s - the constraint
+FEEDBACK, not the score, taught the fix); the fix replaced the
+multi-harmonic fold with a FAST 1-harmonic period search plus refinement
+(331 lines, kept pseudo-label logistic training, added harmonic-ratio
+features). The compute ceiling acted as a selection pressure toward a
+cheaper AND better estimator.
+
+Design consequence for night 5: goal.json stop.min_iterations = 40 -
+a pass is banked but the run continues to the full budget, so the night
+measures the warm ladder's CEILING, not merely pass/fail.
+
+Planned reads: where the warm climb saturates under clean labels; what
+fraction of asks after the pass still add raw AP; whether plateau-stop
+is correctly suppressed by min_iterations while scores oscillate.
+
+
 ## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it
 
 Setup: `goals/rrlyrae-modes-dr4/` (DR4 labels, bar raw AP 0.9500,

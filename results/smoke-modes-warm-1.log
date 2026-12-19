@@ -1,0 +1,10 @@
+goal: rank.py orders the hidden 1,239-curve Gaia RR Lyrae test split most-RRc-first against GAIA DR4 mode 
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-warm/checks/verify.py  branches 3
+   1 fail score None reuse 0.0 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 36.5s [b0]
+   2 fail score 0.0 reuse 0.998 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 153.3s [b1]
+   3 fail score None reuse 0.998 cache {'parked': 1, 'restored': 0, 'spilled': 1} in 30.2s [b2]
+   4 fail score None reuse 0.4578 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 28.8s [b0]
+   5 fail score 0.0 reuse 0.4659 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 109.7s [b1]
+   6 fail score None reuse 0.4578 cache {'parked': 2, 'restored': 0, 'spilled': 2} in 31.8s [b2]
+stop: budget - iterations 6
+box totals over the run: prompt 33247 reused 17460 reuse 0.5252
