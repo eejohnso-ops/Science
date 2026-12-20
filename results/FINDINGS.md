@@ -1338,3 +1338,32 @@ trees, subjects, names, dates unchanged and verified pair-by-pair,
   article id 3080389 (STARTER.md, a dataset URL, not a commit); and
   8798f5e in reference/reference_rank.py - a provenance marker from
   the PRIVATE predecessor repo (llm-serve), which stays private.
+
+
+## Program 2 design log (2026-12-20): sdssq - QSO-vs-star on the DR16Q superset
+
+New ladder, new ruler (compact 3-goal arc: cold / warm / disclosure),
+decided after publication. Data sourcing, honest trail:
+- SDSS SkyServer SQL/CasJobs: server-side exceptions + login redirects
+  as of tonight (flaky); VizieR/CDS TAP: connection timeout + "Page
+  unavailable" maintenance page. Both abandoned for now.
+- CHOSEN: DR16Q_Superset_v3.fits (Lyke+2020, SDSS-IV eBOSS VAC),
+  direct anonymous download from data.sdss.org (2,482,200,000 B,
+  last-modified 2020-07-09). 1.44M spectroscopic observations of
+  objects TARGETED as quasars. Why this ruler: positives (IS_QSO_FINAL
+  1/2) and negatives (AUTOCLASS_PQN=STAR, IS_QSO_FINAL=0) share the
+  SAME color-based targeting pipeline - the task is the real
+  photometric-quasar-selection problem with selection held fixed on
+  both sides. Galaxies/BALs/odd flags excluded from the working set.
+- Contract: rank(train_objs, test_objs) -> permutation; objects =
+  ugriz mags + errs + WISE W1/W2 + errs (feature layer stdlib-plain).
+  Spectroscopic redshift is QA metadata in the series file, never
+  crosses the contract (verified at verify.py layer, anchor-tested).
+- Working set: seeded subsample ~12k+12k (seed 20261220), cuts
+  17<r<21, re<0.2, ue<0.5 on both classes. Distiller:
+  scripts/distill_dr16q.py (pure-stdlib FITS BINTABLE reader;
+  --inspect mode for the column map).
+- Split policy for the new ruler (public repo, rule 5): the hidden
+  split is NOT committed - local file only, md5 pinned in
+  data/dr16q/MANIFEST. Deviation from the gaia-era convention is
+  deliberate and recorded here.
