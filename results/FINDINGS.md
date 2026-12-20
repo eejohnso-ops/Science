@@ -1963,3 +1963,18 @@ defect never bit program 2 because the sdssq contract answers fit
 under 4096 tokens; the gaia contract's light-curve code does not -
 a disclosed cross-contract hazard, now standard: gaia-contract
 launches ALWAYS pass --max-tokens >= 16000.
+
+### Correction 20 (append-only, 2026-12-20, goal-12): watchdog v1 false-fire (query defect, run untouched)
+
+Watchdog v1 fired its closeout prompt while attempt 2 was HEALTHY
+(ask ~18-36, climbing). Cause, diagnosed live: the loop monitor
+correctly keeps one entry per persist PID, so the killed attempt 1
+and the live attempt 2 appear as TWO entries sharing the goal name
+"crossgaia-12"; watchdog v1 did find(name match), which returned the
+DEAD attempt-1 entry and satisfied seen_live && !alive. The harness,
+the run, and the monitor were all correct; the watcher query was
+wrong. Watchdog v1 consumed itself (done) - no harm; watchdog v2
+re-armed with the corrected predicate (fire only when NO entry for
+the name is alive AND the --max-tokens 24000 entry exists and is
+dead). No scores, artifacts, or pinned code were touched at any
+point; run.log/transcript untouched by the false fire.
