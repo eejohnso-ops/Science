@@ -1,0 +1,32 @@
+{
+  "objective": "P2 goal 9 (cold): Qwen4-35B-A3B from task text only on the sdssq ruler (DR17 SpecPhotoAll QSO-vs-star, unique objID n=16120, first-gen split 20261220); pass = raw AP >= 0.BB",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-9/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 36,
+    "output_tokens": 200000,
+    "context_tokens": 30000
+  },
+  "stop": {
+    "plateau_after": 8
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  }
+}

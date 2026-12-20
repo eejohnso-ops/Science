@@ -1372,3 +1372,27 @@ decided after publication. Data sourcing, honest trail:
   split is NOT committed - local file only, md5 pinned in
   data/dr16q/MANIFEST. Deviation from the gaia-era convention is
   deliberate and recorded here.
+
+### sdssq contract + verifier (2026-12-20, Night-0)
+
+Contract decision, disclosed deviation from the gaia-era design: train
+objects cross the boundary WITH their labels (train = [obj, label]
+pairs, test unlabeled). Photometric quasar selection IS the supervised
+problem - the catalog's own targeting uses learned models - and hiding
+train labels while the feedback layer prints class-conditional profiles
+would be artificial difficulty. Consequences: memorizing the train half
+is real but scores ~0 on the hidden test half (anchors measure this);
+the label-file oracle anchors the file-layer seal exactly as before.
+
+Contract: rank(train, test) -> permutation, most-QSO-like first.
+Objects: 20 floats (model ugriz + errs, psf ugriz + errs). Never
+passed: ra, dec, objid, spec-z (dropped by the loader; boundary probe
+asserts the key set).
+Data hygiene: 21,828 fetched rows collapse to 16,120 unique objIDs
+(5,708 repeat spectra of the same photometric object folded to one
+row); 0 objIDs carry conflicting labels (duplicates always agree), so
+the conflict-drop path exists in the loader but drops nothing here.
+n_graded = 16,120 (~8,060 per hidden half).
+Sandbox: loop-kit policy, cpu_s=240. Bar AP_PASS and reference level
+set ONLY after the ceiling ladder is measured (rule 1); ladder probe:
+scripts/calibrate_sdssq.py.
