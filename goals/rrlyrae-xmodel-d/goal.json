@@ -1,5 +1,5 @@
 {
-  "objective": "E2 cross-model arm D: qwen3-coder-27b must REALIZE a disclosed, author-verified mechanism (two-family rank fusion) on third-generation split 20261222; seeded with the arm-B artifact (0.9423 here); pass = raw AP >= 0.9520",
+  "objective": "E2 cross-model arm D: Qwen4-35B-A3B must REALIZE a disclosed, author-verified mechanism (two-family rank fusion) on third-generation split 20261222; seeded with the arm-B artifact (0.9423 here); pass = raw AP >= 0.9520",
   "prompt_file": "seed.md",
   "target_file": "rank.py",
   "verifier": {

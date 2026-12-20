@@ -1,5 +1,5 @@
 {
-  "objective": "E2 cross-model arm A (cold control): qwen3-coder-27b from task text only, split 20261222; pass = raw AP >= 0.9520",
+  "objective": "E2 cross-model arm A (cold control): Qwen4-35B-A3B from task text only, split 20261222; pass = raw AP >= 0.9520",
   "prompt_file": "seed.md",
   "target_file": "rank.py",
   "verifier": {

@@ -71,6 +71,45 @@ Confound noted up front: the D arm's seed code was itself selected on
 the old split's feedback; D's inherited level is part of the seed. The
 behavioral question is what the NEW model does with the disclosure.
 
+### E2 instance setup + launch protocol (pre-score, 2026-12-19)
+
+External-audit notes incorporated before launch. Objective strings in
+both goal.json fixed to say Qwen4-35B-A3B (they are sent as the system
+message - the text still named the withdrawn coder model); diff
+touched nothing else. This block is the launch gate: items marked
+PENDING are confirmed against the live engine at launch, not assumed.
+
+- Model wording, precisely: Qwen4-35B-A3B - 35B TOTAL parameters,
+  ~3B ACTIVE (MoE), UD-Q4_K_M, served on an RTX 3090 by strata. It is
+  NOT a smaller model in total parameters than the program model
+  (Qwen3.8-Flash-Next, iq3s, CPU-only); it is a different total/active
+  mix, different quant, and GPU-served. One task, two models: E2
+  tests generalization across models, not across tasks.
+- PENDING instance facts (record verbatim at launch, from the live
+  process + engine responses): quant actually served (UD-Q4_K_M),
+  --deterministic and --spec 2 present, --max-context 65536,
+  parallel 1, GPU model, strata version/commit.
+- PENDING name gate: the endpoint's advertised model name must equal
+  "qwen4-35b-a3b-ab" = the "model" field of both goal.json files; a
+  mismatch voids the launch.
+- PENDING truncation smoke: send the FULL D seed.md (435 lines, up to
+  ~31k tokens est.) once; confirm the server reports the whole prompt
+  token count with no truncation warning. If the served context is
+  shorter than configured, the seed gets cut silently and arm D is a
+  different arm. Disclosed smoke prompt, no scored artifact (same
+  treatment as the earlier coder smokes).
+- Sequencing: arm D fully finished before arm A starts (parallel 1).
+  Launch commands, wall-clock launch times, and run-log mtimes are
+  recorded in the design log at run time - the loop logs argv from
+  loop-kit a2e6b51 on - so a later timing audit can order launch vs
+  commit times (round-2 lesson: timing claims are exactly where
+  errors crept in).
+- Post-run grading (P4, committed in advance): final artifacts of
+  both arms graded on the 20261222 train half (clean for these new
+  artifacts) AND the test half (pass bar); PAIRED D-A reported with a
+  bootstrap CI in the scripts/bootstrap_ap.py pattern.
+
+
 ## Clean-holdout transfer tests E1/E1b/E1c (2026-12-19) [committed 2026-12-19]
 
 Full write-up: `results/holdout_clean.md`, scripts
