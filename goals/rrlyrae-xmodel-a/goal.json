@@ -9,7 +9,7 @@
     ],
     "timeout_s": 900
   },
-  "model": "qwen3.8-coder:27b-ctx32k",
+  "model": "qwen4-35b-a3b-ab",
   "sampling": {
     "temperature": 1.0
   },
