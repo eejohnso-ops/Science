@@ -1948,3 +1948,18 @@ Locked predictions:
 - P16: the 0.9700 bar is NOT crossed by any cold run tonight (no
   loop ever crossed it); if it falls, the fast-engine+branching
   combination is a measured scientific result.
+
+### Correction 19 (append-only, 2026-12-20, mid-goal-12): launch-param defect invalidated ask-1
+
+Goal-12 attempt 1 (launched 21:43:29 UTC) was launched WITHOUT
+--max-tokens; persist.py defaults that knob to 4096. Gaia rank.py
+answers run 6-10k output tokens, so 5 of 6 first-ask replies were
+TRUNCATED mid-fence (code=None, score=None); one branch squeezed a
+parseable artifact (0.1456). This is a harness-invocation defect, not
+a model result: the 6 asks of attempt 1 are INVALID for P14-P16 and
+are archived in-tree (results/night12/attempt1-*). No loop-kit code
+was touched. Relaunch identical except --max-tokens 24000. Note this
+defect never bit program 2 because the sdssq contract answers fit
+under 4096 tokens; the gaia contract's light-curve code does not -
+a disclosed cross-contract hazard, now standard: gaia-contract
+launches ALWAYS pass --max-tokens >= 16000.

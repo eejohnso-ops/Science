@@ -1,0 +1,9 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/crossgaia-12/goal.json --url http://100.78.20.80:8105 --branches 6 --grade-parallel 3
+goal: GOAL 12 (cross-model mechanism-invention test): qwen4-35b-a3b COLD on the gaia rrlyrae DR4 ruler (sp
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4/checks/verify.py  branches 6
+   6 fail score None reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 113.2s [b0]
+   6 fail score 0.1456 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 86.9s [b1]
+   6 fail score None reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 69.9s [b2]
+   6 fail score None reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 42.7s [b3]
+   6 fail score None reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 23.8s [b4]
+   6 fail score None reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 4.5s [b5]
