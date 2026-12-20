@@ -71,6 +71,54 @@ Confound noted up front: the D arm's seed code was itself selected on
 the old split's feedback; D's inherited level is part of the seed. The
 behavioral question is what the NEW model does with the disclosure.
 
+### E2 RESULTS, arm D (2026-12-19, run complete)
+
+Arm D, qwen4-35b-a3b (strata 0.2.33, RTX 3090), split 20261222, bar
+0.9520, 3 branches, launched 19:24:24, run ended ~19:35 (all mtimes
+below; arm A launched 20:24:18, sequential per protocol).
+
+Timeline (12 scored asks; run stopped by pass-freeze):
+- ask 1 (b0): artifact ALREADY carries the disclosed structure -
+  second family on random-phase moments only, pseudo-label logistic,
+  averaged-rank re-sort ("Family A / Family B / Fusion: rank-average"
+  in its own comments). Normalized 0.9871 (derived raw ~0.943, barely
+  over the starter's 0.9423: STRUCTURE realized at ask 1, quality not
+  yet).
+- asks 2-9: branches b1/b2 same structure from their first asks;
+  derived raws ~0.943-0.945.
+- ask 10 (b0): PASS, raw AP **0.956904** (verifier-recorded,
+  best/meta.json + best/feedback.txt; mtime 19:33).
+- ask 12 (b3, a FRESH reseeded arm): PASS on its FIRST ask.
+  b2's last try 0.951 normalized did not pass.
+
+Predictions: P1 satisfied far earlier than stated (structure at ask 1
+vs "by ask 6" - reworded prediction also met); P2 satisfied (pass at
+ask 10 of 36-ask budget). Realization took this model 10 asks to get
+RIGHT vs goal 8's 3 asks for the program model on the old split -
+behavioral replication of the D arm's core claim (disclosed verified
+mechanism gets implemented, then tuned to author-artifact height),
+with the honest nuance that implementation-to-quality took longer on
+the 3090 model.
+
+P4 grading of the arm-D artifact (n=1239 each half; bootstrap 1000):
+  test half  (selection-exposed, as always): 0.956904 CI [0.9377, 0.9725]
+  clean half (20261222 train; new artifact saw ZERO feedback on these):
+    0.976351 CI [0.9647, 0.9861]
+Control rows on the SAME clean half (subset difficulty differs by
+split generation - never compare across split generations):
+  night-6 B artifact     0.971199   (test half: 0.9423)
+  night-8 author D       0.974810   (test half: 0.9565)
+Reading: the cross-model realization lands at the author artifact's
+level on clean labels (+0.0015 over it, far inside the CI; +0.0052
+over B) - the disclosed mechanism, rebuilt by another model,
+generalizes as well as the author's own fusion. No inflation reversal:
+20261222's train half is just easier (B gains +0.029 there vs its
+test half).
+
+Derived-vs-recorded note: per-ask raws marked "derived" come from the
+verifier's normalization (score = (AP - prevalence)/(bar - prevalence)
+= (AP-0.2494)/0.7026 on this goal), inverted; the pass value 0.956904
+is recorded verbatim by the verifier.
 ### E2 instance setup + launch protocol (pre-score, 2026-12-19)
 
 External-audit notes incorporated before launch. Objective strings in
