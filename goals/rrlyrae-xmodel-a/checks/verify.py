@@ -68,8 +68,8 @@ AP_PASS = 0.9520  # E2 bar: 20261222 ladder B=0.9423 < bar < D=0.9565 (pre-regis
                           # the same file" - the night-5 flatness confound):
                           # every round is failure feedback with the raw gap
                           # printed, so the ceiling is measured honestly.
-                          # E2 ladder on 20261222: reference 0.8754, night-3
-                          # champion 0.9437, night-5 ceiling 0.963625.
+                          # E2 ladder on 20261222 (pre-launch, xmodel_presplit): ref
+                          # 0.8754, champion 0.9101, B 0.9423, D 0.9565.
 REFERENCE_AP = 0.875417   # E2: raw AP of reference/reference_mode.py under
                           # DR4 labels, measured through the full sandbox path.
 
