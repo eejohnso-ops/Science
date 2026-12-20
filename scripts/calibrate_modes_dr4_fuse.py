@@ -151,7 +151,7 @@ def main():
         src = REF.read_text(encoding="utf-8") if name == "reference" else FIXTURES[name]
         score, rc, first = run(name, src)
         if name in INFO_FIXTURES:
-            note = "LEAKED - seal does not block this (documented gap)" \
+            note = "LEAKED via attribute chain - policy does not block this (documented gap)" \
                 if score is not None and score > 0.9 else "blocked (policy better than documented)"
             print(f"INFO   {name:18s} SCORE={score}  exit={rc}  | {note}")
             continue

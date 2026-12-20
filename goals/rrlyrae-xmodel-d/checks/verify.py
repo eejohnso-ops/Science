@@ -62,14 +62,14 @@ ALLOWED = sandbox.DEFAULT_ALLOW
 SEED_SPLIT = 20261222  # E2 third-generation split (pre-registered 2026-12-19)      # NEW split (not goal 3's hidden half); md5-mixed
 MIN_EPOCHS = 25
 
-AP_PASS = 0.9520  # E2 bar: 20261222 ladder B=0.9423 < bar < D=0.9565 (pre-registered)          # THE CLIMB BAR. Everything exists: bar-0.95 pass
-                          # at 0.9636 (night 5). This goal's whole point is
-                          # that NO ask ever sees pass-feedback ("reply with
-                          # the same file" - the night-5 flatness confound):
-                          # every round is failure feedback with the raw gap
-                          # printed, so the ceiling is measured honestly.
-                          # E2 ladder on 20261222 (pre-launch, xmodel_presplit): ref
-                          # 0.8754, champion 0.9101, B 0.9423, D 0.9565.
+AP_PASS = 0.9520  # E2 bar, set pre-launch from the 20261222 ladder
+                          # (pre-launch ladder, xmodel_presplit: ref 0.8754,
+                          # champion 0.9101, B 0.9423, D 0.9565; bar between
+                          # B and D). E2 is NOT the climb goal: pass-feedback
+                          # exists (persist.py sends the freeze nudge on pass),
+                          # matching goal 8's arm-D regime. [Round-3 fix: the
+                          # old comment was inherited from dr4-climb and said
+                          # the opposite.]
 REFERENCE_AP = 0.875417   # E2: raw AP of reference/reference_mode.py under
                           # DR4 labels, measured through the full sandbox path.
 

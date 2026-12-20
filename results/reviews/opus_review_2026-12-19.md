@@ -68,6 +68,10 @@ contain them, which undermines the pre-registration claim.
      durations, and state that 6 h was a ceiling that was never
      reached.
 
+[Finding 4: text never recovered from the original round-1 output -
+the numbering gap 3 -> 5 is real; round 2's checklist records finding
+4 as the ladder-bars item, remediated in the bars correction.]
+
 5. FIX-BEFORE-PUBLISH: there's no uncertainty on any AP, and several
 claims are smaller than the noise.
    - Bootstrap result: 1000 resamples of the 1,239-curve test split

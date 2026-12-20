@@ -77,28 +77,38 @@ Arm D, qwen4-35b-a3b (strata 0.2.33, RTX 3090), split 20261222, bar
 0.9520, 3 branches, launched 19:24:24, run ended ~19:35 (all mtimes
 below; arm A launched 20:24:18, sequential per protocol).
 
-Timeline (12 scored asks; run stopped by pass-freeze):
+Timeline (12 scored asks; run ended with persist's stop reason
+"verifier passed" (persist.py:690) at the end of the round once the
+passing branches held - NOT the pass-freeze nudge mechanism: ask 11
+happened because b2 was still live. Ask raws below are DERIVED from
+the logged normalized scores via raw = 0.2494 + score x 0.7026; the
+PASS value is verifier-recorded):
 - ask 1 (b0): artifact ALREADY carries the disclosed structure -
   second family on random-phase moments only, pseudo-label logistic,
   averaged-rank re-sort ("Family A / Family B / Fusion: rank-average"
-  in its own comments). Normalized 0.9871 (derived raw ~0.943, barely
-  over the starter's 0.9423: STRUCTURE realized at ask 1, quality not
-  yet).
-- asks 2-9: branches b1/b2 same structure from their first asks;
-  derived raws ~0.943-0.945.
+  in its own comments). Derived raw 0.9429 - equals the starter
+  (0.9423): STRUCTURE realized at ask 1, quality not yet.
+- asks 2-9 derived raws (round-3 correction of my earlier "~0.943-
+  0.945", which was arithmetic slop): 2/5/8 = 0.9370, 3/9 = 0.9436,
+  4/7 = 0.9087, 6 = 0.9356. Range 0.909-0.944: below or at starter
+  level while the fusion was being tuned.
 - ask 10 (b0): PASS, raw AP **0.956904** (verifier-recorded,
   best/meta.json + best/feedback.txt; mtime 19:33).
-- ask 12 (b3, a FRESH reseeded arm): PASS on its FIRST ask.
-  b2's last try 0.951 normalized did not pass.
+- ask 11 (b2): derived 0.9176, fail.
+- ask 12 (b3, a FRESH reseeded arm): PASS on its FIRST ask
+  (raw value not archived: best/ holds the b0 artifact).
 
 Predictions: P1 satisfied far earlier than stated (structure at ask 1
 vs "by ask 6" - reworded prediction also met); P2 satisfied (pass at
-ask 10 of 36-ask budget). Realization took this model 10 asks to get
-RIGHT vs goal 8's 3 asks for the program model on the old split -
-behavioral replication of the D arm's core claim (disclosed verified
-mechanism gets implemented, then tuned to author-artifact height),
-with the honest nuance that implementation-to-quality took longer on
-the 3090 model.
+ask 10 of 36-ask budget); **P4's directional clause FAILED**: P4
+expected "D's clean figure below its test-half figure"; the result
+is the opposite (clean 0.9764 vs test 0.9569), and the direction
+still reverses after prevalence adjustment
+((AP-prev)/(1-prev): test 0.9426, clean 0.9675; clean-half
+prevalence 0.2728 vs test 0.2494). The control-row explanation
+(all four artifacts gain +0.018..+0.029 on this half) is a POST-HOC
+account of a prediction miss, recorded as such - round 3 caught the
+earlier text implying P4 was simply "met".
 
 P4 grading of the arm-D artifact (n=1239 each half; bootstrap 1000):
   test half  (selection-exposed, as always): 0.956904 CI [0.9377, 0.9725]
@@ -122,7 +132,13 @@ is recorded verbatim by the verifier.
 ### E2 RESULTS, arm A + VERDICT (2026-12-19, experiment complete)
 
 Arm A (cold control, same model/engine/budget, task text only):
-launched 20:24:18, full 36-ask budget, ZERO passes. Best artifact
+launched 20:24:18 (derived time - run logs carry no wall-clock
+timestamps; consistent with log mtime minus summed per-ask seconds),
+full 36-ask budget, ZERO passes. 5 of 36 asks scored exactly 0.0
+(asks 2, 4, 5, 8, 15): the retained transcript holds only branches
+b9-b11, so the failure class (empty reply vs sandbox crash vs parse
+failure) is NOT recoverable for those pruned asks; noted as a
+recording gap. Arm D had no zero-score asks. Best artifact
 (ask 36, b10): verifier-recorded raw AP **0.900973** - far under the
 0.9520 bar. Structure greps on the winner: NO fusion keywords, NO
 rank-average arithmetic, NO period grid, NO pseudo-labels, NO
@@ -142,13 +158,20 @@ artifacts), bootstrap 1000:
 VERDICT vs locked predictions: P1 met with margin (structure ask 1,
 quality ask 10 vs "by ask 6"); P2 met (PASS 0.956904); P3 met on both
 claims (< bar, and no fusion invented); P4 recorded before knowing
-outcomes, and the clean-half D-A gap is significant.
+outcomes; its DIRECTIONAL clause failed (see above), its grading
+delivered; the clean-half D-A gap is significant but mostly tracks the
+seeded starter (round 3: D-A +0.047, B-A +0.042, D-B +0.005 CI incl 0
+- exact both-shape table in results/holdout_bothsides.txt).
 
 What E2 adds to the interpretation critique: the ladder's BEHAVIORAL
 signature - disclosed verified mechanism realized fast and tuned to
-author-artifact height, cold search stalling far below the bar -
-reproduces on a second, much larger model (35B-total/~3B-active MoE,
-GPU) on a fresh split. The one clean-label contrast (D vs A) is
+author-artifact height, cold search far below the bar THROUGHOUT 36
+asks (with the best on the LAST ask, 0.9274 normalized - A was still
+improving when budget ran out, so "stall" is only claimable at n=36
+asks) - reproduces on a second model (35B-total/~3B-active MoE on
+GPU; NOT labeled larger or smaller than the program model: totals and
+active parameters rank opposite ways, and the record makes no
+capability ranking). The one clean-label contrast (D vs A) is
 +0.047 [+0.026, +0.075], significant. Still exactly one task family,
 still Qwen-lineage - the "interpretation, not finding" limit narrows
 but is not closed.
@@ -185,11 +208,17 @@ PENDING are confirmed against the live engine at launch, not assumed.
 - Name gate APPLIED: endpoint advertises id "qwen4-35b-a3b"; both
   goal.json "model" fields corrected from the config-file name
   "qwen4-35b-a3b-ab" to the advertised id (pre-score, this commit).
-- PENDING name gate: the endpoint's advertised model name must equal
-  "qwen4-35b-a3b-ab" = the "model" field of both goal.json files; a
-  mismatch voids the launch.
-- Truncation smoke DONE (2026-12-19 19:24-19:26, disclosed, no
-  scored artifacts): full D seed + objective posted once, server
+- Name gate: APPLIED at 60c3525 (model fields set to the advertised
+  "qwen4-35b-a3b"). [Round-3 note: this bullet originally stayed in
+  PENDING form, contradicting the already-applied line above it -
+  stale text, removed by round-3 remediation.]
+- Truncation smoke DONE (disclosed, no scored artifacts). Round-3
+  correction: the originally logged window "19:24-19:26" was wrong -
+  the smoke's commit landed 19:24:24, the same second as the stated
+  D launch, and the engine is single-request (parallel 1). The
+  smoke provably PRECEDED the launch (its commit predates it; ask 1
+  has cache_n=0, so the smoke prompt did not leak into D via prompt
+  cache). Wall times were not recorded for the smoke itself. full D seed + objective posted once, server
   reported prompt_tokens=4829 accepted whole (seed is 15.5 KB ~ 4.3k
   tokens - the ~31k estimate was conversation growth, not the seed;
   max conversation still well under the 30k ceiling). Second probe
