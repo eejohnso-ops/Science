@@ -63,3 +63,11 @@
 == cell p3_b4_gp3_n0
 {"label": "p3_b4_gp3_n0", "engine_parallel": 3, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [1.6, 0.12, 0.08, 0.07]}
 == cell p3_b6_gp1_n19
+{"label": "p3_b6_gp1_n19", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.85, 0.2, 0.14, 0.11], "latency_after_s": [0.25, 0.08, 0.12, 0.08]}
+== cell p3_b6_gp1_n0
+{"label": "p3_b6_gp1_n0", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.83, 0.19, 0.14, 0.11], "latency_after_s": [0.19, 0.07, 0.08, 0.08]}
+== cell p3_b6_gp3_n19
+{"label": "p3_b6_gp3_n19", "engine_parallel": 3, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [0.72, 0.08, 0.08, 0.07]}
+== cell p3_b6_gp3_n0
+{"label": "p3_b6_gp3_n0", "engine_parallel": 3, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.83, 0.2, 0.14, 0.11], "latency_after_s": [0.76, 0.08, 0.08, 0.07]}
+== sweep done, engine restored to parallel:1

@@ -1769,3 +1769,36 @@ Follow-up line (same day, before any ask): seed.md committed, md5
 **82103ed45e1a10b89f76b59a09310e92** (this is the number referenced by
 the pre-registration above; recorded here rather than editing the
 append-only body).
+
+### Harness sweep results (2026-12-20, throughput-only probes; matrix as pre-registered)
+
+36 cells x 12 trivial asks on the 3090 engine, engine `parallel` toggled
+via llm-serve config + sudo systemctl restart per pre-registration
+(disclosed deviation; restored to parallel:1 after, engine re-verified
+loaded). Raw table: results/harness-sweep-results.jsonl.
+
+Findings (all medians of 4 timed chat-completion probes per cell):
+- GRADE-PARALLEL is the knob that matters: gp1 -> gp3 triples trivial
+  throughput (480 -> 1439 asks/h at b3/b6; b4 shows 960 because 12 asks
+  = 3 rounds of 4 vs 4 of 3 / 2 of 6 - per-round overhead, a probe
+  artifact, not a real b4 penalty). Latency stayed within the <2x
+  criterion (post-cell probes ~0.07-0.08 s).
+- ENGINE PARALLEL {1,2,3}: zero effect on this workload (880 asks/h
+  averaged on every engine setting) - trivial generations are too
+  short to overlap; no sweet spot to find, and decode-interleave
+  deviation buys nothing. Scored runs stay at parallel:1 (already
+  locked).
+- NICE 19 vs 0: no measurable difference at this scale; grading stays
+  courteous (nice inherited) - the user's "give it everything" policy
+  costs nothing to keep at 19 because the box has ~45 idle cores
+  anyway; the grade-parallel wave is what claims the idle capacity.
+- Sweet spot per the pre-registered criteria: engine parallel 1,
+  branches 3 (unchanged), --grade-parallel 3, nice 19. IDENTICAL to
+  the goal-11 config locked from evidence before the sweep ran - the
+  sweep confirms rather than steers, exactly as designed.
+- The 3090 idleness the user asked about is now fully accounted for:
+  at trivial scale the pipeline is grading-serialized (gp1) or
+  fully-wedged (gp3 at 1439/h); on real ladder artifacts the floor is
+  artifact CPU time (<=240 s each), which gp3 now overlaps ACROSS
+  branches - Night-10 arm W's ~250 s per-ask rounds should compress
+  toward the slowest artifact in the wave instead of the sum.
