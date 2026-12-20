@@ -1,0 +1,3 @@
+armX10 off-contract seed 20261221 AP 0.987825 (267 s)
+armX10 off-contract seed 20261222 AP 0.987921 (269 s)
+armX10 off-contract seed 20261223 AP 0.986711 (266 s)
