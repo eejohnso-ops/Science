@@ -57,9 +57,10 @@ def latency_probe(url, n=4):
     out = []
     for _ in range(n):
         body = json.dumps({"model": "qwen4-35b-a3b",
-                           "prompt": "Reply with one word: ping",
+                           "messages": [{"role": "user",
+                                         "content": "Reply with one word: ping"}],
                            "max_tokens": 4, "temperature": 0.0}).encode()
-        req = urllib.request.Request(url.rstrip("/") + "/v1/completions",
+        req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions",
                                      data=body,
                                      headers={"Content-Type": "application/json"})
         t0 = time.perf_counter()
@@ -79,6 +80,9 @@ def main():
     ap.add_argument("--nice", type=int, default=19)
     ap.add_argument("--asks", type=int, default=15)
     ap.add_argument("--label", default="cell")
+    ap.add_argument("--engine-parallel", type=int, default=1,
+                    help="label only: the engine's parallel knob is set "
+                         "externally (llm-serve config) before each cell")
     a = ap.parse_args()
 
     gdir = pathlib.Path(f"/tmp/opencode/sweep/{a.label}")
@@ -116,7 +120,8 @@ def main():
     p.wait(timeout=30)
     dt = time.perf_counter() - t0
     after = latency_probe(a.url)
-    print(json.dumps({"label": a.label, "asks": nask, "seconds": round(dt, 1),
+    print(json.dumps({"label": a.label, "engine_parallel": a.engine_parallel,
+                      "asks": nask, "seconds": round(dt, 1),
                       "asks_per_hour": round(nask / dt * 3600, 1),
                       "latency_before_s": before, "latency_after_s": after}))
 
