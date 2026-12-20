@@ -33,12 +33,12 @@ first. Anything else scores 0.
 
 Scoring: SCORE is the average precision of your ordering against the
 hidden labels (quasars are the relevant class), normalized so a random
-ordering scores 0.00 and the pass bar - average precision 0.BB - scores
+ordering scores 0.00 and the pass bar - average precision 0.9800 - scores
 1.00. Quasars are ~45% of the graded pool, so a lazy ordering scores
 near 0. For calibration, measured on this exact pool: ranking by any
 single color lands AT OR BELOW random here (the contaminants were chosen
 to match quasar colors), while a plain hand-fit logistic regression over
-the color features reaches 0.RR. You ARE starting from scratch: no
+the color features reaches 0.8000. You ARE starting from scratch: no
 starting artifact is given, and the mechanism - features, learner,
 ensembles - is yours to invent.
 

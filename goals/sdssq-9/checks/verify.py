@@ -66,8 +66,26 @@ SEED_SPLIT = 20261220   # sdssq first-generation split (pre-registered 2026-12-2
 FEATS = ["u", "g", "r", "i", "z", "ue", "ge", "re", "ie", "ze",
          "pu", "pg", "pr", "pi", "pz", "pue", "pge", "pre", "pie", "pze"]
 
-AP_PASS = 0.0000     # PLACEHOLDER - set from calibration before launch
-REFERENCE_AP = None  # set from calibration (raw AP of reference_sdssq.py)
+AP_PASS = 0.9800   # P2 goal-9 bar, set 2026-12-20 from the ceiling
+                   # ladder measured through THIS loader (rule 1, never
+                   # pre-guessed): random 0.4456; single colors <= floor
+                   # (u-g^ 0.31); hand logistic (colors+psf diffs)
+                   # 0.8000-0.8015; all-20-raw-feature logistic 0.7707;
+                   # adaboost 4 colors 0.9485-0.9529; adaboost f13
+                   # (colors, r, g, model-psf diffs, color errs)
+                   # 0.9653 (r60) / 0.9669 (r120) / 0.9709 (n16 r150) /
+                   # 0.9754 (n24 r250, 6.3 s). Bar sits 0.0046 ABOVE the
+                   # best artifact existing at launch (n24 r250 probe) -
+                   # the same "above everything that exists now" anchor
+                   # as the gaia-era fuse calibration. Boosting machinery
+                   # is cheap here (r250 = 6 s of 240 s CPU), so the bar
+                   # is a tuning+feature-engineering climb, not a compute
+                   # wall. Ladder probe scripts: /tmp/opencode ladder
+                   # runs 2026-12-20; numbers restated in FINDINGS
+                   # pre-registration block (the authoritative record).
+REFERENCE_AP = 0.8000  # raw AP of reference/reference_sdssq.py (plain
+                       # logistic, 11 features) measured through the
+                       # full sandbox path 2026-12-20; quoted in seed.md
 
 # ---------------------------------------------------------------- load+split
 

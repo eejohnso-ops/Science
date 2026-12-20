@@ -1,5 +1,5 @@
 {
-  "objective": "P2 goal 9 (cold): Qwen4-35B-A3B from task text only on the sdssq ruler (DR17 SpecPhotoAll QSO-vs-star, unique objID n=16120, first-gen split 20261220); pass = raw AP >= 0.BB",
+  "objective": "P2 goal 9 (cold): Qwen4-35B-A3B from task text only on the sdssq ruler (DR17 SpecPhotoAll QSO-vs-star, unique objID n=16120, first-gen split 20261220); pass = raw AP >= 0.9800",
   "prompt_file": "seed.md",
   "target_file": "rank.py",
   "verifier": {

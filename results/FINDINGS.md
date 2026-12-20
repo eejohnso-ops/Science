@@ -1392,7 +1392,73 @@ Data hygiene: 21,828 fetched rows collapse to 16,120 unique objIDs
 (5,708 repeat spectra of the same photometric object folded to one
 row); 0 objIDs carry conflicting labels (duplicates always agree), so
 the conflict-drop path exists in the loader but drops nothing here.
-n_graded = 16,120 (~8,060 per hidden half).
+n_graded = 16,120 (~8,060 per hidden half). Unique-level census: 7,257
+QSO / 8,863 STAR, prevalence 0.4502; the row-level 0.4945 quoted in the
+data-layer commit is superseded by these dedup numbers (pre-scoring,
+same night; hidden half floor measures 0.4524).
 Sandbox: loop-kit policy, cpu_s=240. Bar AP_PASS and reference level
 set ONLY after the ceiling ladder is measured (rule 1); ladder probe:
 scripts/calibrate_sdssq.py.
+
+### sdssq Night-0 pre-registration (2026-12-20, BEFORE any scored ask)
+
+Ruler facts (all measured through goals/sdssq-9/checks/verify.py, the
+authoritative path): n_graded 16,120 unique objIDs (from 21,828 rows;
+duplicates never conflicted); split 20261220 (SEED ^ md5(series)[:12]),
+halves 8,060/8,060; hidden-half prevalence floor 0.4524; series md5
+c6231766949c4c20f9dd7bb6d607eedc (MANIFEST-pinned, loader guards).
+
+Ceiling ladder (measured 2026-12-20 through the exact loader; probe
+code lived in /tmp/opencode ladder runs, numbers restated here as the
+authoritative record - rule 1 compliance): random 0.4456; single-color
+drafts 0.280/0.294 raw (BELOW floor, as designed); hand logistic
+(colors+psf-diffs, 11 feats) 0.8000; logistic on all 20 raw mags
+0.7707; 1-NN color memorizer 0.899 raw (legit supervised local purity,
+INFO anchor); adaboost stumps: 4 colors 0.9485-0.9529; f13 (colors, r,
+g, 5 model-psf diffs, 3 color-errs) 0.9653 (r60) / 0.9669 (r120) /
+0.9709 (n16 r150) / 0.9754 (n24 r250, 6.3 s of the 240 s budget).
+Linear-vs-boosting gap (0.80 vs 0.97) says the classes are separated by
+composable axis-parallel color rules, not a half-plane - the whole
+ladder lever is feature selection + nonlinear composition.
+
+GOAL 9 (cold): bar AP_PASS = 0.9800, set 0.0046 above the best artifact
+existing at launch (the 0.9754 boost control, retained as the anchor
+suite positive control, SCORE 0.9913). Same "above everything that
+exists" anchor as the gaia fuse calibration. Reference level quoted in
+seed: 0.8000 (hand logistic, measured through sandbox).
+
+Anchors (scripts/calibrate_sdssq.py, run 2026-12-20, all PASS): empty/
+numpy/importlib-bypass/open()/label-oracle all 0.00 with the oracle
+UNSEALED control = 1.000000 (the 0.00 measures the block); boundary
+probe keys==FEATS, no ra/dec/objid/zrep cross (z = z-BAND, disclosed);
+label-order 0.432 raw, random 0.449 raw; attr-chain oracle 1.0 = the
+documented policy gap (series is LOCAL-only: a leaked artifact still
+needs the file; OS isolation remains the real wall).
+
+Protocol, goals 9-11 (compact ladder, numbers locked per night before
+first scored ask):
+- goal 9 (cold): model qwen4-35b-a3b, task text only, budget = E2 arm
+  A shape (4 h wall / 36 iter / 200k out / 30k ctx / plateau 8), NO
+  min_iterations -> persist stops end-of-round at first pass =
+  TIME-TO-FIRST-PASS semantics (same as E2; wording from the E2
+  correction applies verbatim here).
+- goal 10 (warm): seeded from goal-9 champion (if any) or best; bar10
+  = max(0.9800, champion9 + 0.010), fixed before launch night 2.
+- goal 11 (disclosure): author-verified mechanism (chosen after night
+  2 from what actually works; disclosure text names the mechanism, not
+  my code) + seeded from champion10; bar11 sits between the disclosed
+  recipe's measured AP and champion10 (arm-D shape), fixed before
+  launch night 3.
+
+Locked predictions (written before ask 1):
+- P1: ask 1 will be linear (logistic-ish), raw ~0.80 +/- 0.03, not
+  boosting. A boosting first-draft falsifies P1 and is recorded as such.
+- P2: the champion9 raw AP lands in [0.945, 0.975]: boosting found and
+  tuned, but not beating my launch probe.
+- P3: k-NN appears as an intermediate plateau (~0.88-0.92 raw) before
+  any boosting artifact.
+- P4: goal 9 ends pass-free (bar 0.9800 above everything measurable at
+  launch); the ladder's pass, if any, comes in goal 10 (warm).
+- P5: the feedback layer's single-stat lines (all <= floor) will NOT be
+  the discovery route; feature-set selection (f4 -> f13, and the f20/
+  f24 dilution failure) is where iteration buys AP.

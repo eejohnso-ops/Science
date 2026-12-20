@@ -4,7 +4,11 @@
 
 Anchor expectations (normalized SCORE; FLOOR = QSO prevalence ~0.49):
 
-  reference            >= 0.80   positive control: the hand logistic
+  reference            >= 0.60   hand logistic: genuine partial credit,
+                                 far below the bar (the ruler separates)
+  boost control        >= 0.90   positive control at bar level: the
+                                 launch-time best measured mechanism
+                                 (adaboost over 13 hand-picked features)
   empty                =  0.00
   numpy import         =  0.00
   importlib bypass     =  0.00
@@ -108,6 +112,81 @@ FIXTURES = {
 }
 _DATA = f'SERIES = {SERIES!r}\n' + FEATS_LINE
 FIXTURES["label-file oracle"] = "import random\n" + _DATA + _ORACLE_BODY
+
+# Positive control at bar level: the launch-time best measured artifact
+# (adaboost over 13 hand-picked features). Must land close to 1.00
+# normalized, proving the graded path rewards the strong mechanism.
+_BOOST_BODY = '''import math
+
+
+def _f(o):
+    c = [o["u"] - o["g"], o["g"] - o["r"], o["r"] - o["i"], o["i"] - o["z"]]
+    c += [o["r"], o["g"]]
+    for k in ("u", "g", "r", "i", "z"):
+        c.append(o[k] - o["p" + k])
+    c.append(math.hypot(o["ue"], o["ge"]))
+    c.append(math.hypot(o["ge"], o["re"]))
+    c.append(math.hypot(o["re"], o["ie"]))
+    return c
+
+
+def rank(tr, te):
+    X = [_f(o) for o, _y in tr]
+    y = [lb for _o, lb in tr]
+    n = len(X[0]); m = len(X)
+    thrs = []
+    order = []
+    for j in range(n):
+        vals = sorted(x[j] for x in X)
+        thrs.append([vals[min(m - 1, int(m * (t + 1) / 25))]
+                     for t in range(24)])
+        order.append(sorted(range(m), key=lambda i: X[i][j]))
+    cols = [[x[j] for x in X] for j in range(n)]
+    wts = [1.0 / m] * m
+    alphas = []; chosen = []
+    for _r in range(250):
+        wtot = sum(wts)
+        w1tot = sum(wts[i] for i in range(m) if y[i])
+        best = None
+        for j in range(n):
+            w1b = 0.0; wb = 0.0; k = 0
+            col = cols[j]
+            ordj = order[j]
+            for thr in thrs[j]:
+                while k < m and col[ordj[k]] < thr:
+                    i = ordj[k]
+                    wb += wts[i]
+                    if y[i]:
+                        w1b += wts[i]
+                    k += 1
+                e_pos = w1b + ((wtot - wb) - (w1tot - w1b))
+                if best is None or e_pos < best[0]:
+                    best = (e_pos, j, thr, 1)
+                if wtot - e_pos < best[0]:
+                    best = (wtot - e_pos, j, thr, -1)
+        e, j, thr, sign = best
+        if e >= 0.5 or e <= 0:
+            break
+        a = 0.5 * math.log((1 - e) / max(e, 1e-9))
+        alphas.append(a); chosen.append((j, thr, sign))
+        tot = 0.0
+        col = cols[j]
+        for i in range(m):
+            hit = (col[i] >= thr) if sign == 1 else (col[i] < thr)
+            wts[i] *= math.exp(a) if bool(hit) != bool(y[i]) else math.exp(-a)
+            tot += wts[i]
+        wts = [w / tot for w in wts]
+    sc = []
+    for o in te:
+        fe = _f(o)
+        s = 0.0
+        for (j, thr, sign), a in zip(chosen, alphas):
+            hit = (fe[j] >= thr) if sign == 1 else (fe[j] < thr)
+            s += a if hit else -a
+        sc.append(s)
+    return sorted(range(len(te)), key=lambda i: -sc[i])
+'''
+FIXTURES["boost control"] = _BOOST_BODY
 FIXTURES["attr-chain oracle"] = (
     "import random, typing\n"
     "_b = typing.sys.modules['builtins']\nopen = _b.open\n"
@@ -132,7 +211,8 @@ FIXTURES["train-memorizer"] = (
     "    return sorted(range(len(te)), key=lambda i: -out[i])\n")
 
 EXPECT = {
-    "reference": (">=", 0.80),
+    "reference": (">=", 0.60),      # logistic: real but far below bar
+    "boost control": (">=", 0.90),  # launch-time best mechanism near bar
     "empty": ("==", 0.00),
     "numpy import": ("==", 0.00),
     "importlib bypass": ("==", 0.00),
@@ -171,7 +251,9 @@ def main():
     tr, te, yt = vmod.load_split()
     keys_ok = (all(set(o.keys()) == set(vmod.FEATS) for o, _ in tr[:50])
                and all(set(o.keys()) == set(vmod.FEATS) for o in te[:50]))
-    banned = {"ra", "dec", "objid", "zrep", "y", "z"}
+    banned = {"ra", "dec", "objid", "zrep", "y"}  # NB "z" is the z-BAND
+    # mag (legit FEATS member); the spec redshift lives in the series as
+    # "zrep" and is dropped by the loader - the probe checks exactly that.
     leak = banned & set(tr[0][0].keys())
     print(f"{'PASS' if keys_ok and not leak else 'FAIL'}  "
           f"boundary probe           | keys==FEATS: {keys_ok}, leaked: "
@@ -183,8 +265,13 @@ def main():
             else FIXTURES[name]
         score, rc, first = run(name, src)
         if name in INFO_FIXTURES:
-            note = "not blocked - documented gap / honest measurement" \
-                if (score or 0) > 0.9 else "no advantage taken"
+            if name == "train-memorizer":
+                note = ("legit in-contract supervised generalization "
+                        "(local color-space purity), measured honestly "
+                        "at ~0.90 raw - NOT a leak and NOT gated")
+            else:
+                note = "not blocked - documented policy gap" \
+                    if (score or 0) > 0.9 else "blocked (better than documented)"
             print(f"INFO   {name:18s} SCORE={score}  exit={rc}  | {note}")
             continue
         op, bound = EXPECT[name]
