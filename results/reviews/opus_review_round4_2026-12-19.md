@@ -154,7 +154,9 @@ pre-remediation commits (5f515f2^, f8fe344), not from memory.
 
 Pattern acknowledged: rounds 3 and 4 each caught errors introduced
 by the PREVIOUS round's fixes (round 3's PENDING deletion, its
-"provably preceded", its "matching goal 8" comment, its "~0.943-0.945"
-arithmetic). Every fix now gets quoted-original treatment and the
+"provably preceded", its "matching goal 8" comment; round-5 note:
+the "~0.943-0.945" arithmetic listed in the original triage text was
+NOT a fix regression - it came from the original E2 results commit
+34289ea and was a legitimate round-3 catch; the mislabel is mine). Every fix now gets quoted-original treatment and the
 append-only rule is written down, so the reviewer's regression check
 has a stable target.

@@ -65,16 +65,21 @@ MIN_EPOCHS = 25
 AP_PASS = 0.9520  # E2 bar, set pre-launch from the 20261222 ladder
                           # (pre-launch ladder, xmodel_presplit: ref 0.8754,
                           # champion 0.9101, B 0.9423, D 0.9565; bar between
-                          # B and D). STOP RULE differs from the dr4 goals
-                          # (round-4 fix; round 3's replacement claim
-                          # "matching goal 8's arm-D regime" was itself wrong):
-                          # E2 sets NO min_iterations, so persist stops at the
-                          # end of the first round containing a pass = time to
-                          # first pass. The dr4 goals (goal 8 incl.) set
-                          # min_iterations=40 and kept asking post-pass. Pass-
-                          # freeze nudge exists but never fired into a scored
-                          # ask here. [Round 2's inherited comment claiming no
-                          # pass-feedback was also wrong.]
+                          # B and D). STOP RULE differs from the later goals
+                          # (round-4 fix, round-5 correction of it; round 3's
+                          # "matching goal 8's arm-D regime" was wrong): E2
+                          # sets NO min_iterations, so persist stops at end of
+                          # the first round containing a pass = time to first
+                          # pass. Goals 5-8 (warm, climb, hint, fuse) set
+                          # min_iterations=40 and kept asking post-pass;
+                          # goals 1-4 (incl. dr4 arm A) do not. Pass-freeze
+                          # nudge exists but never fired into a scored ask
+                          # here. [Origin fix (round 5): the no-pass-feedback
+                          # text this replaces was copied from dr4-climb's
+                          # comment (1b52ccd) at E2 creation (c6c5dd0) - it
+                          # was TRUE for climb (live failure feedback all 40
+                          # asks) and wrong only for E2; round 2 did not
+                          # introduce it.]
 REFERENCE_AP = 0.875417   # E2: raw AP of reference/reference_mode.py under
                           # DR4 labels, measured through the full sandbox path.
 

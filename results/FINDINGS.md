@@ -97,7 +97,9 @@ seconds, same method as arm A's label), run ended ~19:35 (all mtimes
 below; arm A launched 20:24:18, sequential per protocol).
 
 Timeline (12 scored asks). Run-end mechanism [ROUND-4 correction -
-the round-3 text was wrong again, quoted original: "run ended with
+the round-3 text was wrong again, quoted original (inner double
+quotes normalized to singles here for nesting; source at a4e1ff9
+uses doubles): "run ended with
 persist's stop reason 'verifier passed' (persist.py:690) at the end
 of the round once the passing branches held - NOT the pass-freeze
 nudge mechanism: ask 11 happened because b2 was still live" - the
@@ -109,9 +111,10 @@ amendment below). Asks 10-12 ARE that single round (live branches
 b0, b2, b3 - b1 was retired at end of round 3: log line "reseed(fresh):
 retired b1, seeded b3 from the seed prompt (best score stuck 2
 rounds)"); every live branch is asked BEFORE the check runs, so
-asks 11 (b2 fail) and 12 (b3 PASS) were already in flight - not b2
-"still live" - and the post-round rebranch ("branch: retired b2,
-forked b3 -> b4") also ran before the stop. Consequence: arm D's
+asks 11 (b2 fail) and 12 (b3 PASS) were still to be asked in that
+round (parallel 1: serial asks) - not b2 "still live" - and the
+post-round rebranch ("branch: retired b2, forked b3 -> b4") also ran
+before the stop. Consequence: arm D's
 12-ask figure = TIME TO FIRST PASSING ROUND, not goal 8's post-pass
 steady state. The freeze nudge exists but never fired into a scored
 ask (no branch was asked after a pass). Ask raws below are DERIVED
@@ -269,11 +272,15 @@ PENDING are confirmed against the live engine at launch, not assumed.
 - Name gate: APPLIED at 60c3525 (model fields set to the advertised
   "qwen4-35b-a3b"). [ROUND-4 restoration: round 3 DELETED the
   original bullet in place - a process violation (this is a pre-score
-  block; append-only). Deleted text, verbatim: "PENDING name gate:
-  the endpoint's advertised model name must equal \"qwen4-35b-a3b-ab\"
-  = the \"model\" field of both goal.json files; a mismatch voids the
-  launch." It did stay stale (contradicting the applied line above
-  it), but corrections must quote what they correct.]
+  block; append-only; inner quotes kept raw via blockquote, round-5
+  fix). Deleted text, verbatim:
+
+  > - PENDING name gate: the endpoint's advertised model name must
+  >   equal "qwen4-35b-a3b-ab" = the "model" field of both goal.json
+  >   files; a mismatch voids the launch.
+
+  It did stay stale (contradicting the applied line above it), but
+  corrections must quote what they correct.]
 - Truncation smoke DONE (disclosed, no scored artifacts). Round-3
   correction: the originally logged window "19:24-19:26" was wrong -
   the smoke's commit landed 19:24:24, the same second as the derived

@@ -68,13 +68,11 @@ contain them, which undermines the pre-registration claim.
      durations, and state that 6 h was a ceiling that was never
      reached.
 
-4. FIX-BEFORE-PUBLISH: the ladder doesn't use "the same bar (0.97)"
-across arms. (README.md:51, FINDINGS.md:24 "same ruler throughout
-(... bar 0.9700)")
-[Provenance: recovered verbatim from the reviewer's round-1 output
-during round 4 (2026-12-19); restored by the author. The author's
-earlier placeholder claiming the text was "never recovered" was
-false - corrected in the round-4 review triage.]
+4. FIX-BEFORE-PUBLISH: the ladder doesn't use "the same bar (0.97)" across arms. (README.md:51, FINDINGS.md:24 "same ruler throughout (… bar 0.9700)")
+- The goal.json files show arm A (rrlyrae-modes-dr4) and half of arm B (-warm, night 5) used AP_PASS 0.9500. Only climb, hint and fuse use 0.97.
+- The bar changes the normalized SCORE fed back each round, and night 5's pass-freeze regime. FINDINGS itself calls night 5 confounded.
+- Fix: say "same split, same labels; bar 0.95 (A, B-night5) / 0.97 (B-night6, C, D)". Count only night 6 as the clean arm-B measurement.
+[Provenance: restored verbatim from the reviewer's round-1 output, 2026-12-19.]
 
 5. FIX-BEFORE-PUBLISH: there's no uncertainty on any AP, and several
 claims are smaller than the noise.

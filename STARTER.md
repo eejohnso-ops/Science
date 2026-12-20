@@ -84,7 +84,11 @@ goal + verifier, calibrate, and run the loop.
    third-party review bodies are APPEND-ONLY: their value is that
    they were not changed after their timestamp, so corrections are
    dated blocks pointing at the text, never in-place rewrites or
-   silent deletions. Results prose MAY be corrected in place, but
+   silent deletions. EXCEPTION (round 5): RESTORING reviewer text
+   verbatim into a review body, with a one-line provenance note, is
+   permitted — it is restoration, not rewriting. The restored text
+   must be COMPLETE, and author commentary belongs in the triage
+   section, never inline. Results prose MAY be corrected in place, but
    only inside a correction that QUOTES the original sentence.
    Commit messages are immutable history: when a committed message
    turns out wrong, name it in a corrections block — do not pretend
