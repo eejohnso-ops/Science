@@ -1,0 +1,33 @@
+{
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 48,
+    "output_tokens": 300000,
+    "context_tokens": 30000
+  },
+  "stop": {
+    "plateau_after": 6,
+    "min_iterations": 24
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "objective": "P2 goal 10 arm X (cross-model, program model): Qwen4exp-node0 given the SAME warm seed + champion as arm W on the sdssq ruler (split 20261220); pass = raw AP >= 0.9907; paired engine contrast at equal rules",
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-10x/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4exp-node0"
+}

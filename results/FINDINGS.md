@@ -1545,3 +1545,57 @@ launch-time measurement (best ever 0.980710); a fresh ceiling probe
 record-keeping, but the pre-registered bar rule does NOT move.
 Archive: results/night9/ (run.log, transcript [surviving lineage only],
 champion + meta + feedback). Raw series stays local/uncommitted.
+
+### Goal 10 pre-registration addendum (2026-12-20, before any scored ask; two arms)
+
+Bar10 INSTANTIATED from the Night-0-locked rule bar10 = max(0.9800,
+champion9 + 0.010) = **0.9907** (champion9 raw 0.980710, Night-9). The
+rule was pre-registered before goal 9 ran; only the number is new.
+
+Pre-launch ceiling probe (rule-1 record; bar does not move either way):
+my whole boosting toolbox on the real split: ab f13 r250 0.9754; ab f13
+n40 r600 0.9767; +color-product interactions 0.9794; 47-feature boost
+0.9789; rank-average ensembles to 0.9809. BEST EVER MEASURED ON THIS
+RULER: 0.9809 (ensemble) / 0.980710 (champion). Bar10 sits 0.0098 above
+everything: this goal is a CEILING TEST, and "arm W fails" is a
+legitimate, pre-acknowledged outcome.
+
+Arms (paired, same rules, same seed):
+- seed (BOTH arms, byte-identical, md5 c6a9f9f25aab50ee1d6cdcb69eee9a66):
+  goal-9 task text with the calibration paragraph CORRECTED per
+  correction 17 (u-g ascending 0.881, r descending 0.772, logistic
+  0.8000) plus the champion embedded verbatim (fenced block md5
+  673c6142... == results/night9/champion_rank.py) as the STARTING
+  artifact ("improve on it"). Builder: scripts/make_sdssq_warm_seed.py.
+- arm W: goals/sdssq-10, engine 8105, advertised id "qwen4-35b-a3b" ==
+  model field (name gate re-verified via /v1/models tonight) - the SAME
+  checkpoint that evolved the champion (self-improvement arm).
+- arm X: goals/sdssq-10x, engine 8096 (bound 127.0.0.1), advertised id
+  "qwen4exp-node0" == model field (name gate verified) - the PROGRAM
+  model, given another model's champion: cross-model transfer arm.
+- verifier clones: goals/sdssq-10{,x}/checks/verify.py, TEXT-ONLY
+  changes vs goal-9 (header, AP_PASS 0.9907, single-stat comment
+  corrected per correction 17); grading code byte-identical otherwise.
+  Anchor suite re-run against the clone: all PASS (reference 0.6458,
+  boost control 0.9716, oracle sealed 0 / unsealed 1.000000).
+- BUDGET CHANGE, disclosed (goal-10 budgets were never locked Night-0):
+  stop.min_iterations = 24 (post-pass CLIMB measured, the Night-9
+  lesson: pass-then-stop yields one datum), iterations 48, output
+  300k, context ceiling unchanged 30k (context-capacity-as-variable is
+  itself a candidate for a later run), plateau_after 6, --branches 3
+  both arms. Bar, seed, split, sampling T=1.0 unchanged.
+- launch (argv will be logged by persist.py): W `persist.py --goal
+  goals/sdssq-10/goal.json --url http://100.78.20.80:8105 --branches
+  3`; X same with goals/sdssq-10x/goal.json --url http://127.0.0.1:8096
+  --branches 3; both nice -n 19 detached; 4 h wall each.
+
+Locked predictions (written before ask 1):
+- P6: arm W does NOT reach 0.9907 (bar exceeds every measurement ever
+  taken; if it does, P6 falsified and the ceiling story changes).
+- P7: warm iteration beats the static champion: arm W best raw >
+  0.980710 (the re-emit floor) - improvement, not just reproduction.
+- P8: arm X completes fewer scored asks than arm W (CMP engine is the
+  slower box) AND its best raw < arm W's best raw.
+- P9: the first improvement in each arm comes from tuning-level changes
+  (more trees/rounds, threshold density, feature add-ons), not from a
+  learner class neither author has ever run on this ruler.

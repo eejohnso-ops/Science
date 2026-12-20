@@ -44,7 +44,8 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERIFY = ROOT / "goals/sdssq-9/checks/verify.py"
+VERIFY = ROOT / (sys.argv[1] if len(sys.argv) > 1 else
+                   "goals/sdssq-9/checks/verify.py")
 REF = ROOT / "reference/reference_sdssq.py"
 SERIES = str(ROOT / "data/dr16q/sdssq_series.csv")
 
