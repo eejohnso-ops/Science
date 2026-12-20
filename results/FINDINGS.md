@@ -2125,3 +2125,110 @@ Locked predictions:
   loop unaided). If it falls: first unassisted bar crossing, and
   mechanism forensics decide whether the fast engine INVENTED the
   fusion or found another axis.
+
+### Night-12b results (2026-12-20): cold cross-model run CROSSES the 0.9700 climb bar unaided - the CPU budget was the wall, not the knowledge
+
+Goal crossgaia-12b, launched 22:29:30 UTC, exited rc=0 at 22:50:46
+(21.3 min): **pass-stop at ask 30** (i=30 PASS; min_iterations 30
+met exactly). 30 asks / 5 rounds x 6 branches (with reseed fresh
+b5->b6, fork b4->b7, reseed elite b3->b8). Retirements: b5, b3, b1.
+Score mix: 9 PASS rows, 6 None (long-code truncations at 24000),
+3 zeros, 2 mid-collapse (~0.66), rest in the 0.956-0.969 band.
+
+Per-ask table (derived raw = 0.2526 + s*0.7174, pinned climb ruler):
+  i6   282.7 fail norm=0.9971  raw=0.967920
+  i6   265.1 fail norm=0.9802  raw=0.955795
+  i6   243.7 PASS norm=1.0     raw=0.970000 (clipped)
+  i6   226.4 fail norm=0.9902  raw=0.962969
+  i6   211.4 fail norm=0.9989  raw=0.969211
+  i6   191.3 fail norm=0.9791  raw=0.955006
+  i12  177.8 fail norm=None    raw=None
+  i12  175.6 fail norm=None    raw=None
+  i12  173.0 PASS norm=1.0     raw=0.970000 (clipped)
+  i12  155.1 fail norm=None    raw=None
+  i12  153.0 fail norm=0.991   raw=0.963543
+  i12  128.0 fail norm=0.5891  raw=0.675220
+  i18  279.8 fail norm=0.9971  raw=0.967920
+  i18  263.3 fail norm=0.0     raw=0.252600
+  i18  243.3 PASS norm=1.0     raw=0.970000 (clipped)
+  i18  224.3 fail norm=0.5694  raw=0.661088
+  i18  209.8 PASS norm=1.0     raw=0.970000 (clipped)
+  i18  187.7 fail norm=None    raw=None
+  i24  304.2 fail norm=0.9912  raw=0.963687
+  i24  288.2 fail norm=None    raw=None
+  i24  285.2 PASS norm=1.0     raw=0.970000 (clipped)
+  i24  265.2 fail norm=0.9829  raw=0.957732
+  i24  245.9 PASS norm=1.0     raw=0.970000 (clipped)
+  i24  222.7 fail norm=0.0     raw=0.252600
+  i30  241.8 fail norm=0.9921  raw=0.964333
+  i30  226.0 PASS norm=1.0     raw=0.970000 (clipped)
+  i30  209.1 fail norm=None    raw=None
+  i30  207.4 PASS norm=1.0     raw=0.970000 (clipped)
+  i30  188.4 fail norm=0.0     raw=0.252600
+  i30  163.2 PASS norm=1.0     raw=0.970000 (clipped)
+
+Champion: md5 ac954c8968ff083a13de156db2e7e653, 396 lines; FRESH
+re-grade through the pinned climb verifier: **raw AP 0.972353**
+(bar 0.9700, floor 0.2526, reference 0.9102; exit 0 inside the
+internal 120 s CPU sandbox). Ladder: disclosed incumbent 0.963718
+-> cold ask 6 bar break -> unassisted ceiling 0.972353, BETWEEN the
+no-recipe program-model max (0.963718) and the recipe-fed night-8
+loop max (0.974960) - the unlocked axis nearly substitutes for the
+disclosed recipe.
+
+MECHANISM FORENSICS (P19 branch: fusion vs another axis):
+ANOTHER AXIS, invented. The champion (comments verbatim) runs
+"Lomb-Scagle-style period search, multi-harmonic shape fitting,
+phase-binned template analysis, and logistic regression with
+pseudo-labels" - coarse-to-fine period grid + 3-harmonic least
+squares + phase-folded binned templates + error-weighted stats
+(the arm-C noise axis, unsolicited) + semi-supervised self-training
+on the unlabeled test set. NO rank-fusion anywhere (night-8's
+recipe is absent). The program-era finding "heavy folders died in
+the 120 s CPU sandbox; 1-harmonic search observed once, forced by
+the CPU-kill constraint" gets its complement: the fast family
+writes folding CHEAP - coarse grid first, refinement only near
+peaks - and survives the same pinned sandbox. Knowledge was never
+the binding constraint for folding; the program model's code
+COST was. A stronger coder converts an old known axis into a bar-
+crossing mechanism with zero disclosure beyond the incumbent.
+
+Predictions judged VERBATIM:
+- P17 REPRODUCTION ("at least one first-round (i<=6) artifact
+  scores raw >= 0.9550..."): **HIT** - ALL SIX first-round
+  artifacts qualify (min 0.955006, max = a PASS >= 0.9700). The
+  out-of-loop one-shot control (3/3 drafts dead: syntax/
+  truncation/crash) shows the LOOP + feedback, not the model
+  alone, converts the disclosed embed into working code.
+- P18 IMPROVEMENT ("best raw >= 0.964218... a fresh model family
+  can IMPROVE the disclosed incumbent without any recipe... If
+  P18 fails, FLATNESS is cross-model"): **HIT decisively** -
+  fresh raw 0.972353 = incumbent + 0.0086, +0.009 above the
+  threshold. The FLATNESS finding (arms B/C, +0.0001 over ~84
+  warm asks) is NOT cross-model: it was family-specific.
+- P19 BAR ("raw >= 0.9700 NOT reached... If it falls: first
+  unassisted bar crossing, and mechanism forensics decide whether
+  the fast engine INVENTED the fusion or found another axis"):
+  **FAILS as prediction** - crossed at ask 6, champion fresh
+  0.972353. Forensics read: another axis (above). This is the
+  FIRST no-recipe crossing of the 0.9700 bar by any loop: the
+  program model failed 126 such asks; the cold fast engine landed
+  it in one round.
+
+Harness evidence: 30 asks / 21.3 min = ~85 asks/hour; context
+reuse 0.596 (the 16 KB embedded incumbent re-prompts every round,
+weaker prefix economics than goal-12's 0.851); monitor steady
+fractions inverted vs goal-12: model ~40%, verifier ~60% - the
+folded artifacts make GRADING the pipeline cost (artifact runtime
+inside the pinned 120 s sandbox dominates verify). Truncation
+pressure is real at max-tokens 24000: 6/30 replies arrived
+codeless (finish=length) - gaia folding code + long artifacts push
+past the cap; candidates for a future rung: 32000 cap or seed
+note "keep rank.py under ~350 lines".
+
+Program-3 steering note (the model-family effect is now the
+strongest single result in the program): ladder/cross-model swaps
+change the CEILING (0.9637 family -> 0.9724 family on identical
+pinned rulers) and the BOTTLENECK (engine-stalled sdssq-era ->
+grade-stalled here). Any "the loop cannot X" claim in this record
+must be read as family-relative unless tested on both engines.
