@@ -13,3 +13,4 @@ goals/*/workspace/
 goals/*/best/
 goals/*/transcript*.jsonl
 __pycache__/
+goals/*/run*.log
