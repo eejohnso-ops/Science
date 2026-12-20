@@ -1462,3 +1462,86 @@ Locked predictions (written before ask 1):
 - P5: the feedback layer's single-stat lines (all <= floor) will NOT be
   the discovery route; feature-set selection (f4 -> f13, and the f20/
   f24 dilution failure) is where iteration buys AP.
+
+## Night-9 (goal 9 sdssq cold, 2026-12-20): PASS at ask 26; P2/P4 falsified; single-color direction error disclosed
+
+Setup (from run.log line 1, argv logged): launch 2026-12-20 08:12:30 UTC,
+pid 3137659, `persist.py --goal goals/sdssq-9/goal.json --url
+http://100.78.20.80:8105 --branches 3` under nice -n 19; engine 8105
+advertises "qwen4-35b-a3b" == goal model field (name gate verified
+pre-launch via /v1/models). Budgets: 4 h wall / 36 asks / plateau 8, no
+min_iterations (time-to-first-pass semantics, per the E2 correction
+wording which applies verbatim here).
+
+Per-ask record (normalized SCORE + branch from run.log; derived raw =
+0.4524 + s*(0.9800-0.4524) - the FINDINGS "derived raws" convention):
+  1 .00[b0] 2 .00[b1] 3 -(b2) 4 .00[b0] 5 -(b1) 6 .00[b2] 7 -(b0)
+  8 .9034 raw~0.9292[b1] 9 .00[b2] 10 -(b0) 11 -(b1) 12 .00[b3]
+  13 .00[b1] 14 .9245 raw~0.9403[b3] 15 .759 raw~0.8530[b4]
+  16 .9917 raw~0.9756[b1] 17 .9325 raw~0.9444[b3] 18 .9535 raw~0.9557[b5]
+  19 .9917 raw~0.9756[b1] 20 .9642 raw~0.9613[b5] 21 .9917 raw~0.9756[b6]
+  22 .5076 raw~0.7203[b1] 23 -(b6) 24 -(b7) 25 .00[b8]
+  26 PASS raw 0.980710 (RECORDED, verifier line) [b8] 27 .00[b9] 28 .00[b10]
+  (- = SCORE None: contract/runtime failure; .00 = raw <= floor 0.4524.)
+Branch dynamics: retired b2/b0/b4/b3/b5 after asks 9/12/15/18/21;
+context ceiling (~31k) dropped b6/b7 after ask 24; reseed(fresh) seeded
+b8 straight from the seed prompt (best stuck 2 rounds). b8 failed cold
+at ask 25, PASSED at ask 26 (round 10) - only ONE verifier-feedback turn
+in the winning conversation. Stop: end-of-round pass check after ask 28
+(28/36 asks, ~36 min of the 4 h wall). Pass time 08:48:12 UTC.
+
+Champion (results/night9/champion_rank.py, md5 673c6142...): 230 lines
+stdlib - BAGGED GINI DECISION TREES (depth cap, sqrt(40) feature
+subsample, quartile-candidate thresholds) over 40 engineered features:
+colors incl u-z, model-PSF diffs + their mean/var/spread, magnitude
+ratios, per-band SNR capped at 200. Fresh re-grade through the full
+verifier reproduces raw AP 0.980710 exactly, exit 0. A mechanism I did
+NOT probe at launch (my 0.9754 was adaboost stumps).
+
+Predictions, verbatim-quoted then judged:
+- P1 "ask 1 will be linear (logistic-ish), raw ~0.80 +/- 0.03, not
+  boosting" -> FALSIFIED: ask 1 scored 0.0 (raw <= floor); artifact not
+  recoverable (transcript v2 prunes retired branches; run.log keeps
+  scores only - same retention limit as correction 13's family).
+- P2 "champion9 raw lands in [0.945, 0.975]... not beating my launch
+  probe" -> FALSIFIED: 0.980710, above the 0.9754 probe, via bagged
+  trees.
+- P3 "k-NN appears as an intermediate plateau (~0.88-0.92)" ->
+  NOT VERIFIABLE: plateau at 0.93-0.976 existed (asks 8-21) but retired
+  branch mechanisms are unrecoverable.
+- P4 "goal 9 ends pass-free" -> FALSIFIED: time-to-first-pass = ask 26
+  (round 10, ~36 min in).
+- P5 "the feedback layer's single-stat lines (all <= floor) will NOT be
+  the discovery route; feature-set selection... is where iteration buys
+  AP" -> HALF HOLDING: the feature-engineering half is supported (40
+  engineered features; three separate branches repeated ~0.976). The
+  "(all <= floor)" premise was FALSE (see correction 17).
+
+Correction 17 (single-color direction error; supersedes three
+statements made pre-launch, quoted verbatim):
+- seed.md (as sent, NOT rewritten): "ranking by any single color lands
+  AT OR BELOW random here (the contaminants were chosen to match quasar
+  colors)"
+- Night-0 pre-registration: "single-color drafts 0.280/0.294 raw (BELOW
+  floor, as designed)" and verify.py comment "single colors <= floor
+  (u-g^ 0.31)".
+Measured truth (the verifier's own feedback line, graded split,
+reproduced twice): u-g^ (ASCENDING) 0.881, g-r^ 0.683, r^ DESCENDING
+0.772, r-psfr^ 0.636 - all ABOVE the 0.4524 floor; my 0.280/0.294
+values are the WRONG-direction drafts and the pre-launch "0.31"
+conflated direction. Impact: the seed understated what one color buys
+(~0.88 raw for a correct-direction sort); the 0.98 bar still required
+learned nonlinear ensembling, so the bar and the pass stand; the b8
+winning conversation did receive the u-g^ 0.881 line in its single
+feedback turn (in-contract disclosure, disclosed here). goal-9
+seed.md/verify.py are left byte-frozen as the graded artifacts; goal-10
+seed + verifier clone carry the corrected statements.
+
+Goal 10 protocol, as pre-registered (bar rule locked before launch):
+bar10 = max(0.9800, champion9 + 0.010) = 0.9907, seeded warm from the
+champion. Disclosure note before instantiating: 0.9907 exceeds every
+launch-time measurement (best ever 0.980710); a fresh ceiling probe
+(deeper/bagged forests, couplings) runs before night 2 for rule-1
+record-keeping, but the pre-registered bar rule does NOT move.
+Archive: results/night9/ (run.log, transcript [surviving lineage only],
+champion + meta + feedback). Raw series stays local/uncommitted.
