@@ -1,0 +1,39 @@
+pool 2478 curves; graded split 20261221; fresh 20261231..20261238
+verify: goals/rrlyrae-modes-dr4-climb/checks/verify.py (only SEED_SPLIT swapped); sandbox cpu_s=120
+  champ12b   md5 ac954c8968ff083a13de156db2e7e653  396 lines
+  incumbent  md5 bd8842fed04de766db3daab3502865be  331 lines
+  night8D    md5 e0e5934cc66f682546e160a33ac182dc  361 lines
+  champ12    md5 b4bf5b69aa337083b246cdbfe9d59455  460 lines
+  night6best md5 aeac15d8a5068e95d32342605b669d65  324 lines
+
+1. SANDBOX RE-GRADE (raw AP; * = graded split)
+   seed          champ12b  incumbent    night8D    champ12 night6best
+   20261221*    0.972353   0.963625   0.974960   0.956302   0.963718
+   20261231     0.946710   0.958193   0.960549   0.945238   0.953510
+   20261232     0.963122   0.954146   0.965575   0.942339   0.960618
+   20261233     0.921938   0.936364   0.960888   0.940453   0.949180
+   20261234     0.961942   0.969859   0.974453   0.957353   0.969544
+   20261235     0.967445   0.959616   0.967422   0.949999   0.960398
+   20261236     0.924756   0.937094   0.964558   0.952057   0.955797
+   20261237     0.950902   0.953279   0.966516   0.945230   0.962304
+   20261238     0.918956   0.939807   0.963215   0.942887   0.955413
+   fresh mean      0.9445     0.9510     0.9654     0.9469     0.9583
+   fresh min       0.9190     0.9364     0.9605     0.9405     0.9492
+   fresh max       0.9674     0.9699     0.9745     0.9574     0.9695
+   fresh sd        0.0199     0.0121     0.0044     0.0057     0.0062
+   >=0.9700           0/8        0/8        1/8        0/8        0/8
+   >=0.9500           4/8        5/8        8/8        2/8        7/8
+   cpu s/grade   112-116     11-11      39-41       1-1       39-40  
+   paired champ12b - incumbent: graded +0.0087; fresh mean -0.0066 (sd 0.0106), champ12b ahead on 2/8
+
+2. CHAMPION-12b ABLATION (its own rank(); emulation == sandbox AP on all 9 splits)
+   period-derived = period, amp1, h_ratio, h3_ratio, amp_norm, bin_var, grad_asym
+   all 13 features (as shipped)     graded 0.9724  fresh mean 0.9445 (min 0.9190, max 0.9674)
+   minus 7 period-derived           graded 0.9474  fresh mean 0.9148 (min 0.8864, max 0.9431)
+   minus the period value only      graded 0.9633  fresh mean 0.9377 (min 0.9126, max 0.9605)
+
+3. PERIOD RECOVERY (champion's searched period vs DR4 catalogue period, whole pool)
+   RRab within 1%: 1535/1831 = 0.838
+   RRc  within 1%: 205/647 = 0.317
+   graded test, rank by TRUE DR4 period ascending: AP 0.9990
+   graded test, rank by champion's found period ascending: AP 0.4402

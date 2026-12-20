@@ -411,7 +411,7 @@ def sampler(extra_engines, every, state_dir):
                 cur = S["runs"][r["key"]]
                 first = not cur.get("baselined")   # asks already there at discovery: time unknown
                 for row in rows:
-                    cur["seen"].setdefault(str(row.get("i")), None if first else round(t))
+                    cur["seen"].setdefault(row_key(row), None if first else round(t))
                 cur["baselined"] = True
 
         with LOCK:
@@ -473,6 +473,10 @@ def bucket_size(span):
     return 3600
 
 
+def row_key(row):
+    return f"{row.get('i')}:{row.get('branch') or ''}"
+
+
 def run_view(r, samples, engines, now):
     gdir = pathlib.Path(r["goal_dir"])
     goal, _ = read_json_cached(str(gdir / "goal.json"))
@@ -481,13 +485,16 @@ def run_view(r, samples, engines, now):
     tr = tr if isinstance(tr, dict) else {}
     best, _ = read_json_cached(str(gdir / "best" / "meta.json"))
     log_rows, events, last, log_mtime = parse_log(r.get("log"))
-    rows = {row.get("i"): {k: row.get(k) for k in ("i", "branch", "round", "score", "pass",
+    # keyed by (i, branch): under --grade-parallel persist stamps every row of a
+    # round with the same i (the end-of-round ask count), so i alone collapses a round
+    rows = {row_key(row): {k: row.get(k) for k in ("i", "branch", "round", "score", "pass",
                                                      "wall_s", "reuse")}
             for row in (tr.get("iterations") or [])}
     for row in log_rows:          # stdout is per ask; the transcript lags a round
-        rows.setdefault(row["i"], row)
+        rows.setdefault(row_key(row), row)
     seen = r.get("seen") or {}
-    rows = [dict(v, seen=seen.get(str(i))) for i, v in sorted(rows.items(), key=lambda kv: kv[0] or 0)]
+    rows = [dict(v, seen=seen.get(k)) for k, v in
+            sorted(rows.items(), key=lambda kv: (kv[1].get("i") or 0, kv[1].get("branch") or ""))]
     live_branches = [b.get("id") for b in tr["branches"]] if isinstance(tr.get("branches"), list) else None
 
     budget = goal.get("budget") or {}

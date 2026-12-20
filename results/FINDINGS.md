@@ -2232,3 +2232,230 @@ change the CEILING (0.9637 family -> 0.9724 family on identical
 pinned rulers) and the BOTTLENECK (engine-stalled sdssq-era ->
 grade-stalled here). Any "the loop cannot X" claim in this record
 must be read as family-relative unless tested on both engines.
+
+### Correction 23 (append-only, 2026-12-20, Night-12/12b): fresh-split re-grade reverses the 12b improvement; the "invented axis" was in the seed; grade-parallel row stamps
+
+Source: external review (Claude Opus, 2026-12-20, after commit 42ae8c1).
+Evidence: scripts/gaia_freshsplit.py -> results/night12b/freshsplit.txt
+(pinned dr4-climb verify module imported unchanged, only SEED_SPLIT
+swapped, sandbox cpu_s=120 as in a scored ask; 8 fresh seeds
+20261231-38, never used by any goal). The graded split reproduces
+exactly (champ12b 0.972353, embed 0.963625, night-8 D 0.974960,
+champ12 0.956302). Predictions were pre-registered against the graded
+split and their verdicts STAND as recorded; what changes is what
+those verdicts may be read as saying.
+
+(a) The 12b improvement and bar crossing do not survive a fresh split.
+Raw AP, graded* then fresh mean (min-max), fresh splits >= 0.9700:
+  champ12b  ac954c89  0.9724*  0.9445 (0.9190-0.9674)  0/8
+  embed     bd8842fe  0.9636*  0.9510 (0.9364-0.9699)  0/8
+  night6    aeac15d8  0.9637*  0.9583 (0.9492-0.9695)  0/8
+  night-8 D e0e5934c  0.9750*  0.9654 (0.9605-0.9745)  1/8
+  champ12   b4bf5b69  0.9563*  0.9469 (0.9405-0.9574)  0/8 (>=0.95: 2/8)
+Paired champ12b - embed: graded +0.0087, fresh mean -0.0066 (sd
+0.0106), champ12b ahead on 2/8. The graded split is champ12b's best of
+nine. A single artifact moves +-0.01-0.02 between splits (champ12b sd
+0.0199), so every 12b margin (+0.0024 over the bar, +0.0086 over the
+embed) is inside split-to-split noise, and the 12b selection ran on
+feedback computed from the graded split's labels (correction 14) on a
+split whose ids are committed (correction 12: "future runs on this
+ruler need a new holdout"). Neither Night-12 nor 12b used one.
+Quoted claims this bounds:
+- "**HIT decisively** - fresh raw 0.972353 = incumbent + 0.0086" and
+  "The FLATNESS finding (arms B/C, +0.0001 over ~84 warm asks) is NOT
+  cross-model: it was family-specific." -> P18 is HIT on the graded
+  split only; off it, champ12b is on average BELOW the embed it
+  started from. The flatness finding is NOT shown to be family-
+  specific.
+- "This is the FIRST no-recipe crossing of the 0.9700 bar by any
+  loop" -> an in-sample crossing on a feedback-exposed split; no
+  fresh split reaches 0.9700 for any no-recipe artifact.
+- "ladder/cross-model swaps change the CEILING (0.9637 family ->
+  0.9724 family on identical pinned rulers)" -> not supported: on
+  fresh splits the program model's night-6 best (0.9583) and the
+  embed (0.9510) both average above champ12b (0.9445).
+- Night-12 P14 ("cold model reaches raw >= 0.9500") stays HIT as
+  registered; champ12 reaches 0.9500 on 2 of 8 fresh splits.
+
+(b) The mechanism was inherited from the seed, not invented. The
+climb seed embeds an artifact whose header reads "Fast period search
+using 1-harmonic fit ... logistic regression with pseudo-labels
+derived from kurtosis (low kurt = RRc)" - coarse grid 0.0100 d,
+refinement 0.0010 d near the peak - and the seed tells the model
+"Everything about the starter is fair game: its statistics, its
+weights, its period grid, its pseudo-label training". champ12b's own
+header names its changes: "Improvements over starter: finer period
+grid, 3-harmonic fit, rise-time ratio, / percentile-based shape
+features, better noise handling via error-weighted stats" (/ = the
+comment's line break) (coarse 0.008 d, 13 features vs 6, 150 vs
+80 logistic iterations). Quoted claims this corrects:
+- "ANOTHER AXIS, invented." -> a refinement of the disclosed embed's
+  own axis.
+- "semi-supervised self-training on the unlabeled test set" -> one
+  logistic fit to pseudo-labels on the TRAIN curves (bottom 25% by
+  kurtosis = RRc, a direction the feedback's "kurt^" row exposes);
+  test curves enter only through shared standardization; no
+  iteration.
+- "the fast family writes folding CHEAP - coarse grid first,
+  refinement only near peaks ... Knowledge was never the binding
+  constraint for folding; the program model's code COST was." ->
+  the cheap coarse-to-fine folder in the seed was written by the
+  program model; this conclusion does not follow.
+- the headline "the CPU budget was the wall, not the knowledge" ->
+  withdrawn with the bullet above. Measured instead: champ12b uses
+  112-116 CPU s per grade against the 120 s sandbox limit (embed
+  ~11 s), a 4-8 s margin (cf. armX10, capstone) - and the reason
+  12b was grade-bound (~60% verifier phase).
+Ablation (champion's own rank(); cached features; emulated AP equals
+sandbox AP on all 9 splits): dropping the 7 period-derived features
+gives graded 0.9474 / fresh 0.9148; dropping only the period value
+gives 0.9633 / 0.9377. Period recovery vs the DR4 catalogue period:
+within 1% for 83.8% of RRab but 31.7% of RRc. Ranking the graded test
+half by the TRUE DR4 period gives AP 0.9990 (the label is DR4's mode
+assignment, a period-family label); by champ12b's found period 0.4402.
+The ruler's open axis is RRc period recovery on this cadence.
+Disclosure note: the verifier's CPU-kill message itself suggests "a
+period grid of a few hundred trials" (seen once in 12b, branch b6).
+
+(c) --grade-parallel row stamps (loop-kit a92fd61). With grade-
+parallel > 1, every row of a round is stamped i = budget.iterations
+AFTER the round's asks, and wall_s = end of the grading wave minus
+that ask's own start. Hence the per-ask table's "i6 x6, i12 x6, ...",
+best/meta.json "i": 6, and wall_s falling b0 -> b5 within each round.
+Quoted: "crossed at ask 6", "pass-stop at ask 30", "cold ask 6 bar
+break" -> round-level statements (round 1 / round 5); the table's
+second column is not a per-ask duration. The loop_monitor.py asks
+table keyed rows by i and collapsed each grade-parallel round to one
+row; fixed (keyed by i + branch).
+
+(d) Pre-registration fact errors (goal-12b block). "the attractor
+artifact (raw 0.963718 on this split) embedded" -> the embed (md5
+bd8842fe, 331 lines) grades 0.963625; 0.963718 is night-6's best
+(aeac15d8, 324 lines). "the 576-line disclosed attractor" -> 331
+lines. P18's threshold was computed from the wrong value (0.964218
+vs 0.964125); the graded verdict is unchanged either way.
+
+Commit message 42ae8c1 (immutable) states "first no-recipe crossing
+by any loop", "invented axis: cheap coarse-to-fine folding ... +
+pseudo-label self-training" and "CPU code-cost was the wall, not
+knowledge"; each is corrected by (a) and (b) above.
+
+Standing rule from here: any gaia-ruler claim of a crossing or an
+improvement reports the fresh-split re-grade (scripts/
+gaia_freshsplit.py pattern) next to the graded number, and a new
+holdout is built before the next scored gaia run.
+
+### Correction 24 (append-only, 2026-12-20): the pin-sweep commits were never actually pushed
+
+During review processing, loop-kit `git ls-remote` showed origin/master
+still at fe70e23 and no pin-sweep tag on the remote: my 2026-12-20
+claim that the pin-sweep-a92fd61 commits/tag were "published" was
+WRONG (the pushes silently did not happen in that earlier session;
+local tags/commits were real). Pushed now: origin/master -> 60d6161
+(pin-sweep commits c35d0d5, a92fd61 plus the review-request row-
+bookkeeping fix), tag pin-sweep-a92fd61 -> a92fd61 present. No
+local pinned content differed; the pinned runs remain reproducible.
+Lesson recorded: publish claims require ls-remote verification, not
+push exit status alone.
+
+### External review (Claude Opus, 2026-12-20) accepted; all six requests actioned
+
+Review verification (mine, before adoption): scripts/gaia_freshsplit.py
+re-run from scratch reproduces results/night12b/freshsplit.txt BYTE-
+IDENTICAL on every AP, ablation and period number; only the cpu s/
+grade line moves (champ12b 112-116 -> 115-118 under different load -
+the flag stands either way). Correction 23 accepted as written; its
+standing rule (fresh-split re-grade next to any gaia crossing/
+improvement claim) is in force. loop_monitor.py fix (asks keyed
+i+branch) reviewed, committed, monitor restarted: crossgaia-12b now
+renders all 30 per-ask rows (was 5 collapsed).
+
+(a) HOLDOUT: gaia_freshsplit.py gains --seeds. Seeds 20261231-38 are
+BURNED (published by correction 23 - fine for exploratory use, not
+for validating future claims). RESERVED HOLDOUT: 20270101..20270108
+- one use only, only to validate a scored gaia claim, output
+disclosed when used. Disclosure nuance: seed values in this record
+are visible to the program's operator but no scored model chooses
+its own split; the holdout guards the feedback-selection channel,
+consistent with corrections 12/14.
+(b) loop-kit 60d6161 (unpinned tip; pins untouched): every row now
+carries its OWN ask index i (was end-of-round under --grade-parallel
+and multi-branch grade-parallel==1), plus ask_s and grade_s
+separately; wall_s kept as their sum so run.log format and monitor
+continuity are unchanged; single-branch legacy stamps unchanged;
+regression test added (78/78 green, pushed). DISCLOSED: transcript/
+log rows from all runs before 60d6161 keep the old end-of-round
+stamps - correction 23(c) is the interpretation key for them.
+(c) Pre-registration hygiene ADOPTED: any seed that embeds an
+artifact gets md5 + line count + a raw measured from the EXACT
+embedded block at pre-registration time (the 12b embed: md5
+bd8842fe..., 331 lines, 0.963625 graded - NOT 0.963718/576 lines,
+correction 23(d)); before writing "invented", diff the champion
+against every seed-disclosed artifact and quote the champion's own
+header (12b: its header itself says "Improvements over starter:
+finer period grid, 3-harmonic fit..." - inherited, not invented).
+(d) CPU margin sweep (scripts/cpu_margin.py, pinned verifiers' own
+sandboxes, 3 reps, cpu_s grep'd from verifier source):
+  night-10 armW champion  (sdssq-11, 240 s):  90-91 s  = 38%  ok
+  night-11 best           (sdssq-11, 240 s):  90 s     = 38%  ok
+  champ12 (night-12)      (dr4-climb, 120 s): 1 s      = 1%   ok
+  champ12b                (dr4-climb, 120 s): 103-107 s = 89%
+      FLAG >80% (freshsplit measured 112-118 s = 93-98%): a 2-17 s
+      margin depends on machine load; champ12b's passes are NOT
+      stable results against the pinned ceiling. Standing rule:
+      every future champion gets a cpu_margin line in its closeout;
+      >80% bars a "stable pass" claim.
+(e) OPEN PROBLEM on this ruler, banked as next-rung design input:
+  ranking by the TRUE DR4 period gives AP 0.9990 (the label is DR4's
+  mode assignment - a period-family label); champ12b recovers the
+  period within 1% for 83.8% of RRab but only 31.7% of RRc. The
+  axis is RRc period recovery on Gaia cadence. Disclosure ledger
+  for any invention claim there: the seed names the starter's period
+  grid as fair game, and the verifier's CPU-kill message itself
+  suggests "a period grid of a few hundred trials" (fed to b6 once
+  in 12b) - counted as disclosed.
+(f) THROUGHPUT PROBE PRE-REGISTRATION (below).
+
+### Throughput probe pre-registration (2026-12-20, before any implementation): per-branch ask->grade pipelining
+
+Question: does dissolving the ROUND barrier (today: ask every branch
+sequentially, then a grading wave, then branch control) raise GPU
+duty cycle and ask throughput - the 12b profile shows ~60% verifier
+phase, i.e. the 3090 idle while CPU grades a finished wave?
+
+Change (loop-kit unpinned tip): an ask that returns releases its
+grading immediately to the grade_parallel pool; the next branch is
+asked without waiting for any grading. Branch-control decisions
+(retire/fork/reseed/stop) still happen at round boundaries and WAIT
+for all of that round's grades before mutating (so decision
+semantics are bit-identical; only timing moves). Rows already carry
+per-ask i + ask_s/grade_s (60d6161), so the record can show queue
+wait honestly.
+
+Probe matrix (sweep-style, pre-fixed cells; trivial engine + ruler
+for correctness, then the real gaia workload):
+  cell 1: sdssq-11 clone, branches 6, gp3, pipelined - 24 asks
+  cell 2: dr4-climb workload (champ12b-style seed embed present via
+          goals/crossgaia-12b seed), branches 6, gp3, pipelined -
+          24 asks
+  cell 3: same as cell 2, gp1 pipelined (grading never overlaps ->
+          ceiling test of pipelining alone)
+  controls: the already-recorded non-pipelined 12b (gp3) and the
+          sweep cells.
+Correctness gate FIRST (unit, not live): FakeServe deterministic
+replies + sleeping verifier -> pipelined rows score-IDENTICAL to
+non-pipelined rows (same i stamps, same branch decisions, same
+best/meta). A live cell only runs after that test is green.
+
+Locked reads (written before implementation):
+- WIN: model-phase fraction on cell 2 >= 70% (vs 40% in 12b) AND
+  asks/hour >= 1.5x the non-pipelined 12b rate. Pipelining becomes
+  the harness default for future gaia-era goals (new pin cut only
+  after the probe is clean).
+- FLAT: >= 1.0x but < 1.5x: keep the code behind the flag, report
+  the negative, and prefer engine-side levers for the GPU question.
+- LOSS or any score/decision drift in the correctness gate: revert,
+  keep the row-stamp fix, record the design dead-end.
+GPU duty-cycle caveat stays honest either way: utilization is the
+SERIES of model and verifier phases; pipelining raises overlap,
+not model fraction alone.
