@@ -31,7 +31,7 @@ OUT = "data/dr16q/sdssq_series.csv"
 
 # FITS TFORM char -> (struct char, byte size)
 _TF = {"I": ("H", 2), "J": ("i", 4), "K": ("q", 8), "D": ("d", 8),
-       "E": ("f", 4), "L": ("?", 1)}
+       "E": ("f", 4), "L": ("?", 1), "B": ("B", 1), "X": ("B", 1)}
 
 
 def _cards(block):

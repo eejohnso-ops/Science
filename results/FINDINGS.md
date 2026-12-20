@@ -1347,14 +1347,19 @@ decided after publication. Data sourcing, honest trail:
 - SDSS SkyServer SQL/CasJobs: server-side exceptions + login redirects
   as of tonight (flaky); VizieR/CDS TAP: connection timeout + "Page
   unavailable" maintenance page. Both abandoned for now.
-- CHOSEN: DR16Q_Superset_v3.fits (Lyke+2020, SDSS-IV eBOSS VAC),
-  direct anonymous download from data.sdss.org (2,482,200,000 B,
-  last-modified 2020-07-09). 1.44M spectroscopic observations of
-  objects TARGETED as quasars. Why this ruler: positives (IS_QSO_FINAL
-  1/2) and negatives (AUTOCLASS_PQN=STAR, IS_QSO_FINAL=0) share the
-  SAME color-based targeting pipeline - the task is the real
-  photometric-quasar-selection problem with selection held fixed on
-  both sides. Galaxies/BALs/odd flags excluded from the working set.
+- CHOSEN first: DR16Q_Superset_v3.fits (Lyke+2020, SDSS-IV eBOSS
+  VAC), data.sdss.org direct (2,482,200,000 B, md5
+  7a2be123f6ae5df26b59a6facab21a99, stable since 2020). 1.44M obs
+  TARGETED as quasars. Pivot (same night): the superset carries NO
+  photometric magnitudes (its 422 columns are redshift/BAL/duplicate
+  bookkeeping) - the ruler needs per-object ugriz, so the working
+  source becomes spAll-v5_13_0.fits (15,847,179,840 B): 3.4M spectra
+  with specClass (1=QSO, 3=STAR) + subclass + zwarning AND the
+  embedded photoObj ugriz+errors + WISE per spectrum. Shared-selection
+  rationale now: positives and negatives both come from the same
+  survey+targeting machine, and the QSO positives cross-check against
+  IS_QSO_FINAL from the superset VAC via thing_id. Superset retained
+  as QA. Galaxies (specClass 2) excluded entirely.
 - Contract: rank(train_objs, test_objs) -> permutation; objects =
   ugriz mags + errs + WISE W1/W2 + errs (feature layer stdlib-plain).
   Spectroscopic redshift is QA metadata in the series file, never
