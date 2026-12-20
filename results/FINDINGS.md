@@ -8,10 +8,21 @@ called an interpretation from ONE model on ONE task. E2 attacks the
 the ladder with a DIFFERENT model on a THIRD-generation split.
 
 Setup (all fixed before any ask):
-- Model: qwen3.8-coder:27b via ollama/llama.cpp, tag
-  qwen3.8-coder:27b-ctx32k (same weights, num_ctx raised to 32768 -
-  the only change; quantization as distributed; CPU decode measured
-  8.3 tok/s on this box).
+- Model: ORIGINALLY qwen3.8-coder:27b via ollama - withdrawn before
+  any scored ask: ollama 0.40 makes it a thinking model whose replies
+  arrive in a non-standard "reasoning" field, and the author directed
+  that ollama-hosted models not be used. Two smoke prompts went to it
+  (one harness plumbing check; no scored artifact recorded, both
+  transcripts deleted). SUBSTITUTED (pre-scored, predictions P1-P4
+  unchanged as they are model-agnostic): Qwen4-35B-A3B
+  (UD-Q4_K_M GGUF, strata engine, RTX 3090, config
+  llm-serve/config/strata-qwen4-ab.json) - a different checkpoint AND
+  architecture tier from the program model (qwen3.8-flash-next iq3s,
+  CPU): 35B-MoE/GPU vs small-model/CPU. Deviations disclosed: GPU
+  engine (program was CPU-only; the capability contrast IS the
+  experiment), and the loop process itself stays nice -n 19 CPU.
+  Family caveat: still Qwen-lineage - a different family would be
+  stronger evidence for the model-generality claim.
 - Ruler: split seed 20261222 on the same pool, third generation, never
   used by any session's feedback. Pre-launch ladder on this split
   (results/xmodel_presplit_20261222.txt): hand reference 0.8754,
