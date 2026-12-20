@@ -1,0 +1,58 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/crossgaia-12/goal.json --url http://100.78.20.80:8105 --branches 6 --grade-parallel 3 --max-tokens 24000
+goal: GOAL 12 (cross-model mechanism-invention test): qwen4-35b-a3b COLD on the gaia rrlyrae DR4 ruler (sp
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4/checks/verify.py  branches 6
+   6 fail score 0.0 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 127.7s [b0]
+   6 fail score 0.1456 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 112.3s [b1]
+   6 fail score 0.0 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 102.4s [b2]
+   6 fail score 0.0 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 77.0s [b3]
+   6 fail score 0.0 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 25.6s [b4]
+   6 fail score None reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 6.3s [b5]
+  12 fail score 0.9154 reuse 0.2721 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 138.6s [b0]
+  12 fail score 0.5939 reuse 0.3002 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 118.6s [b1]
+  12 fail score 0.569 reuse 0.1705 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 108.5s [b2]
+  12 fail score 0.0 reuse 0.091 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 85.3s [b3]
+  12 fail score 0.8326 reuse 0.1939 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 44.5s [b4]
+  12 fail score 0.9487 reuse 0.8244 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 26.3s [b5]
+  18 fail score 0.9376 reuse 0.1277 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 143.8s [b0]
+  18 fail score 0.5448 reuse 0.1836 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 123.6s [b1]
+  18 fail score 0.7632 reuse 0.093 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 114.7s [b2]
+  18 fail score 0.9581 reuse 0.0523 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 95.3s [b3]
+  18 fail score 0.8315 reuse 0.1131 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 42.6s [b4]
+  18 fail score 0.9502 reuse 0.2136 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 25.6s [b5]
+branch: retired b1, forked b3 -> b6
+  24 fail score 0.887 reuse 0.0842 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 208.0s [b0]
+  24 fail score 0.8471 reuse 0.973 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 185.4s [b2]
+  24 fail score 0.9531 reuse 0.9879 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 162.1s [b3]
+  24 fail score 0.8962 reuse 0.9675 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 109.8s [b4]
+  24 fail score 0.0 reuse 0.9499 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 83.2s [b5]
+  24 fail score 0.8871 reuse 0.9998 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 55.8s [b6]
+branch: retired b2, forked b6 -> b7
+  30 fail score 0.7831 reuse 0.976 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 207.4s [b0]
+  30 fail score 0.9402 reuse 0.787 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 181.4s [b3]
+  30 fail score 0.8587 reuse 0.9745 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 142.5s [b4]
+  30 fail score 0.8119 reuse 0.9954 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 127.3s [b5]
+  30 fail score 0.2129 reuse 0.7879 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 113.0s [b6]
+  30 fail score 0.9313 reuse 0.9999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 84.5s [b7]
+reseed(fresh): retired b4, seeded b8 from the seed prompt (best score stuck 2 rounds)
+  36 fail score 0.662 reuse 0.9818 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 147.4s [b0]
+  36 fail score 0.9379 reuse 0.9921 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 132.2s [b3]
+  36 fail score 0.1088 reuse 0.972 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 95.7s [b5]
+  36 fail score 0.9442 reuse 0.8645 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 85.0s [b6]
+  36 fail score 0.9332 reuse 0.8199 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 57.5s [b7]
+  36 fail score 0.9644 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 20.3s [b8]
+branch: retired b0, forked b8 -> b9
+  42 fail score 0.9379 reuse 0.9933 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 128.7s [b3]
+  42 fail score 0.3775 reuse 0.9757 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 92.2s [b5]
+  42 fail score 0.8301 reuse 0.9914 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 80.4s [b6]
+  42 fail score 0.8749 reuse 0.9922 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 63.9s [b7]
+  42 fail score 0.9644 reuse 0.2816 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 25.8s [b8]
+  42 fail score 0.969 reuse 0.9987 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 13.7s [b9]
+branch: retired b5, forked b9 -> b10
+  48 PASS score 1.0 reuse 0.9934 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 127.3s [b3]
+  48 fail score 0.9708 reuse 0.992 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 100.6s [b6]
+  48 fail score 0.8935 reuse 0.9932 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 71.1s [b7]
+  48 fail score 0.9644 reuse 0.5816 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 35.1s [b8]
+  48 fail score 0.9071 reuse 0.6839 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 22.8s [b9]
+  48 fail score 0.9724 reuse 0.9991 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 13.8s [b10]
+branch: retired b7, forked b3 -> b11
+box totals over the run: prompt 931070 reused 792597 reuse 0.8513

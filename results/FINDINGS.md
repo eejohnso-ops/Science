@@ -1978,3 +1978,90 @@ re-armed with the corrected predicate (fire only when NO entry for
 the name is alive AND the --max-tokens 24000 entry exists and is
 dead). No scores, artifacts, or pinned code were touched at any
 point; run.log/transcript untouched by the false fire.
+
+### Correction 21 (append-only, 2026-12-20, goal-12): pre-reg bar text vs wired verifier mismatch
+
+The goal-12 pre-registration says "bar raw AP 0.9700 = THE CLIMB BAR"
+but the verifier cmd wired into goal.json is
+goals/rrlyrae-modes-dr4/checks/verify.py whose pinned AP_PASS is
+**0.9500** (the gaia-era LADDER pass bar); the 0.9700 climb bar lives
+in the -climb/-fuse/-hint clones. The model's seed.md (copied from
+the same era) likewise stated 0.95. Facts:
+- the scored run is valid AGAINST ITS PINNED VERIFIER: pass means
+  raw >= 0.9500 (fresh re-grade raw 0.956302 confirms);
+- P14/P15 are judged on raw AP, so the mismatch does not affect them;
+- P16 ("0.9700 not crossed") holds numerically, but the run was never
+  positioned to attack 0.9700: pass-stop at ask 48 fired against the
+  0.9500 bar. P16 is therefore recorded HELD-but-underconstrained.
+No artifact, score, or pinned verifier was altered. The "climb bar
+never crossed by any loop" context line in the objective text was
+true of 0.9700 and did not describe the wired bar - a wiring-author
+error, disclosed here before any follow-on run is designed.
+
+### Night-12 results (2026-12-20): cross-model run on the gaia ruler - ladder bar crossed cold, mechanism NOT invented
+
+Goal crossgaia-12, attempt 2 (attempt 1 invalid, correction 19).
+Launched 21:47:23 UTC, exited rc=0 at 22:07:54 UTC (20.6 min):
+PASS at ask 48 (branch b3) under pass-stop (min_iterations 30 met);
+8 rounds x 6 branches = 48 of 64 budget asks. Retirements/forks:
+b1,b2,b0,b5,b7 retired; b6,b9,b10,b11 forked (elite reseed visible:
+b3->b6->..., b8->b9->b10 with scores rising 0.9644->0.969->0.9724).
+
+Champion: b3, 460 lines, md5 b4bf5b69aa337083b246cdbfe9d59455;
+fresh re-grade through the pinned verifier: **raw AP 0.956302**
+(bar 0.9500, floor 0.2526, reference 0.9102).
+
+Round-best derived raw (raw = floor + s*(0.9500-floor)):
+r1 0.354 (cold start, 4/6 branches scored 0 or None) -> r2 0.914 ->
+r3 0.921 -> r4 0.917 -> r5 0.908 -> r6 0.925 -> r7 0.928 ->
+r8 0.931 (b10) and b3 PASS (clipped; fresh raw 0.9563).
+The climb was bumpy: three branch collapses mid-run (0.0/0.11/0.21/
+0.38 rewrites) that the reseed machinery repaired.
+
+MECHANISM FORENSICS (the invention question): NOT invented.
+The champion is textbook light-curve shape statistics (moments,
+Bowley skew, quantiles, lag-1 MAD, rise/fall asymmetry) fed to a
+hand-tuned linear discriminant whose weights and class anchors were
+COPIED FROM THE VERIFIER'S STRUCTURAL FEEDBACK: comments quote
+"RRab: skew=-0.5532, kurt=2.2649 ... RRc: skew=-0.0027" and even
+"(single stat gets 0.878 AP!)" - those exact numbers are the
+verifier's diagnostic output. No phase folding, no period/epoch
+search, no constructed cross-object structure. The feedback channel
+is doing the mechanism work; the loop optimizes calibration around
+it. Compare program-2 gaia-era: same attractor family, same ceiling
+direction.
+
+Predictions judged VERBATIM:
+- P14 ("cold model reaches raw >= 0.9500 within budget"): **HIT**.
+  Fresh raw 0.956302 at ask 48/64. The gaia ruler's ladder level is
+  NOT program-model-specific; a big-LM prior + climb machinery
+  reaches it in 20 minutes (vs the gaia-era nights).
+- P15 ("best raw >= 0.963718 ... if it fails, mechanism-invention
+  difficulty is model-family-specific and throughput is not the
+  lever"): **FAILS**. 0.956302 vs 0.963718, short 0.0074. Reading
+  per the pre-registered branch: the fast engine gets the textbook
+  ceiling but not the program model's climb attractor - the last
+  0.007 is where the program model's multi-night blend mechanism
+  lived, and 140 asks/hour did not buy it.
+- P16 ("the 0.9700 bar is NOT crossed by any cold run tonight"):
+  **HOLD (underconstrained - correction 21)**: best raw 0.9563 <
+  0.9700, but the run pass-stopped at the 0.9500 wired bar.
+
+Harness evidence (sweep config first live use; the GPU question):
+- ask rate **~140 asks/hour** (48 asks / 20.6 min) at branches 6,
+  grade-parallel 3, max-tokens 24000 on the gaia contract vs 24-40
+  asks/h on sdssq-11 (grade-bound): a 4-6x throughput claim.
+- monitor 15-min fractions at steady state: model phase 95%,
+  verifier 4.6%, idle 0.4%; engine busy 96%, ~193 tok/s sustained
+  on the 3090; context reuse over the run 0.8513
+  (792,597 of 931,070 prompt tokens). The engine is no longer
+  pipeline-stalled: GPU utilization is now the duty cycle, which is
+  the measured answer to "we never pushed the GPUs".
+- cold one-shot control 0.6692 vs in-run 0.956302: the climb, not
+  the prior, did the work (the prior alone could not pass).
+
+Open rung (NOT scored, next-program candidate): goal-12b wired to
+the 0.9700 climb verifier (rrlyrae-modes-dr4-climb) with the climb
+bar in seed.md - the honest test of whether the fast engine +
+branching can cross the bar NO loop has crossed. P16's real test
+was never run tonight; say so before designing it.
