@@ -119,6 +119,42 @@ Derived-vs-recorded note: per-ask raws marked "derived" come from the
 verifier's normalization (score = (AP - prevalence)/(bar - prevalence)
 = (AP-0.2494)/0.7026 on this goal), inverted; the pass value 0.956904
 is recorded verbatim by the verifier.
+### E2 RESULTS, arm A + VERDICT (2026-12-19, experiment complete)
+
+Arm A (cold control, same model/engine/budget, task text only):
+launched 20:24:18, full 36-ask budget, ZERO passes. Best artifact
+(ask 36, b10): verifier-recorded raw AP **0.900973** - far under the
+0.9520 bar. Structure greps on the winner: NO fusion keywords, NO
+rank-average arithmetic, NO period grid, NO pseudo-labels, NO
+logistic - a 109-line single-family artifact. The cold 35B-A3B model
+did not invent the disclosed mechanism; its warm sibling realized it
+at ask 1.
+
+P4, clean half (20261222 train, zero feedback exposure to these new
+artifacts), bootstrap 1000:
+  arm D artifact  0.976351
+  arm A artifact  0.928312
+  PAIRED D-A = +0.0473  95% CI [+0.0258, +0.0747] - CI excludes zero.
+  (A's clean figure exceeds its test-half 0.900973 for the same
+  subset-difficulty reason as the B/D controls above; compare within
+  one half only.)
+
+VERDICT vs locked predictions: P1 met with margin (structure ask 1,
+quality ask 10 vs "by ask 6"); P2 met (PASS 0.956904); P3 met on both
+claims (< bar, and no fusion invented); P4 recorded before knowing
+outcomes, and the clean-half D-A gap is significant.
+
+What E2 adds to the interpretation critique: the ladder's BEHAVIORAL
+signature - disclosed verified mechanism realized fast and tuned to
+author-artifact height, cold search stalling far below the bar -
+reproduces on a second, much larger model (35B-total/~3B-active MoE,
+GPU) on a fresh split. The one clean-label contrast (D vs A) is
++0.047 [+0.026, +0.075], significant. Still exactly one task family,
+still Qwen-lineage - the "interpretation, not finding" limit narrows
+but is not closed.
+
+Archive: results/xmodel/ (both run logs, both best artifacts with
+verifier feedback + meta).
 ### E2 instance setup + launch protocol (pre-score, 2026-12-19)
 
 External-audit notes incorporated before launch. Objective strings in

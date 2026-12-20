@@ -1,0 +1,18 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py run --goal goals/rrlyrae-xmodel-d/goal.json --url http://100.78.20.80:8105 --branches 3 --max-tokens 8192
+goal: E2 cross-model arm D: Qwen4-35B-A3B must REALIZE a disclosed, author-verified mechanism (two-family 
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-xmodel-d/checks/verify.py  branches 3
+   1 fail score 0.9871 reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 89.8s [b0]
+   2 fail score 0.9787 reuse 0.999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 52.5s [b1]
+   3 fail score 0.988 reuse 0.999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 48.9s [b2]
+   4 fail score 0.9383 reuse 0.4802 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 51.3s [b0]
+   5 fail score 0.9787 reuse 0.5271 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 53.8s [b1]
+   6 fail score 0.9767 reuse 0.5647 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 48.9s [b2]
+   7 fail score 0.9383 reuse 0.9684 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 47.8s [b0]
+   8 fail score 0.9787 reuse 0.9643 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 49.7s [b1]
+   9 fail score 0.988 reuse 0.9703 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 48.3s [b2]
+reseed(fresh): retired b1, seeded b3 from the seed prompt (best score stuck 2 rounds)
+  10 PASS score 1.0 reuse 0.972 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 51.5s [b0]
+  11 fail score 0.951 reuse 0.9771 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 49.9s [b2]
+  12 PASS score 1.0 reuse 0.999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 54.0s [b3]
+branch: retired b2, forked b3 -> b4
+box totals over the run: prompt 118954 reused 98798 reuse 0.8306

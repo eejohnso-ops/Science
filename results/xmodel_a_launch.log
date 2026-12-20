@@ -31,3 +31,20 @@ reseed(fresh): retired b5, seeded b7 from the seed prompt (best score stuck 2 ro
   23 fail score 0.8647 reuse 0.9714 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 11.1s [b6]
   24 fail score 0.5194 reuse 0.9949 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 15.3s [b7]
 branch: retired b6, forked b3 -> b8
+  25 fail score 0.8798 reuse 0.9756 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 11.9s [b3]
+  26 fail score 0.8285 reuse 0.8489 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 6.7s [b7]
+  27 fail score 0.9187 reuse 0.9997 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.0s [b8]
+branch: retired b3, forked b8 -> b9
+  28 fail score 0.4678 reuse 0.8905 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 6.8s [b7]
+  29 fail score 0.878 reuse 0.9808 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.7s [b8]
+  30 fail score 0.8562 reuse 0.9997 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.9s [b9]
+  31 fail score 0.831 reuse 0.9175 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s [b7]
+  32 fail score 0.916 reuse 0.9076 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s [b8]
+  33 fail score 0.9196 reuse 0.8985 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.6s [b9]
+branch: retired b7, forked b9 -> b10
+  34 fail score 0.9164 reuse 0.9837 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.3s [b8]
+  35 fail score 0.88 reuse 0.9838 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.4s [b9]
+  36 fail score 0.9274 reuse 0.9998 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.4s [b10]
+branch: retired b8, forked b10 -> b11
+stop: budget - iterations 36
+box totals over the run: prompt 380533 reused 351499 reuse 0.9237

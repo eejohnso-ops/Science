@@ -123,7 +123,11 @@ the caveat is now measured, not just stated** (E1/E1b/E1c,
 the lower ladder rungs transfer (arm B beats the hand reference +0.038,
 CI [+0.004, +0.074]) but **the top rung collapses: D−B drops from
 +0.011 (in-sample) to +0.003/+0.006 on two clean sets, CIs including
-zero** — the disclosure rung's score gain is real-in-sample but
+zero** — while the disclosure-versus-cold contrast survives everywhere
+(E2: a second model, Qwen4-35B-A3B on GPU, realized the disclosed
+mechanism at ask 1 and passed at ask 10 on a fresh split, while 36
+cold asks never got near the bar; clean-half paired D−A +0.047,
+CI [+0.026, +0.075], `results/xmodel/`) — the disclosure rung's score gain is real-in-sample but
 unproven out-of-sample, and the night-3 champion's test-half AP was
 inflated by ~0.05. **Uncertainty:**
 all headline APs carry bootstrap CIs (`results/uncertainty.txt`);
