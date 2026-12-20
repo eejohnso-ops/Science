@@ -1,0 +1,15 @@
+{"seed": 20261221, "artifact": "champ9", "ap": 0.9821653063332956, "err": null, "graded_ap": 0.98071, "delta": 0.001455}
+{"seed": 20261221, "artifact": "champ10", "ap": 0.9909174530249963, "err": null, "graded_ap": 0.989952, "delta": 0.000965}
+{"seed": 20261221, "artifact": "champ11", "ap": 0.9909174530249963, "err": null, "graded_ap": 0.989952, "delta": 0.000965}
+{"seed": 20261221, "artifact": "armX10", "ap": null, "err": "runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap", "graded_ap": 0.98642, "delta": null}
+{"seed": 20261221, "artifact": "reference", "ap": 0.8763566411860862, "err": null, "graded_ap": 0.800006, "delta": 0.076351}
+{"seed": 20261222, "artifact": "champ9", "ap": 0.981647461504166, "err": null, "graded_ap": 0.98071, "delta": 0.000937}
+{"seed": 20261222, "artifact": "champ10", "ap": 0.9916641054261565, "err": null, "graded_ap": 0.989952, "delta": 0.001712}
+{"seed": 20261222, "artifact": "champ11", "ap": 0.9916641054261565, "err": null, "graded_ap": 0.989952, "delta": 0.001712}
+{"seed": 20261222, "artifact": "armX10", "ap": null, "err": "runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap", "graded_ap": 0.98642, "delta": null}
+{"seed": 20261222, "artifact": "reference", "ap": 0.855524598594749, "err": null, "graded_ap": 0.800006, "delta": 0.055519}
+{"seed": 20261223, "artifact": "champ9", "ap": 0.9798061819033932, "err": null, "graded_ap": 0.98071, "delta": -0.000904}
+{"seed": 20261223, "artifact": "champ10", "ap": 0.9898212171609857, "err": null, "graded_ap": 0.989952, "delta": -0.000131}
+{"seed": 20261223, "artifact": "champ11", "ap": 0.9898212171609857, "err": null, "graded_ap": 0.989952, "delta": -0.000131}
+{"seed": 20261223, "artifact": "armX10", "ap": null, "err": "runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap", "graded_ap": 0.98642, "delta": null}
+{"seed": 20261223, "artifact": "reference", "ap": 0.7747332682900377, "err": null, "graded_ap": 0.800006, "delta": -0.025273}
