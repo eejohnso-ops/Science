@@ -2065,3 +2065,63 @@ the 0.9700 climb verifier (rrlyrae-modes-dr4-climb) with the climb
 bar in seed.md - the honest test of whether the fast engine +
 branching can cross the bar NO loop has crossed. P16's real test
 was never run tonight; say so before designing it.
+
+### Correction 22 (append-only, 2026-12-20): goal-12 context line about the 0.9700 bar was false
+
+The goal-12 pre-registration and Night-12 prose repeat "bar raw AP
+0.9700, never crossed by ANY loop". WRONG: goal 8 arm D (night 8,
+PROGRAM model, dr4-fuse) crossed it at ask 3 with loop best raw
+**0.974960**, under FORMULA-LEVEL verified-recipe disclosure (rank-
+fuse two shape families 2:1; the recipe was author-verified first).
+What is actually true of this bar: unmet by the program-model loop
+across ~126 asks WITHOUT recipe-level disclosure (nights 4-7, max
+0.963718), met by the author's hand ensemble, met once by a loop
+WITH the recipe disclosed. Goal-12's P16 verdict is untouched (its
+run scored 0.9563 against the 0.9500 wired bar, correction 21).
+Goal 12b is designed against the CORRECTED history below.
+
+### Goal 12b pre-registration (2026-12-20, before ask 1): cold engine on the disclosed-attractor climb rung
+
+Ruler: goals/rrlyrae-modes-dr4-climb/checks/verify.py (pinned since
+the gaia era; SEED_SPLIT 20261221; FLOOR = RRc prevalence 0.2526;
+AP_PASS = 0.9700; internal sandbox cpu_s=120 unchanged).
+Seed: goals/rrlyrae-modes-dr4-climb/seed.md BYTE-IDENTICAL: bar
+0.9700 text, single-stat/reference anchors (reference 0.9102), and
+the attractor artifact (raw 0.963718 on this split) embedded in
+full; NO fusion recipe, NO verified-recipe note (that was arm D's
+seed; this is the climb seed).
+Arm: qwen4-35b-a3b (3090 engine 8105) COLD - never given this task;
+goal-12's 48 asks on the 0.9500-bar clone of this ruler are the
+only prior exposure to the family (different bar text, different
+seed; disclosed as weakly-related prior).
+Anchors (all measured, disclosed): program-model loop no-recipe
+max 0.963718 (also the seed embed); program-model loop with recipe
+disclosure 0.974960 (ask 3); author hand-blend 0.9748/0.974960;
+cold one-shot control on the sibling bar 0.6692 raw (bar-free
+quantity); goal-12 cold climb 0.956302 fresh raw (no embed given).
+Bar rule: 0.9700 stands (pinned verifier; pass = raw >= 0.9700).
+Config (identical to goal-12 attempt 2): branches 6, --grade-parallel
+3, --max-tokens 24000, context 120k, T=1.0, 64 iterations, 4 h wall,
+min_iterations 30, plateau_after 6. launch_goal.sh; watchdog v2
+predicate (no-entry-alive gate).
+Cold one-shot control on THIS seed (disclosed, not a scored ask):
+3 drafts at T=1.0 will be run BEFORE launch and reported with
+raws; the bar rule max(0.9700, cold_max+0.005) cannot move the
+pinned 0.9700 anyway.
+
+Locked predictions:
+- P17 REPRODUCTION: at least one first-round (i<=6) artifact scores
+  raw >= 0.9550 - the cold model can faithfully RE-EMIT the 576-
+  line disclosed attractor from context. If <0.9550, cross-model
+  artifact reproduction is itself the bottleneck, not improvement.
+- P18 IMPROVEMENT: best raw >= 0.964218 (attractor + 0.0005, above
+  re-grade noise): a fresh model family can IMPROVE the disclosed
+  incumbent without any recipe. Program-model warm arms B/C never
+  did (~84 asks, FLAT, +0.0001). If P18 fails, FLATNESS is cross-
+  model - a property of the harness+ruler, not the family.
+- P19 BAR: raw >= 0.9700 NOT reached (no recipe disclosed; 126 no-
+  recipe program-model asks failed; the known route - internal
+  rank-fusion of complementary families - was never evolved by any
+  loop unaided). If it falls: first unassisted bar crossing, and
+  mechanism forensics decide whether the fast engine INVENTED the
+  fusion or found another axis.

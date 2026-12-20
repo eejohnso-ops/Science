@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 12b (cross-model climb on the disclosed-attractor rung, cold engine): qwen4-35b-a3b COLD given the dr4-climb seed (attractor artifact raw 0.963718 embedded, bar raw AP 0.9700, NO recipe disclosure; program model at 126 asks without recipe max 0.963718, at ask 3 WITH formula-level recipe disclosure 0.974960 - correction 22). Split 20261221. Sweep config: branches 6, gp3, max-tokens 24000, context 120k.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 64,
+    "output_tokens": 600000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 6,
+    "min_iterations": 30
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-climb/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}
