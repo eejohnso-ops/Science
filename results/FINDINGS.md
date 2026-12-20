@@ -1892,3 +1892,59 @@ Locked predictions:
   cross-night comparisons were split artifacts).
 - C4: across-seed spread per artifact <= 0.003 (AP~0.99 on 8k graded
   objects is statistically tight).
+
+### Planted-mechanism ruler: retired by measurement (design finding, 2026-12-20)
+
+goal-12-planted v1/v2 (scripts/planted_rule.py, goals/planted-12/) was
+built to test mechanism INVENTION on the tabular sdssq feature pool.
+Measured anchors (all local, seconds):
+- v1 rule (sin(u-g) + (g-r)x(pr-r) interaction + i-z + N(0,.45)):
+  oracle 0.8836; single stats 0.43-0.62; COLD ONE-SHOT model draft hit
+  0.8689 = 98.3% of oracle on first try.
+- v2 added a cross-object neighborhood-density term (+0.90 z-scored
+  log-count in a 0.06-mag color grid; density alone 0.8196): oracle
+  0.9297, and the UNCHANGED goal-10 boosted recipe hit 0.9099 = 97.9%
+  of oracle.
+Design conclusion (the negative result IS the finding): with a
+supervised contract over a fixed tabular pool, ANY label = f(row
+features)+noise is inside prior-knowledge machine learning -
+"cross-object" is not safe either, because pool-neighborhood counts
+are a smooth function of row features that 8k labeled rows implicitly
+reveal. Tabular rulers cannot force invention; only inputs NOT given
+as rows can (gaia's light curves: the feature must be CONSTRUCTED,
+phase folding, before any learner sees signal). Planted rulers removed
+from the scored program; probes kept in-tree as evidence.
+Also disclosed (control noise): two of three v1 cold drafts emitted
+numpy (policy-zero - the seed initially lacked the stdlib line) and
+two gaia cold drafts emitted no fenced block at all.
+
+### Goal 12 pre-registration (2026-12-20, before ask 1): cross-model mechanism invention on the gaia ruler
+
+Ruler: goals/rrlyrae-modes-dr4 verify (byte-pinned since the gaia
+era; split seed 20261221; bar raw AP 0.9700 = THE CLIMB BAR, crossed
+by NO loop ever - program-model loop max 0.963718; author hand-blend
+0.9748/0.974960 exists but was never a loop product).
+Arm: qwen4-35b-a3b (3090 engine) COLD - this checkpoint has never
+been given this task; the gaia ladder was built by the program model.
+Cold one-shot control (disclosed, not a scored ask): 3 drafts, best
+raw 0.6692 (two produced no code block). bar12 stays 0.9700 (rule:
+max(climb-bar, cold-max+0.005); cold-max + 0.30 below the bar).
+Config (first application of the sweep sweet spot + capstone
+economics): branches 6, --grade-parallel 3, context 120k, RAM 32 GiB
+(verify unchanged gaia-pinned: check its own limits - gaia-era
+sandbox defaults stand for this ruler, CPU strict), 4 h wall, 64
+iterations, min_iterations 30 (post-pass climb), plateau 6, T=1.0.
+Launched via scripts/launch_goal.sh (completion marker + watchdog,
+not timers).
+
+Locked predictions:
+- P14: cold model reaches raw >= 0.9500 within budget (gaia-era
+  ladder pass level) - textbook period-folded statistics ARE in a big
+  LM's prior; the gaia ladder's difficulty was partly the PROGRAM
+  model's weaker prior, re-measured here.
+- P15: best raw >= 0.963718 (matches or beats the program model's
+  loop attractor): if it fails, mechanism-invention difficulty is
+  model-family-specific and throughput is not the lever.
+- P16: the 0.9700 bar is NOT crossed by any cold run tonight (no
+  loop ever crossed it); if it falls, the fast-engine+branching
+  combination is a measured scientific result.

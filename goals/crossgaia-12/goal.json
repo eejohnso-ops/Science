@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 12 (cross-model mechanism-invention test): qwen4-35b-a3b COLD on the gaia rrlyrae DR4 ruler (split 20261221, bar raw AP 0.9700, never crossed by ANY loop; program-model loop attractor 0.963718; author hand-blend 0.974960). This fast engine has NEVER seen this task; cold one-shot control measured 0.669 (disclosed). Modern harness: branches 6, grade-parallel 3, context 120k, min_iterations 30.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 64,
+    "output_tokens": 600000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 6,
+    "min_iterations": 30
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}
