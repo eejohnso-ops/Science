@@ -56,9 +56,13 @@ entered zero feedback that selected B or D. Residual caveat, honest:
 ~half of train4 stars had their DR2 labels seen in goal-3 feedback
 (champion lineage seeding); DR2→DR4 flip rate 0.7%, so effective label
 exposure ≤1%. (Champion row therefore carries mild ancestor exposure.)
-Also as in E1: deployment call shape `rank(train4-stripped, test)` where
-test ⊆ train4 curves — the fit-on-graded-star overlap is identical
-across all four artifacts and only lifts levels, not pairings.
+Also as in E1: deployment call shape `rank(train4-stripped, test)`
+where test ⊆ train4 curves — the fit-on-graded-star overlap is
+identical across all four artifacts. **Round-3 correction:** the
+earlier sentence claimed this "only lifts levels, not pairings" —
+FALSE: the call shape shifts pairings by about half the size of the
+D−B effect. Both shapes are now reported side by side in
+`results/holdout_bothsides.txt` (`scripts/holdout_bothsides.py`).
 
 Results (`results/holdout_train4.txt`, `scripts/clean_holdout.py`
 pattern rerun):
