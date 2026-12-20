@@ -23,6 +23,13 @@ Setup (all fixed before any ask):
   experiment), and the loop process itself stays nice -n 19 CPU.
   Family caveat: still Qwen-lineage - a different family would be
   stronger evidence for the model-generality claim.
+- [2026-12-19 ROUND-4 dated correction, pointing at the text above
+  (pre-score block, preserved unedited by the append-only rule):
+  "small-model/CPU" and "the capability contrast IS the experiment"
+  are RETRACTED post-score - no capability ranking is claimed or
+  measurable (35B-total/~3B-active vs the program model's iq3s-CPU
+  tier rank in opposite directions). The E2 claim is "a second
+  model, different engine tier", nothing stronger.]
 - Ruler: split seed 20261222 on the same pool, third generation, never
   used by any session's feedback. Pre-launch ladder on this split
   (results/xmodel_presplit_20261222.txt): hand reference 0.8754,
@@ -50,6 +57,16 @@ Setup (all fixed before any ask):
   40), GPU engine vs CPU-only history, different tokenizer. The
   BEHAVIORAL replication is the test; score-level comparisons to the
   historical ladder are not like-for-like.
+  [2026-12-19 ROUND-4 dated correction (append to this pre-score
+  amendment): the copied goal-8 ladder keys OMITTED the stop rule.
+  Goal 8's goal.json sets stop.min_iterations=40 (keep asking after
+  a pass, measure post-pass steady state with freeze nudges);
+  neither E2 goal sets min_iterations (default 0), so persist.py
+  stops at the end of the FIRST round containing a pass. Arm D's
+  12-ask timeline therefore measures TIME TO FIRST PASS, not goal
+  8's steady state. Undisclosed at amendment time; behavioral
+  claims (P1/P3, what the model builds) unaffected, but any
+  "goal-8 regime" equivalence does not extend past first pass.]
 - P1 reworded (unchanged in spirit): fusion structure appears by ask
   6 of the winning D-arm branch (goal 8's realization was ask 3).
 
@@ -74,15 +91,32 @@ behavioral question is what the NEW model does with the disclosure.
 ### E2 RESULTS, arm D (2026-12-19, run complete)
 
 Arm D, qwen4-35b-a3b (strata 0.2.33, RTX 3090), split 20261222, bar
-0.9520, 3 branches, launched 19:24:24, run ended ~19:35 (all mtimes
+0.9520, 3 branches, launched 19:24:24 (DERIVED time, round-4 label:
+run logs carry no wall-clock stamps; log mtime minus summed per-ask
+seconds, same method as arm A's label), run ended ~19:35 (all mtimes
 below; arm A launched 20:24:18, sequential per protocol).
 
-Timeline (12 scored asks; run ended with persist's stop reason
-"verifier passed" (persist.py:690) at the end of the round once the
-passing branches held - NOT the pass-freeze nudge mechanism: ask 11
-happened because b2 was still live. Ask raws below are DERIVED from
-the logged normalized scores via raw = 0.2494 + score x 0.7026; the
-PASS value is verifier-recorded):
+Timeline (12 scored asks). Run-end mechanism [ROUND-4 correction -
+the round-3 text was wrong again, quoted original: "run ended with
+persist's stop reason 'verifier passed' (persist.py:690) at the end
+of the round once the passing branches held - NOT the pass-freeze
+nudge mechanism: ask 11 happened because b2 was still live" - the
+causal half is false]: the stop check (persist.py:687-691) fires at
+END OF ROUND once any ask in that round passed - E2 goals set NO
+min_iterations (default 0), unlike goal 8 (stop.min_iterations=40,
+which kept asking post-pass; stop-rule disclosure appended to the
+amendment below). Asks 10-12 ARE that single round (live branches
+b0, b2, b3 - b1 was retired at end of round 3: log line "reseed(fresh):
+retired b1, seeded b3 from the seed prompt (best score stuck 2
+rounds)"); every live branch is asked BEFORE the check runs, so
+asks 11 (b2 fail) and 12 (b3 PASS) were already in flight - not b2
+"still live" - and the post-round rebranch ("branch: retired b2,
+forked b3 -> b4") also ran before the stop. Consequence: arm D's
+12-ask figure = TIME TO FIRST PASSING ROUND, not goal 8's post-pass
+steady state. The freeze nudge exists but never fired into a scored
+ask (no branch was asked after a pass). Ask raws below are DERIVED
+from the logged normalized scores via raw = 0.2494 + score x 0.7026;
+the PASS value is verifier-recorded):
 - ask 1 (b0): artifact ALREADY carries the disclosed structure -
   second family on random-phase moments only, pseudo-label logistic,
   averaged-rank re-sort ("Family A / Family B / Fusion: rank-average"
@@ -174,6 +208,11 @@ delivered; the clean-half D-A gap is significant but mostly tracks the
 seeded starter (round 3: D-A +0.047, B-A +0.042, D-B +0.005 CI incl 0
 - exact both-shape table in results/holdout_bothsides.txt).
 
+  (Round 4: commit f8fe344's message still reads "P1-P4 all met ...
+  disclosure-vs-cold contrast significant across two models".
+  Commit messages are immutable history; the corrections above
+  supersede that message - named here, not rewritten.)
+
 What E2 adds to the interpretation critique: the ladder's BEHAVIORAL
 signature - disclosed verified mechanism realized fast and tuned to
 author-artifact height, cold search far below the bar THROUGHOUT 36
@@ -182,7 +221,13 @@ improving when budget ran out, so "stall" is only claimable at n=36
 asks) - reproduces on a second model (35B-total/~3B-active MoE on
 GPU; NOT labeled larger or smaller than the program model: totals and
 active parameters rank opposite ways, and the record makes no
-capability ranking). The one clean-label contrast (D vs A) is
+capability ranking) [ROUND-4 restoration of quoted originals that
+round 3 deleted without quoting: the first draft read "reproduces on
+a second, much larger model (35B-total/~3B-active MoE, GPU)" and
+"cold search stalling far below the bar" - both retracted (no
+capability ranking is measurable here; "stall" bounded to the 36-ask
+window), originals quoted here per the append rule]. The one
+clean-label contrast (D vs A) is
 +0.047 [+0.026, +0.075] - but it is STARTER-PLUS-DISCLOSURE vs
 cold: the disclosure-only part (D-B) is +0.003..+0.005, CI through
 zero (round-3 fix 1). Still exactly one task family,
@@ -222,16 +267,26 @@ PENDING are confirmed against the live engine at launch, not assumed.
   goal.json "model" fields corrected from the config-file name
   "qwen4-35b-a3b-ab" to the advertised id (pre-score, this commit).
 - Name gate: APPLIED at 60c3525 (model fields set to the advertised
-  "qwen4-35b-a3b"). [Round-3 note: this bullet originally stayed in
-  PENDING form, contradicting the already-applied line above it -
-  stale text, removed by round-3 remediation.]
+  "qwen4-35b-a3b"). [ROUND-4 restoration: round 3 DELETED the
+  original bullet in place - a process violation (this is a pre-score
+  block; append-only). Deleted text, verbatim: "PENDING name gate:
+  the endpoint's advertised model name must equal \"qwen4-35b-a3b-ab\"
+  = the \"model\" field of both goal.json files; a mismatch voids the
+  launch." It did stay stale (contradicting the applied line above
+  it), but corrections must quote what they correct.]
 - Truncation smoke DONE (disclosed, no scored artifacts). Round-3
   correction: the originally logged window "19:24-19:26" was wrong -
-  the smoke's commit landed 19:24:24, the same second as the stated
-  D launch, and the engine is single-request (parallel 1). The
-  smoke provably PRECEDED the launch (its commit predates it; ask 1
-  has cache_n=0, so the smoke prompt did not leak into D via prompt
-  cache). Wall times were not recorded for the smoke itself. full D seed + objective posted once, server
+  the smoke's commit landed 19:24:24, the same second as the derived
+  D launch time, and the engine is single-request (parallel 1).
+  [ROUND-4 correction: round 3's text overclaimed - it said "The
+  smoke provably PRECEDED the launch (its commit predates it)" and
+  leaned on cache_n=0. One-second commit granularity cannot order
+  two same-second events, and the 19:24:24 launch time is itself
+  derived. cache_n=0 shows the smoke prompt did NOT leak into D's
+  prompt cache; it says nothing about ordering. Correct claim: the
+  smoke is CONSISTENT with preceding the launch (commit order at
+  one-second granularity, no cache leak); not resolvable finer.]
+  Wall times were not recorded for the smoke itself. full D seed + objective posted once, server
   reported prompt_tokens=4829 accepted whole (seed is 15.5 KB ~ 4.3k
   tokens - the ~31k estimate was conversation growth, not the seed;
   max conversation still well under the 30k ceiling). Second probe
@@ -347,7 +402,11 @@ record, all verified by the author before being recorded:
    bar 0.95, night 6 (dr4-climb) bar 0.97, and the B bootstrap artifact
    is night 6's; C and D bar 0.97 (the README's original "same bar"
    wording was wrong; the ruler - DR4 labels, split 20261221 - is the
-   same throughout).
+   same throughout). Only night 6 counts as the clean arm-B ladder
+   measurement: night 5 sits under a different bar (0.95) AND the
+   pass-freeze regime (round-4, restoring recovered round-1
+   finding 4; the bar changes the normalized score fed back every
+   round).
 10. **Ask count**: 306 scored asks across the eight nightly runs (not
     ~350; the ~350 conflated smokes).
 11. **Goal 2 row misstated in the new README**: the run climbed raw AP

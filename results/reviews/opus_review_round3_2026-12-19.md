@@ -187,4 +187,8 @@ PENDING line removed, smoke window corrected; (7) wording de-ranked
 "survives everywhere" replaced with the actual one-clean-half
 statement). Nice-to-haves 8-10 applied: grader scripts committed,
 failure-class gap disclosed, stale comments fixed, round-1 finding-4
-gap marked honestly (text never recovered).
+gap marked honestly (text never recovered). [ROUND-4 correction:
+that last clause was FALSE - the round-4 reviewer recovered finding
+4's text verbatim from its round-1 output; it has been restored in
+the round-1 review under a one-line provenance note, per the
+process ruling that review bodies get no author commentary inline.]

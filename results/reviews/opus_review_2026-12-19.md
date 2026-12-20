@@ -68,9 +68,13 @@ contain them, which undermines the pre-registration claim.
      durations, and state that 6 h was a ceiling that was never
      reached.
 
-[Finding 4: text never recovered from the original round-1 output -
-the numbering gap 3 -> 5 is real; round 2's checklist records finding
-4 as the ladder-bars item, remediated in the bars correction.]
+4. FIX-BEFORE-PUBLISH: the ladder doesn't use "the same bar (0.97)"
+across arms. (README.md:51, FINDINGS.md:24 "same ruler throughout
+(... bar 0.9700)")
+[Provenance: recovered verbatim from the reviewer's round-1 output
+during round 4 (2026-12-19); restored by the author. The author's
+earlier placeholder claiming the text was "never recovered" was
+false - corrected in the round-4 review triage.]
 
 5. FIX-BEFORE-PUBLISH: there's no uncertainty on any AP, and several
 claims are smaller than the noise.

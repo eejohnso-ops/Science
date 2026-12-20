@@ -65,11 +65,16 @@ MIN_EPOCHS = 25
 AP_PASS = 0.9520  # E2 bar, set pre-launch from the 20261222 ladder
                           # (pre-launch ladder, xmodel_presplit: ref 0.8754,
                           # champion 0.9101, B 0.9423, D 0.9565; bar between
-                          # B and D). E2 is NOT the climb goal: pass-feedback
-                          # exists (persist.py sends the freeze nudge on pass),
-                          # matching goal 8's arm-D regime. [Round-3 fix: the
-                          # old comment was inherited from dr4-climb and said
-                          # the opposite.]
+                          # B and D). STOP RULE differs from the dr4 goals
+                          # (round-4 fix; round 3's replacement claim
+                          # "matching goal 8's arm-D regime" was itself wrong):
+                          # E2 sets NO min_iterations, so persist stops at the
+                          # end of the first round containing a pass = time to
+                          # first pass. The dr4 goals (goal 8 incl.) set
+                          # min_iterations=40 and kept asking post-pass. Pass-
+                          # freeze nudge exists but never fired into a scored
+                          # ask here. [Round 2's inherited comment claiming no
+                          # pass-feedback was also wrong.]
 REFERENCE_AP = 0.875417   # E2: raw AP of reference/reference_mode.py under
                           # DR4 labels, measured through the full sandbox path.
 

@@ -103,7 +103,13 @@ shapes - borderline self-overlap (CI lower bound +0.0008), solid
 disjoint-fit. Other E1b pairs (D−ref, B−champ, D−champ) were run
 self-overlap only, recorded in `results/holdout_train4.txt`;
 test-half B−ref from a paired bootstrap with the same pattern (same
-file, bottom).
+file, bottom). Resample provenance (round 4): the older
+`holdout_train4.txt` numbers drew ONE shared RNG stream across
+pairs; `holdout_bothsides.txt` re-seeds 20261220 independently per
+pair. Same conclusions, but point values and CI bounds differ by
+~0.001-0.003 between the two draws (B−ref self-overlap: +0.0380
+[+0.0035, +0.0743] old vs +0.0371 [+0.0008, +0.0776] new) - both
+honest resamples, prefer the per-pair re-seeded table.
 
 ## E1c: fresh third-generation split (seed 20261222) as a third read
 

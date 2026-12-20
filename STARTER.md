@@ -78,6 +78,17 @@ goal + verifier, calibrate, and run the loop.
      `~/Projects/loop-kit/sandbox.py` (`check_imports` + `run_artifact`, 17 tests)
      — same two layers, same guarded-`__import__` subtlety. Start from it; pass a
      goal-specific `allow=` if `rank.py` needs something outside the default list.
+7. **Record-keeping is type-stratified** (adopted after external
+   review round 4, 2026-12-19 — reviewer's process judgement).
+   PRE-SCORE blocks (pre-registrations, amendments, launch gates) and
+   third-party review bodies are APPEND-ONLY: their value is that
+   they were not changed after their timestamp, so corrections are
+   dated blocks pointing at the text, never in-place rewrites or
+   silent deletions. Results prose MAY be corrected in place, but
+   only inside a correction that QUOTES the original sentence.
+   Commit messages are immutable history: when a committed message
+   turns out wrong, name it in a corrections block — do not pretend
+   it said something else.
 
 ## Goal 1 — HTRU2 pulsar-candidate ranking
 
