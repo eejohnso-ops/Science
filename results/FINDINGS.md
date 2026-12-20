@@ -1858,3 +1858,37 @@ scripts/launch_goal.sh with a completion-marker watchdog, not timers.
 
 Archived: results/night11/ (run.log, transcript, best/, six final
 workspace artifacts as ws_b*_rank.py).
+
+### Capstone pre-registration (2026-12-20, before any holdout grade): fresh-split re-grade
+
+Correction-14 debt: every program-2 number is selection-in-sample on
+the single graded split (SEED_SPLIT 20261220). The capstone converts
+"best on THAT split" into a split-level stability statement:
+scripts/capstone_holdout.py re-grades md5-pinned artifacts on THREE
+fresh 50/50 splits (seeds 20261221, 22, 23; same md5-mixing scheme,
+same MANIFEST-pinned series bytes, md5 guard stays armed; pinned
+verify machinery imported, only SEED_SPLIT swapped). Artifacts:
+champ9 673c6142 (graded 0.980710), champ10 59db4251 (0.989952),
+champ11 f1513484 (0.989952), armX10 b0ca920c (0.986420), reference
+logistic (0.800006). Sandbox identical to goal 11 (CPU 240 s strict,
+32 GiB). This is an evaluation, not a ladder ask: no bar, no model,
+no loop; predictions below are about STABILITY, locked before any
+holdout number exists.
+
+DISCLOSED LIMITS: (1) object-level overlap remains - every object was
+fit-time train in every grading, so this measures split-level design
+selection, NOT population generalization to fresh survey rows (no new
+SkyServer fetch); (2) three seeds = a spread, not a confidence
+interval.
+
+Locked predictions:
+- C1: mean fresh-split AP within 0.005 of graded for champ10 and
+  champ11 (the ~40 design iterations on the old test half did not
+  inflate the headline 0.989952 by more than ~0.005).
+- C2: champ9 fresh mean within 0.005 of 0.980710 (fewer design
+  iterations behind it - at least as stable).
+- C3: ordering reference < champ9 < armX10 <= {champ10, champ11}
+  preserved on every seed (a re-shuffle would mean the ladder's
+  cross-night comparisons were split artifacts).
+- C4: across-seed spread per artifact <= 0.003 (AP~0.99 on 8k graded
+  objects is statistically tight).
