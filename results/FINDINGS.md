@@ -1749,3 +1749,8 @@ Locked predictions (written before ask 1):
 - P13: the context raise to 120k means NO branch is dropped for
   context in the first 48 asks (Night-10 dropped 3 in one sweep); if
   drops still occur, the ceiling math is wrong somewhere.
+
+Follow-up line (same day, before any ask): seed.md committed, md5
+**82103ed45e1a10b89f76b59a09310e92** (this is the number referenced by
+the pre-registration above; recorded here rather than editing the
+append-only body).
