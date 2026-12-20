@@ -5,6 +5,9 @@ data/*
 data/gaia/*
 !data/gaia/MANIFEST
 !data/gaia/split_source_ids_20261221.csv
+!data/dr16q/
+data/dr16q/*
+!data/dr16q/MANIFEST
 # loop-kit run state (regenerated per run; archive deliberately instead)
 goals/*/workspace/
 goals/*/best/

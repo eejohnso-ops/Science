@@ -1,0 +1,12 @@
+fetched 2026-12-20 via scripts/fetch_sdssq.py (deterministic objID-mod sampling; SkyServer DR17 SpecPhotoAll)
+endpoint: https://skyserver.sdss.org/dr17/en/tools/search/x_results.aspx (format=csv)
+queries (class=QSO mod 7; class=STAR mod 13; common cuts: |dec|<=5, 16<r<20.5, re<0.2, ue<0.5, zWarning=0):
+  QSO: SELECT objID, ra, dec, modelMag_u, modelMag_g, modelMag_r, modelMag_i, modelMag_z, modelMagErr_u, modelMagErr_g, modelMagErr_r, modelMagErr_i, modelMagErr_z, psfMag_u, psfMag_g, psfMag_r, psfMag_i, psfMag_z, psfMagErr_u, psfMagErr_g, psfMagErr_r, psfMagErr_i, psfMagErr_z, z, zWarning FROM SpecPhotoAll WHERE class='QSO' AND dec BETWEEN -5 AND 5 AND modelMag_r > 16 AND modelMag_r < 20.5 AND modelMagErr_r < 0.2 AND modelMagErr_u < 0.5 AND modelMag_u IS NOT NULL AND zWarning = 0 AND objID % 7 = 3
+  STAR: SELECT objID, ra, dec, modelMag_u, modelMag_g, modelMag_r, modelMag_i, modelMag_z, modelMagErr_u, modelMagErr_g, modelMagErr_r, modelMagErr_i, modelMagErr_z, psfMag_u, psfMag_g, psfMag_r, psfMag_i, psfMag_z, psfMagErr_u, psfMagErr_g, psfMagErr_r, psfMagErr_i, psfMagErr_z, z, zWarning FROM SpecPhotoAll WHERE class='STAR' AND dec BETWEEN -5 AND 5 AND modelMag_r > 16 AND modelMag_r < 20.5 AND modelMagErr_r < 0.2 AND modelMagErr_u < 0.5 AND modelMag_u IS NOT NULL AND zWarning = 0 AND objID % 13 = 3
+counts: QSO=10793 STAR=11035
+c6231766949c4c20f9dd7bb6d607eedc  sdssq_series.csv   (LOCAL-only, not committed: hidden split derives from SEED_SPLIT^md5 in verify.py)
+7a2be123f6ae5df26b59a6facab21a99  DR16Q_Superset_v3.fits (QA cross-check only; https://data.sdss.org/sas/dr16/eboss/qso/DR16Q/DR16Q_Superset_v3.fits, 2482200000 B)
+note: live refetch hit SkyServer 500s minutes after the initial
+pull; rows assembled from that earlier identical deterministic
+query (same mod sampling) - re-run script later to confirm
+md5 stability against a live fetch.
