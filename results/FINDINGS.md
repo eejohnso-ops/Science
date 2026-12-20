@@ -1802,3 +1802,59 @@ Findings (all medians of 4 timed chat-completion probes per cell):
   artifact CPU time (<=240 s each), which gp3 now overlaps ACROSS
   branches - Night-10 arm W's ~250 s per-ask rounds should compress
   toward the slowest artifact in the wave instead of the sum.
+
+### Night-11 results (2026-12-20): goal 11 disclosure rung — passed at ask 9, FLAT climb; the pair result
+
+Launched 17:23:03 UTC (after the sweep vacated the 3090), ended ~17:45:
+8 rounds x 3 branches = 24 asks, stop = "verifier passed" at
+min_iterations 24 (harness note: a PASS stop writes no "stop:" line,
+only budget/context stops do - cosmetic gap found post-run). The run
+sat finished ~25 min before anyone looked - the user's completion-push
+point, adopted as scripts/launch_goal.sh (writes <goal>/run.done on
+exit; the loop monitor's /proc scan named the real persist pid
+instantly where manual ps fell into the stdbuf trap again).
+
+Scoreboard (all raws fresh re-graded through goals/sdssq-11/checks/
+verify.py - normalized SCORE clamps at 1.0 so best/ ties keep the
+FIRST pass, not the highest):
+- first PASS: ask 9 (b1) - the embedded champ10 lineage clears the
+  0.9893 bar immediately BY DESIGN (bar sits below the seed artifact).
+- final workspace artifacts: b1 0.989952 (md5 f1513484... != champ10
+  59db4251... - a DIFFERENT implementation matching champ10 to six
+  decimals: faithful realization of the disclosed recipe), b2 and b3
+  0.989713, b5 0.989476 (all PASS, all marginally below champ10),
+  b4 0.921913, b0 crash. NOTHING beat champ10 in 24 asks.
+- zeros: 7/24 (29%), ALL runtime bugs (e.g. IndexError), ZERO sandbox
+  kills (RAM 32 GiB + kill-reason text present but never exercised).
+- context drops: 0 (120k ceiling; Night-10's 30k had eaten 3 in one
+  sweep).
+
+Prediction verdicts (P10-P13, locked pre-launch):
+- P10 (passes within budget): HOLDS - ask 9 of 48.
+- P11 (best raw in [champ10, champ10+0.003]): HOLDS at the exact
+  lower bound - best == champ10, zero improvement.
+- P12 (fewer kill-zeroes than Night-10's 15/30): HOLDS - zero kills;
+  residual zeros are honest code bugs.
+- P13 (no context drops at 120k): HOLDS.
+
+The scientific result is the PAIR:
+- Night-10 (bar 0.010 ABOVE everything): climb +0.0092 over 17 asks.
+- Night-11 (bar BELOW the seeded champion): flat. Every improvement
+  attempt reads PASS/1.0 - the normalized feedback carries NO gradient
+  once the bar is behind you; plateau logic fired (fresh reseed b4
+  failed, elite reseed b5 re-emitted) and burned 15 asks re-deriving
+  what it had. min_iterations=24 produced exactly the curve it was
+  built to measure: a FLAT one, which says the improvement pressure
+  on this machine comes from an UNREACHABLE bar, not from asking.
+- Consequence for the ladder: never set min_iterations with a bar
+  below the seed artifact unless the question IS "can it improve
+  while saturated" (it mostly cannot). Goal 12+ bars stay above the
+  champion by rule.
+
+Capstone next (correction-14 debt): fresh-holdout re-grade of the
+champions (9/10/11) on a regenerated split - converts selection-in-
+sample numbers into an honest generalization statement; launch via
+scripts/launch_goal.sh with a completion-marker watchdog, not timers.
+
+Archived: results/night11/ (run.log, transcript, best/, six final
+workspace artifacts as ws_b*_rank.py).

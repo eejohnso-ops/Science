@@ -1,0 +1,31 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/sdssq-11/goal.json --url http://100.78.20.80:8105 --branches 3 --grade-parallel 3
+goal: P2 goal 11 (disclosure rung): Qwen4-35B-A3B given the DISCLOSED Night-10 winning recipe in prose + t
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/sdssq-11/checks/verify.py  branches 3
+   3 fail score 0.0 reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 236.6s [b0]
+   3 fail score 0.0 reuse 0.9986 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 221.4s [b1]
+   3 fail score 0.7975 reuse 0.9986 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 200.0s [b2]
+   6 fail score 0.0 reuse 0.5601 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 223.9s [b0]
+   6 fail score 0.0 reuse 0.5015 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 208.4s [b1]
+   6 fail score 0.0 reuse 0.5281 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 194.2s [b2]
+   9 fail score 0.0 reuse 0.9897 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 138.2s [b0]
+   9 PASS score 1.0 reuse 0.9512 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 126.2s [b1]
+   9 PASS score 1.0 reuse 0.9516 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 114.6s [b2]
+branch: retired b0, forked b2 -> b3
+  12 PASS score 1.0 reuse 0.9971 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 140.8s [b1]
+  12 PASS score 1.0 reuse 0.9969 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 130.4s [b2]
+  12 PASS score 1.0 reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 119.7s [b3]
+  15 PASS score 1.0 reuse 0.9975 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 138.5s [b1]
+  15 PASS score 1.0 reuse 0.9974 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 128.2s [b2]
+  15 PASS score 1.0 reuse 0.9997 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 117.4s [b3]
+reseed(fresh): retired b2, seeded b4 from the seed prompt (best score stuck 2 rounds)
+  18 PASS score 1.0 reuse 0.9978 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 138.6s [b1]
+  18 PASS score 1.0 reuse 0.9978 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 128.3s [b3]
+  18 fail score 0.0 reuse 0.9986 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 117.4s [b4]
+  21 PASS score 1.0 reuse 0.9981 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 138.7s [b1]
+  21 PASS score 1.0 reuse 0.998 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 128.2s [b3]
+  21 fail score 0.0 reuse 0.4957 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 117.2s [b4]
+reseed(elite): retired b1, seeded b5 from the archived best (score 1.0) (best score stuck 4 rounds)
+  24 PASS score 1.0 reuse 0.9983 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 215.7s [b3]
+  24 fail score 0.8745 reuse 0.9903 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 205.0s [b4]
+  24 PASS score 1.0 reuse 0.5594 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 190.3s [b5]
+box totals over the run: prompt 271575 reused 250254 reuse 0.9215
