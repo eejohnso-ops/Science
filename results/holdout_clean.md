@@ -89,6 +89,14 @@ table `results/holdout_bothsides.txt`):
 | D − B    | +0.0056 [-0.0034, +0.0158] | +0.0012 [-0.0070, +0.0107] | +0.011 [+0.003, +0.021] |
 | B − ref  | +0.0371 [+0.0008, +0.0776] | +0.0687 [+0.0275, +0.1150] | +0.052 [+0.015, +0.090] |
 
+Honest labeling of the shapes: `rank()` receives NO labels in either
+shape, but the disjoint-fit row fits on the TEST half - the very
+stars B/D were historically selected on - so its fit statistics
+come from selection-exposed curves; the self-overlap row fits on
+the graded (clean) stars themselves. Both shapes' artifacts carry
+the same artifact-level selection exposure; the shape only moves
+which curves the unsupervised fit adapts to.
+
 Top rung (D−B): CIs include zero in EVERY shape and split
 generation. Lower rung (B vs hand reference): significant in both
 shapes - borderline self-overlap (CI lower bound +0.0008), solid

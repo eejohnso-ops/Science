@@ -149,6 +149,8 @@ at ask 1.
 P4, clean half (20261222 train, zero feedback exposure to these new
 artifacts), bootstrap 1000, both deployment shapes (self-overlap /
 disjoint fit; results/holdout_bothsides.txt):
+  (shape note: the second column fits on the 20261222 TEST half -
+  selection-exposed curves for D/A; rank() sees no labels either way)
   D-A = +0.0473 [+0.0258, +0.0747] | +0.0497 [+0.0270, +0.0779]
   B-A = +0.0422 [+0.0196, +0.0707] | +0.0469 [+0.0242, +0.0754]
   D-B = +0.0051 [-0.0012, +0.0121] | +0.0028 [-0.0039, +0.0095]
