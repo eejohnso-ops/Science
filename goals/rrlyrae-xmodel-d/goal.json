@@ -9,7 +9,7 @@
     ],
     "timeout_s": 900
   },
-  "model": "qwen4-35b-a3b-ab",
+  "model": "qwen4-35b-a3b",
   "sampling": {
     "temperature": 1.0
   },

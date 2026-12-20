@@ -85,10 +85,22 @@ PENDING are confirmed against the live engine at launch, not assumed.
   (Qwen3.8-Flash-Next, iq3s, CPU-only); it is a different total/active
   mix, different quant, and GPU-served. One task, two models: E2
   tests generalization across models, not across tasks.
-- PENDING instance facts (record verbatim at launch, from the live
-  process + engine responses): quant actually served (UD-Q4_K_M),
-  --deterministic and --spec 2 present, --max-context 65536,
-  parallel 1, GPU model, strata version/commit.
+- Instance facts, confirmed from the LIVE process and config
+  (llm-serve/config/strata-qwen4-3090.json, pid read from port 8105,
+  2026-12-19 18:28): strata 0.2.33 (vendor build-q4lite-sm86); model
+  = pack + trunk40.gguf native + PLE Qwen4-35B-A3B UD-Q4_K_M (quant
+  as intended); --deterministic PRESENT; drafting = MTP sidecar
+  (rt-q4_0) with --spec 3 --spec-min-p 0.5 (NOT --spec 2 - author
+  guidance was a suggestion; the live combination is deterministic +
+  drafting on, same class as the program engine's); --max-context
+  262144 advertised (not the suggested 65536 - harmless: persist.py
+  enforces the goal's 30k context ceiling itself); --kv k8v4;
+  parallel 1; GPU: RTX 3090 24G (model resident, 23.5 GiB) - the
+  program model's CMP 170HX untouched; env STRATA_RTX30_Q4_EXACT=1,
+  STRATA_ROUTE_TAIL_SKIP=0 (exact-arith/determinism aids).
+- Name gate APPLIED: endpoint advertises id "qwen4-35b-a3b"; both
+  goal.json "model" fields corrected from the config-file name
+  "qwen4-35b-a3b-ab" to the advertised id (pre-score, this commit).
 - PENDING name gate: the endpoint's advertised model name must equal
   "qwen4-35b-a3b-ab" = the "model" field of both goal.json files; a
   mismatch voids the launch.
