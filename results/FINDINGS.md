@@ -104,12 +104,16 @@ PENDING are confirmed against the live engine at launch, not assumed.
 - PENDING name gate: the endpoint's advertised model name must equal
   "qwen4-35b-a3b-ab" = the "model" field of both goal.json files; a
   mismatch voids the launch.
-- PENDING truncation smoke: send the FULL D seed.md (435 lines, up to
-  ~31k tokens est.) once; confirm the server reports the whole prompt
-  token count with no truncation warning. If the served context is
-  shorter than configured, the seed gets cut silently and arm D is a
-  different arm. Disclosed smoke prompt, no scored artifact (same
-  treatment as the earlier coder smokes).
+- Truncation smoke DONE (2026-12-19 19:24-19:26, disclosed, no
+  scored artifacts): full D seed + objective posted once, server
+  reported prompt_tokens=4829 accepted whole (seed is 15.5 KB ~ 4.3k
+  tokens - the ~31k estimate was conversation growth, not the seed;
+  max conversation still well under the 30k ceiling). Second probe
+  found this checkpoint THINKS: replies carry reasoning_content +
+  content, content empty only when the token budget is spent on
+  reasoning. persist.py reads only "content" - fine - but thinking
+  spends from max_tokens, so launches use --max-tokens 8192 (in the
+  logged argv) to leave fenced-block headroom.
 - Sequencing: arm D fully finished before arm A starts (parallel 1).
   Launch commands, wall-clock launch times, and run-log mtimes are
   recorded in the design log at run time - the loop logs argv from
