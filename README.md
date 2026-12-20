@@ -37,7 +37,7 @@ you want to know how much to trust the rest.
   (`persist.py` + `sandbox.py`, two stdlib files): a persistent-mode
   loop — one append-only conversation, an executable hidden verifier
   per round, `SCORE: <0..1>` feedback, branching, plateau detection.
-  Pinned at loop-kit commit `ed6a63d` for all runs here (later commits
+  Pinned at loop-kit tag `pin-ed6a63d` for all runs here (later commits
   are post-review doc/test fixes plus two small behavior additions —
   run-log argv line, fail-closed scaffold template; loop mechanics
   unchanged).
@@ -191,7 +191,7 @@ are retracted (FINDINGS correction 16).
    and both reviewers did.
 5. Re-run a session: the historical per-run flags were NOT recorded in
    the logs; `STARTER.md` shows the usual pattern, and persist.py logs
-   the full `sys.argv` into every run log from loop-kit `a2e6b51` on.
+   the full `sys.argv` into every run log from loop-kit tag `pin-a2e6b51` on.
 
 Expect score drift on non-anchored pieces: model sampling varies; the
 anchors and pre-registered reads exist precisely so that variance can't

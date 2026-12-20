@@ -76,7 +76,7 @@ AP_PASS = 0.9520  # E2 bar, set pre-launch from the 20261222 ladder
                           # nudge exists but never fired into a scored ask
                           # here. [Origin fix (round 5): the no-pass-feedback
                           # text this replaces was copied from dr4-climb's
-                          # comment (1b52ccd) at E2 creation (c6c5dd0) - it
+                          # comment (f399dc8) at E2 creation (5c193e1) - it
                           # was TRUE for climb (live failure feedback all 40
                           # asks) and wrong only for E2; round 2 did not
                           # introduce it.]

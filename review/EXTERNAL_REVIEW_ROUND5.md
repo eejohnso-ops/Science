@@ -1,9 +1,9 @@
 # External review round 5 — regression audit of the round-4 remediation
 
-Target: ONLY the round-4 remediation diff (`a4e1ff9..4e720bf`, 9
+Target: ONLY the round-4 remediation diff (`835cd91..917edde`, 9
 files). Pinned bundle: `/tmp/opencode/external_review/bundle5.md`
 (9 files, md5 manifest, Science HEAD in header). loop-kit unchanged
-(`9476391`). The date rolled to 2026-12-20 during remediation;
+(`pin-9476391`). The date rolled to 2026-12-20 during remediation;
 corrected blocks stay dated 2026-12-19 (the day the work happened).
 
 Pattern on record: rounds 3 AND 4 each found errors introduced by
@@ -13,12 +13,12 @@ new errors; find them.
 ## 1. Quoted-original fidelity (the round-4 promise: quotes from git, not memory)
 
 - The restored PENDING name-gate bullet in FINDINGS must match
-  `git show 5f515f2^:results/FINDINGS.md` verbatim (note: the file's
+  `git show 1939d85^:results/FINDINGS.md` verbatim (note: the file's
   quote carries escaped `\\"` for the inner quotes - judge whether
   the rendering is faithful).
 - The restored "much larger model" / "cold search stalling far
   below the bar" fragments must match
-  `git show f8fe344:results/FINDINGS.md` verbatim.
+  `git show be63139:results/FINDINGS.md` verbatim.
 - The recovered round-1 finding 4 restored in the round-1 review
   must match the round-4 review text (finding 4 in
   `results/reviews/opus_review_round4_2026-12-19.md`).
@@ -41,14 +41,14 @@ new errors; find them.
    D launch labelled DERIVED. Any residual "provably" anywhere?
 3. **Design log.** The pre-score model-substitution block untouched
    except an APPENDED correction bullet after the family-caveat
-   sentence (check `git diff a4e1ff9..4e720bf -- results/FINDINGS.md`
+   sentence (check `git diff 835cd91..917edde -- results/FINDINGS.md`
    hunk placement).
 4. **Round-1 review.** Finding 4 restored in place with ONLY a
    one-line provenance bracket (no commentary); the false
    "never recovered" claims corrected in round-3 triage (original
    quoted) - and NOT elsewhere rewritten.
 5. **holdout_clean.md** resample-provenance line; **FINDINGS** the
-   f8fe344 naming block; **STARTER.md rule 7** readable and
+   be63139 naming block; **STARTER.md rule 7** readable and
    consistent with what the round-4 remediation actually did.
 
 ## 3. Self-audit to extend (catch our own slop)
@@ -66,7 +66,7 @@ new errors; find them.
 ## 4. Regression spot-checks (3)
 
 - Rule 7 in STARTER.md did not disturb rules 1-6 (diff check).
-- verify.py edits are comments only: `git diff a4e1ff9..4e720bf --
+- verify.py edits are comments only: `git diff 835cd91..917edde --
   goals/rrlyrae-xmodel-d/checks/verify.py` shows no code-line
   changes; verifier still grades 0.942266 for the B artifact if you
   re-run it (unchanged data).

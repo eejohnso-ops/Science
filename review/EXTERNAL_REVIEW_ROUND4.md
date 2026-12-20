@@ -1,9 +1,9 @@
 # External review round 4 — regression + new-error hunt on the round-3 remediation
 
 Target: ONLY the remediation surface (11 changed files since round-3
-protocol commit `c246837`, plus 2 cross-reference files). Pinned
+protocol commit `6c0784f`, plus 2 cross-reference files). Pinned
 bundle: `/tmp/opencode/external_review/bundle4.md` (13 files, md5
-manifest, Science HEAD in header). loop-kit unchanged (`9476391`).
+manifest, Science HEAD in header). loop-kit unchanged (`pin-9476391`).
 
 Round 3's findings were 7 fix-before-publish + 3 nice-to-haves.
 Your job: confirm each landed as claimed, then hunt for NEW errors

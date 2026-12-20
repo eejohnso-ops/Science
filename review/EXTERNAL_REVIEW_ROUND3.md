@@ -6,7 +6,7 @@ plus regression checks that round-2 remediations survived.
 
 Pinned bundle: `/tmp/opencode/external_review/bundle3.md` (36 files,
 md5-manifested; Science HEAD recorded in the header). loop-kit is
-unchanged since your round-2 wording commit (`9476391`).
+unchanged since your round-2 wording commit (`pin-9476391`).
 
 ## What to verify
 

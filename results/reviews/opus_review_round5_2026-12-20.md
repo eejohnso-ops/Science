@@ -30,12 +30,12 @@ Findings
 2. FIX-BEFORE-PUBLISH (new error): the corrected verifier comment overgeneralises.
 - Both xmodel verify.py files now say "The dr4 goals (goal 8 incl.) set min_iterations=40". goals/rrlyrae-modes-dr4/goal.json (goal 4, arm A) has no min_iterations. Only warm, climb, hint and fuse set it to 40.
 - Fix: "goals 5–8 (warm, climb, hint, fuse) set min_iterations=40".
-- The same comment's "[Round 2's inherited comment…]" gives the wrong origin. The no-pass-feedback text was copied from dr4-climb (1b52ccd) when E2 was created (c6c5dd0), not in round 2. It was also correct for climb.
+- The same comment's "[Round 2's inherited comment…]" gives the wrong origin. The no-pass-feedback text was copied from dr4-climb (f399dc8) when E2 was created (5c193e1), not in round 2. It was also correct for climb.
 - These are comment-only edits; the verifier code is unchanged.
 
 3. NICE-TO-HAVE: the round-4 triage mislabels where one error came from.
 - Its "Pattern acknowledged" sentence lists the "~0.943–0.945" arithmetic among errors introduced by the previous round's fixes.
-- That text is from the original E2 results (34289ea), caught in round 3. It was never introduced by a fix.
+- That text is from the original E2 results (c4610ab), caught in round 3. It was never introduced by a fix.
 
 4. NICE-TO-HAVE: "already in flight" is inaccurate.
 - The arm-D timeline says asks 11 and 12 "were already in flight" when ask 10 passed. With parallel 1 the asks run one after another, so neither had started.
@@ -58,13 +58,13 @@ Findings
 Verified clean
 
 - Quote fidelity:
-  - the PENDING bullet matches 5f515f2^ lines 188–190, apart from the quote marks;
-  - "reproduces on a second, much larger model (35B-total/~3B-active MoE, GPU)" and "cold search stalling far below the bar" match f8fe344 lines 149–150;
-  - the round-3 timeline and "provably PRECEDED" quotes match a4e1ff9.
+  - the PENDING bullet matches 1939d85^ lines 188–190, apart from the quote marks;
+  - "reproduces on a second, much larger model (35B-total/~3B-active MoE, GPU)" and "cold search stalling far below the bar" match be63139 lines 149–150;
+  - the round-3 timeline and "provably PRECEDED" quotes match 835cd91.
 - Fix 1 (stop rule): the amendment's correction is accurate. Goal 8 has 40, E2 has the default 0, so arm D measured time to first pass. The quoted-original treatment is correct.
 - Fix 2 (smoke test): "consistent with preceding… not resolvable at one-second precision" is in place. cache_n=0 is limited to ruling out a cache leak, and D's launch time is labelled derived. No "provably" remains outside quoted text.
 - Fix 3 (design log): the diff only adds lines. The dated retraction bullet sits after the family-caveat sentence, and no original line changed.
-- Nice-to-haves 5–6: the resample-provenance line is accurate (+0.0380 vs +0.0371 as reported). The f8fe344 message is named in the record, not rewritten. Corrections item 9 now says only night 6 counts as the clean arm-B measurement.
+- Nice-to-haves 5–6: the resample-provenance line is accurate (+0.0380 vs +0.0371 as reported). The be63139 message is named in the record, not rewritten. Corrections item 9 now says only night 6 counts as the clean arm-B measurement.
 - Regression:
   - STARTER rule 7 only adds text; rules 1–6 are unchanged.
   - Both verify.py diffs change comments only. Re-running the verifier on the night-6 B artifact gives raw AP 0.942266.
@@ -89,9 +89,9 @@ triage, left in place); (2) both verifier comments de-generalized
 per the goal.json census - goals 5-8 (warm, climb, hint, fuse) set
 min_iterations=40; goals 1-4 including dr4 arm A do not - and the
 origin claim corrected: the no-pass-feedback text was copied from
-dr4-climb (1b52ccd) at E2 creation (c6c5dd0), was TRUE for climb,
+dr4-climb (f399dc8) at E2 creation (5c193e1), was TRUE for climb,
 and round 2 never introduced it (facts verified against
-`git show 1b52ccd:.../verify.py`, `git show c6c5dd0:...` and the
+`git show f399dc8:.../verify.py`, `git show 5c193e1:...` and the
 goal.json census before editing).
 
 Nice-to-haves 3-6 applied: round-4 triage's "Pattern acknowledged"

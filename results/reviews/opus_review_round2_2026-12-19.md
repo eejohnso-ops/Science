@@ -175,7 +175,7 @@ still wrong where people read them, and the explanation doesn't hold.
 14. NICE-TO-HAVE: two smaller loose ends.
    - goals/rrlyrae-modes-dr4-hint/checks/verify.py:2 still says
      "Verifier for the rrlyrae-modes-dr4-climb goal".
-   - README "harness behavior unchanged" after a2e6b51: the run log now
+   - README "harness behavior unchanged" after pin-a2e6b51: the run log now
      has an extra argv: line and the scaffold template fails closed.
      Harmless, but "unchanged" isn't literally true.
 
@@ -276,11 +276,11 @@ rule 5 now states the split's secrecy has ended and future runs on
 this ruler need a fresh holdout or OS isolation; round-1 review file
 completed per finding 9 (findings 3/5 restored, email redacted,
 commit list appended, "lightly edited" label); README step 5 truth;
-"sealed"/"nights" wording swept in both repos (loop-kit 9476391);
+"sealed"/"nights" wording swept in both repos (loop-kit pin-9476391);
 inline [committed hash] tags on every FINDINGS header; retraction
 markers inline at the five sub-noise/attribute spots; hint verifier
 docstring; "harness behavior unchanged" qualified; model line made
 outsider-readable.
 
-Commits: loop-kit `9476391`; Science: this remediation's commits on
+Commits: loop-kit `pin-9476391`; Science: this remediation's commits on
 2026-12-19 (see `git log`).

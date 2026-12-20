@@ -33,7 +33,7 @@ Findings
 
 2. FIX-BEFORE-PUBLISH: P4's direction prediction failed, and the record doesn't say so.
 - The prediction was "D's clean figure expected below its test-half figure". The result was clean 0.9764 against test 0.9569. It still fails after adjusting for prevalence (0.943 test, 0.968 clean).
-- The verdict says "P4 recorded before knowing outcomes", and commit f8fe344 says "P1–P4 all met".
+- The verdict says "P4 recorded before knowing outcomes", and commit be63139 says "P1–P4 all met".
 - The control rows do explain the reversal as a property of the subset: all four artifacts gain between +0.018 and +0.029 on this half. The record doesn't mention that part of this "easier" effect is simply higher prevalence (0.2728 on train vs 0.2494 on test).
 - Fix: mark P4's direction as failed, then give the explanation as what it is, a post-hoc account.
 
@@ -69,8 +69,8 @@ Findings
 - The true range is 0.909–0.944. Ask 1 (0.9429) is correct, and it equals the starter (0.9423).
 
 6. FIX-BEFORE-PUBLISH: the launch-gate record contradicts itself.
-- A "PENDING name gate" line, added in b698777 and never removed, requires the model name qwen4-35b-a3b-ab and says a mismatch voids the launch. But 60c3525 had already set the name to qwen4-35b-a3b.
-- The truncation smoke test is logged as "19:24–19:26" in commit 9888850, whose timestamp is 19:24:24. That is the same second as the stated D launch. The window ends after its own commit and would overlap D's asks 1–2 on an engine that serves one request at a time (parallel 1).
+- A "PENDING name gate" line, added in 70f2347 and never removed, requires the model name qwen4-35b-a3b-ab and says a mismatch voids the launch. But 6568171 had already set the name to qwen4-35b-a3b.
+- The truncation smoke test is logged as "19:24–19:26" in commit 7c368cc, whose timestamp is 19:24:24. That is the same second as the stated D launch. The window ends after its own commit and would overlap D's asks 1–2 on an engine that serves one request at a time (parallel 1).
 - Ask 1 has cache_n=0, so the smoke prompt didn't leak into D through the prompt cache. The window label is most likely wrong.
 - The run logs carry no timestamps. The stated launch times appear to be derived, but they are consistent with log mtime minus the summed wall times.
 
@@ -164,7 +164,7 @@ Checklist (protocol items)
 Verdicts
 
 - Science: fix findings 1–7 before publishing. They are all record and wording fixes; none needs a new run. The behavioural replication holds; the score-level "disclosure" gain still isn't shown on clean labels, for either model.
-- loop-kit: not re-audited (unchanged since 9476391).
+- loop-kit: not re-audited (unchanged since pin-9476391).
 
 My grading scripts are in /tmp/claude-1000/s/644785108432/scratchpad/ (p4.py, boot.py, e1.py).
 

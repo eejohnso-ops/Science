@@ -37,7 +37,7 @@ Findings
 - They differ because the resamples differ: the newer script re-seeds 20261220 for each pair, while the older run shared one RNG stream across pairs.
 - holdout_clean.md sends readers to holdout_train4.txt for the other pairs without noting this. Add one line on how each set of resamples was drawn.
 
-6. NICE-TO-HAVE: commit f8fe344's message can't be corrected.
+6. NICE-TO-HAVE: commit be63139's message can't be corrected.
 - It still says "P1–P4 all met … disclosure-vs-cold contrast significant across two models".
 - Git history is immutable, so name that commit message in the corrections block.
 

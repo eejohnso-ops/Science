@@ -165,7 +165,7 @@ launch.
    - Goal 4's "Planned reads" were committed at 22:01:02. Night 4 had
      already started by about 21:59: its log ends 22:12:23 and the
      per-ask times alone add up to ≥802 s.
-   - Goal 6's reads (commit 1b52ccd, 09:21:58, "launched") are at
+   - Goal 6's reads (commit f399dc8, 09:21:58, "launched") are at
      launch, give or take a minute.
    - Goals 7 and 8 are clean: committed at 10:28 and 11:39, about 5 and
      7 minutes before launch. No verdict commit edits an earlier
@@ -296,17 +296,17 @@ logs and archived artifacts directly.
 - License: the two LICENSE files are identical (MIT, same holder). Clean.
 - Secrets: no credential-like strings in the bundle or in tracked files.
   Clean.
-- "Pinned at ed6a63d": true. loop-kit HEAD differs only by LICENSE, and
-  ed6a63d predates night 1.
+- "Pinned at pin-ed6a63d": true. loop-kit HEAD differs only by LICENSE, and
+  pin-ed6a63d predates night 1.
 
 ## Author triage - remediation commits (round 1, 2026-12-19)
 
-- loop-kit: `a2e6b51` (sandbox honesty wording + TestDocumentedBoundary
+- loop-kit: `pin-a2e6b51` (sandbox honesty wording + TestDocumentedBoundary
   regression test, private-project refs marked, exit-code doc fix,
   fail-closed scaffold template, argv logging).
-- Science: `cb5a067` (corrections block, leak anchors + unsealed
+- Science: `e725731` (corrections block, leak anchors + unsealed
   controls, committed split + MANIFEST, portable verifiers, README
-  rebuilt, review published), `ccf56c5` (sessions-not-nights +
+  rebuilt, review published), `24a8602` (sessions-not-nights +
   bootstrap uncertainty program).
 
 Round 2 audited these fixes; see

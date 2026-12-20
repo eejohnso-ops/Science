@@ -98,7 +98,7 @@ below; arm A launched 20:24:18, sequential per protocol).
 
 Timeline (12 scored asks). Run-end mechanism [ROUND-4 correction -
 the round-3 text was wrong again, quoted original (inner double
-quotes normalized to singles here for nesting; source at a4e1ff9
+quotes normalized to singles here for nesting; source at 835cd91
 uses doubles): "run ended with
 persist's stop reason 'verifier passed' (persist.py:690) at the end
 of the round once the passing branches held - NOT the pass-freeze
@@ -211,7 +211,7 @@ delivered; the clean-half D-A gap is significant but mostly tracks the
 seeded starter (round 3: D-A +0.047, B-A +0.042, D-B +0.005 CI incl 0
 - exact both-shape table in results/holdout_bothsides.txt).
 
-  (Round 4: commit f8fe344's message still reads "P1-P4 all met ...
+  (Round 4: commit be63139's message still reads "P1-P4 all met ...
   disclosure-vs-cold contrast significant across two models".
   Commit messages are immutable history; the corrections above
   supersede that message - named here, not rewritten.)
@@ -269,7 +269,7 @@ PENDING are confirmed against the live engine at launch, not assumed.
 - Name gate APPLIED: endpoint advertises id "qwen4-35b-a3b"; both
   goal.json "model" fields corrected from the config-file name
   "qwen4-35b-a3b-ab" to the advertised id (pre-score, this commit).
-- Name gate: APPLIED at 60c3525 (model fields set to the advertised
+- Name gate: APPLIED at 6568171 (model fields set to the advertised
   "qwen4-35b-a3b"). [ROUND-4 restoration: round 3 DELETED the
   original bullet in place - a process violation (this is a pre-score
   block; append-only; inner quotes kept raw via blockquote, round-5
@@ -305,7 +305,7 @@ PENDING are confirmed against the live engine at launch, not assumed.
 - Sequencing: arm D fully finished before arm A starts (parallel 1).
   Launch commands, wall-clock launch times, and run-log mtimes are
   recorded in the design log at run time - the loop logs argv from
-  loop-kit a2e6b51 on - so a later timing audit can order launch vs
+  loop-kit pin-a2e6b51 on - so a later timing audit can order launch vs
   commit times (round-2 lesson: timing claims are exactly where
   errors crept in).
 - Post-run grading (P4, committed in advance): final artifacts of
@@ -430,7 +430,7 @@ record, all verified by the author before being recorded:
     longer grade silently. Caveat (round 2): committing the split also
     ENDS its secrecy - future runs on this ruler need a new holdout.
 13. **Run logs never recorded the actual flags** (line 1 is a goal
-    summary). From loop-kit `a2e6b51` persist.py logs `sys.argv`;
+    summary). From loop-kit `pin-a2e6b51` persist.py logs `sys.argv`;
     historical invocations are in the design logs + STARTER pattern.
 14. **Every number here is selection-in-sample**: feedback per round is
     computed from the hidden split's labels, bars were set from author
@@ -462,7 +462,7 @@ record, all verified by the author before being recorded:
     Any difference below ~0.01 on this ruler is noise; future verdicts
     must quote CIs.
 
-## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height [committed 54a0752 @ 2026-12-19 13:17]
+## Goal 8, night 8 (2026-12-20): BREAK as pre-registered - a VERIFIED disclosure is realized faithfully at ask 3, and the loop stops exactly at the disclosed recipe's own height [committed 4da1c7c @ 2026-12-19 13:17]
 
 Setup: arm D (see goal 8 pre-registration + pre-launch correction).
 Records: `results/night8/`.
@@ -512,7 +512,7 @@ Night-8 economics: 42 asks, 97.6% reuse, budget stop. Best raw 0.974960
 (top-50 purity 50/50); the 0.97 bar, unmet by 126 asks across nights
 4-7, fell at ask 3 once the disclosure was real.
 
-## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D) [committed bef1514 @ 2026-12-19 11:39]
+## Goal 8 design log + PRE-REGISTRATION (2026-12-20): dr4-fuse - can the loop REALIZE a disclosed, verified mechanism? (arm D) [committed 130bb5c @ 2026-12-19 11:39]
 
 Information ladder so far, same ruler (DR4 labels, split 20261221,
 bar 0.9700), all reads vs the 0.963718 attractor:
@@ -560,7 +560,7 @@ no grid): solo 0.9564; rank-fused with the starter 1:1 = **0.9761**,
 its numbers. Caveat resolved before the first ask.]
 
 
-## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link [committed 6804fba @ 2026-12-19 11:27]
+## Goal 7, night 7 (2026-12-20): mechanism PROSE was adopted by 100% of branches and did not break the wall - and the author-side check says the hint itself was the weak link [committed df068c9 @ 2026-12-19 11:27]
 
 Setup: arm C of the transfer experiment (see goal 7 pre-registration in
 the design log). Reads were written before launch. Records:
@@ -613,7 +613,7 @@ Night-7 run: 42 asks, 96.1% reuse, budget stop. Branch churn typical
 0.963718, max 0.963718, bar 0.9700 unmet by the loop, met by the
 author-side ensemble.
 
-## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition [committed 83779c4 @ 2026-12-19 10:28]
+## Goal 7 design log + PRE-REGISTRATION (2026-12-20): dr4-hint - mechanism prose as the third information condition [committed 33b5255 @ 2026-12-19 10:28]
 
 Arms so far (same ruler: DR4 labels, split 20261221, bar 0.9700):
 A. numbers-only disclosure (night 4, cold): 42 asks, best 0.9372 -
@@ -653,7 +653,7 @@ Budget: 40 asks / 6 h wall, min_iterations 40 (ceiling measurement),
 same branch config. Verdict with per-artifact sandbox re-grade as
 established.
 
-## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001 [committed c98ae0e @ 2026-12-19 10:14]
+## Goal 6, night 6 (2026-12-19): the invention boundary is REAL - with the pass-freeze confound removed, 42 warm asks on the 0.9636 starter bought +0.0001 [committed b943b93 @ 2026-12-19 10:14]
 
 Setup: `goals/rrlyrae-modes-dr4-climb/` (same DR4 ruler as goals 4/5:
 labels, split, reference; bar raised to 0.9700; night-5 ceiling
@@ -699,7 +699,7 @@ Ladder summary updated: goal 6 climb on DR4: starter 0.963625, best
 0.963718, bar 0.97 UNMET; DR4-graded champion family now 0.963718
 (top50 RRc purity unchanged 50/50).
 
-## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback [committed 1b52ccd @ 2026-12-19 09:21]
+## Goal 6 design log (2026-12-19): dr4-climb - measuring the invention ceiling under honest feedback [committed f399dc8 @ 2026-12-19 09:21]
 
 Why (loop-science, not astronomy): night 5's "flat 0.9636 ceiling over
 37 asks" is confounded - pass-feedback tells branches to keep the file
@@ -730,7 +730,7 @@ Reads:
 - interesting middle: raw AP drifting 0.964-0.969 without crossing:
   quantifies "polish without mechanism" as a distinct regime.
 
-## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain [committed 1564fd7 @ 2026-12-19 08:12]
+## Goal 5, night 5 (2026-12-20): warm start banked the pass at ask 5 and then found the ceiling is FLAT - 37 further passes, zero raw-AP gain [committed f20ce5a @ 2026-12-19 08:12]
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` (DR4 labels, bar 0.9500, night-3
 champion embedded in seed as starting artifact, stop.min_iterations=40
@@ -785,7 +785,7 @@ of 0.70 bar; goal 3 0.9227/0.9200 PASS@10 (DR2 labels); goal 4 cold on
 DR4 0.9372 < incumbent 0.9437 < bar 0.95; goal 5 warm on DR4 0.9636
 PASS@5, ceiling flat.
 
-## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw [committed b40a40d @ 2026-12-18 23:37]
+## Goal 5 design log + smoke verdict (2026-12-20): warm start ANSWERS the refinement question at ask 5 - given the code, the loop beats the incumbent by +0.020 raw [committed 7195db8 @ 2026-12-18 23:37]
 
 Setup: `goals/rrlyrae-modes-dr4-warm/` = goal 4 verbatim (same DR4
 labels, same split, same bar 0.9500) EXCEPT the seed embeds the night-3
@@ -822,7 +822,7 @@ fraction of asks after the pass still add raw AP; whether plateau-stop
 is correctly suppressed by min_iterations while scores oscillate.
 
 
-## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it [committed f7e15c4 @ 2026-12-18 23:08]
+## Goal 4, night 4 (2026-12-20): the refinement run plateaus 0.0065 BELOW the incumbent it was told about - disclosing a score does not transfer the mechanism that earned it [committed 659e482 @ 2026-12-18 23:08]
 
 Setup: `goals/rrlyrae-modes-dr4/` (DR4 labels, bar raw AP 0.9500,
 incumbent disclosed in seed: night-3 champion 0.9437, reference 0.9102).
@@ -869,7 +869,7 @@ Next experiment is the warm-start variant (champion code as the seed's
 starting artifact) which removes the re-invention variable and measures
 pure refinement.
 
-## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem [committed 62a884d @ 2026-12-18 22:01]
+## Goal 4 design log (2026-12-19): rrlyrae-modes-dr4 - cleaner ground truth, a bar ABOVE the champion, and the first refinement problem [committed 78e65fa @ 2026-12-18 22:01]
 
 Why: the label-stability study showed the night-3 champion scores
 0.9331-0.9437 against DR4 labels but only 0.9227 against DR2's - part of
@@ -921,7 +921,7 @@ Planned reads:
   champion transfers to a new split + new labels with zero retraining
   and gains +0.021.
 
-## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations [committed 79e1ab5 @ 2026-12-18 21:06]
+## Label-stability study (2026-12-19): the overnight detector's disagreement set marks where Gaia's own pipeline is unstable - and 9 catalog mode labels are rejected by both next generations [committed 6b8d661 @ 2026-12-18 21:06]
 
 Pure-science follow-up using existing assets (no engine asks): referee
 the whole 2,488-star DR2-labeled pool against the RR Lyrae tables of the
@@ -995,7 +995,7 @@ label_stability.csv (2,488 rows, all four opinions), mode_corrections.csv,
 uncertain_modes.csv, label_stability_summary.txt}; scripts/
 {fetch_release_modes.py, label_stability.py}.
 
-## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task [committed c98961f @ 2026-12-18 18:54]
+## Goal 3, night 3 (2026-12-19): FIRST PASS on a science goal at ask 10 - the loop beats the author's hand reference on a real catalog-labeled task [committed 7dd715e @ 2026-12-18 18:54]
 
 Setup: `goals/rrlyrae-modes/` (rank 1,244 real Gaia RR Lyrae by pulsation
 mode, DR2 catalog labels, bar raw AP 0.9200, hand reference 0.9008).
@@ -1081,7 +1081,7 @@ low-amp half) would force the ladder to fix precisely this axis next
 night.
 
 
-## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes) [committed e2d04da @ 2026-12-18 18:14]
+## Goal 3 design log (2026-12-19): unblinded - the ladder gets a real survey problem (RR Lyrae pulsation modes) [committed b1c95a0 @ 2026-12-18 18:14]
 
 Why: after night 2 the harness question was answered twice; the open
 question was whether several hours of looping buys real analysis, not just
@@ -1123,7 +1123,7 @@ real RRc/RRab discriminator; its top-50 calls can be cross-checked against
 DR2/DR3 catalogs, and its disagreements with the DR2 labels are candidate
 mode-misclassification cases for human review.
 
-## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop) [committed d975ef3 @ 2026-12-18 17:52]
+## Goal 2, night 2 (2026-12-19): the loop rediscovers shape-hypothesis detection overnight and ties its own cold ceiling, but not the reference trick (42 requests, 14 rounds, budget stop) [committed 9d39ccd @ 2026-12-18 17:52]
 
 Setup: `goals/planted-anomaly/` (Gaia DR1 hidden-split planted-anomaly AP,
 pass bar raw 0.7000, loop-kit sandbox, 3 branches, temp 1.0). Records:
@@ -1186,7 +1186,7 @@ transfer; (c) leave the design as-is - the experiment already shows
 concept-level climbing (not just parameter tuning) happens on a night.
 
 
-## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal [committed 4546ed3 @ 2026-12-18 16:13]
+## Goal 2 design log (2026-12-18): planted-anomaly on real Gaia light curves — bar set above cold by construction, with a seed-replay seal [committed 7388b1d @ 2026-12-18 16:13]
 
 Data: the brief suggested ASAS-SN/AAVSO; from this box every CfA host is
 NXDOMAIN (asassn/prometheus.cfa.harvard.edu are gone), AAVSO bulk needs a
@@ -1233,7 +1233,7 @@ Design findings (author-side, pre-loop):
    "stuck"); run long jobs `setsid nohup stdbuf -oL` and watch with
    `kill -0 PID` (pgrep -f self-matches watchers).
 
-## Goal 1, night 1 (2026-12-18): the ladder climbs to the simple-model plateau, not past it (42 requests, 14 rounds, budget stop) [committed 7da4eeb @ 2026-12-18 15:41]
+## Goal 1, night 1 (2026-12-18): the ladder climbs to the simple-model plateau, not past it (42 requests, 14 rounds, budget stop) [committed 04c59a7 @ 2026-12-18 15:41]
 
 Setup: `goals/pulsar-rank/` (HTRU2 hidden-split average precision, pass bar
 raw AP >= 0.9300, loop-kit sandbox, 3 branches, temp 1.0, ladder
@@ -1285,7 +1285,56 @@ Side findings banked:
 3. **Stagnation needs a meaningful-epsilon** (or raw-AP precision) when the
    score is a normalized 0..1 float: at 4dp, 0.9913 vs 0.9921 keeps a dead
    search alive for 3 more rounds.
-4. **Cold-solve bar design lesson (earlier today, see commit d47d2e0):**
+4. **Cold-solve bar design lesson (earlier today, see commit 4b563ed):**
    anchoring pass at a hand reference is only safe after measuring the
    model COLD against it; smoke 1 passed 3/3 cold against the plain-logistic
    reference and forced the absolute-bar redesign.
+
+
+## Publication record (2026-12-20) - history rewrite + hash remap, disclosed
+
+Pre-publication rewrite per plan: every commit's author/committer
+email was rewritten from the gmail address to
+`eejohnso@users.noreply.github.com` (git filter-branch env-filter;
+trees, subjects, names, dates unchanged and verified pair-by-pair,
+56/56). Consequences, stated plainly:
+
+- ALL commit hashes in this repo changed. Every 7-char hash token
+  in the CURRENT-TREE tracked documents was mechanically remapped
+  old->new (77 tokens, 14 files, one remap commit) so references
+  like `git show <hash>` keep resolving in the public repo. This
+  includes tokens inside published review quotes and reviewer notes
+  - reference integrity was preferred over leaving stale hashes,
+  and this paragraph is that disclosure. Historical blobs were NOT
+  rewritten: mid-history versions of documents still show the old
+  tokens, which resolve only against the pre-rewrite bundle (kept
+  locally, never pushed). Key old->new pairs:
+    4843592 -> ff8b07e
+    3467ed7 -> 0225ca2
+    4e720bf -> 917edde
+    a4e1ff9 -> 835cd91
+    9e1cb5a -> ccf7d32
+    5917521 -> 55445d1
+    5f515f2 -> 1939d85
+    c246837 -> 6c0784f
+    f8fe344 -> be63139
+    34289ea -> c4610ab
+    9888850 -> 7c368cc
+    60c3525 -> 6568171
+    b698777 -> 70f2347
+    c6c5dd0 -> 5c193e1
+    29c988c -> 22a440a
+- loop-kit was rewritten the same way (5/5; its 74 tests green on
+  the rewritten tip) and the cross-repo pins became tags:
+  `pin-ed6a63d` (was ed6a63d), `pin-a2e6b51` (was a2e6b51), and
+  `pin-9476391` (the round-2-era tip, referenced in the later
+  review protocols). Documents here cite the tag names now.
+- The external reviews' md5 manifests predate the rewrite and no
+  longer match file bytes; the rewrite commit is the boundary.
+- The rewrite sequence ends at the repo's final commit, tagged
+  `publication-20261220` (a commit cannot quote its own hash).
+- Some 7-char tokens still do not resolve by design, all disclosed:
+  the old->new table and "(was ...)" notes just above; the figshare
+  article id 3080389 (STARTER.md, a dataset URL, not a commit); and
+  8798f5e in reference/reference_rank.py - a provenance marker from
+  the PRIVATE predecessor repo (llm-serve), which stays private.

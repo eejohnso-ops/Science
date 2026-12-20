@@ -49,7 +49,7 @@ Findings
 - They differ because the resamples differ: the newer script re-seeds 20261220 for each pair, while the older run shared one RNG stream across pairs.
 - holdout_clean.md sends readers to holdout_train4.txt for the other pairs without noting this. Add one line on how each set of resamples was drawn.
 
-6. NICE-TO-HAVE: commit f8fe344's message can't be corrected.
+6. NICE-TO-HAVE: commit be63139's message can't be corrected.
 - It still says "P1–P4 all met … disclosure-vs-cold contrast significant across two models".
 - Git history is immutable, so name that commit message in the corrections block.
 
@@ -142,7 +142,7 @@ text), the false "never recovered" triage line corrected with the
 original quoted, and FINDINGS item 9 extended: only night 6 counts
 as the clean arm-B ladder measurement. Nice-to-haves 5-6 applied:
 resample-provenance line in holdout_clean.md (shared RNG stream vs
-per-pair re-seed, ~0.001-0.003 wobble); commit f8fe344's wrong
+per-pair re-seed, ~0.001-0.003 wobble); commit be63139's wrong
 message named in the corrections block, not rewritten.
 
 Process: the reviewer's type-stratified record-keeping rule adopted
@@ -150,13 +150,13 @@ as STARTER.md ground rule 7. Both rule violations the reviewer named
 were repaired by RESTORING the deleted text as quoted originals
 inside correction blocks (the PENDING name-gate bullet; the "much
 larger model"/"stalling" wording) - quotes taken verbatim from
-pre-remediation commits (5f515f2^, f8fe344), not from memory.
+pre-remediation commits (1939d85^, be63139), not from memory.
 
 Pattern acknowledged: rounds 3 and 4 each caught errors introduced
 by the PREVIOUS round's fixes (round 3's PENDING deletion, its
 "provably preceded", its "matching goal 8" comment; round-5 note:
 the "~0.943-0.945" arithmetic listed in the original triage text was
 NOT a fix regression - it came from the original E2 results commit
-34289ea and was a legitimate round-3 catch; the mislabel is mine). Every fix now gets quoted-original treatment and the
+c4610ab and was a legitimate round-3 catch; the mislabel is mine). Every fix now gets quoted-original treatment and the
 append-only rule is written down, so the reviewer's regression check
 has a stable target.
