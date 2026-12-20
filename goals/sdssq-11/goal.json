@@ -1,0 +1,33 @@
+{
+  "objective": "P2 goal 11 (disclosure rung): Qwen4-35B-A3B given the DISCLOSED Night-10 winning recipe in prose + the champion artifact (raw 0.989952) on the sdssq ruler (split 20261220); pass = raw AP >= 0.9893 = round-up midpoint(recipe11 0.988585, champ10 0.989952), rule locked before any ask; RAM cap 32 GiB, CPU strict 240 s; context ceiling 120000 (Night-10 evidence: 30k killed the climb)",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 48,
+    "output_tokens": 300000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 6,
+    "min_iterations": 24
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-11/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}

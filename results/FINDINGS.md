@@ -1684,3 +1684,68 @@ What the night PROVED for the program:
 
 Archived: results/night10/ (armW/armX run.log + transcript + champion
 rank.py + best meta; feedback for both bests in goals/*/best/).
+
+### Goal 11 pre-registration (2026-12-20, before any scored ask): the disclosure rung
+
+Night-0 protocol honored: "mechanism chosen after night 2 from what
+actually works; bar between disclosed recipe's measured AP and
+champion10; numbers locked before night-3 first ask."
+
+- Disclosed mechanism (what actually worked Night-10): gradient-boosted
+  depth-limited regression trees over ~45-60 engineered photometric
+  features with multi-config score averaging (arm W champion family).
+- recipe11 MEASURED: scripts/recipe11_probe.py - a faithful
+  transcription written from the prose spec ONLY (no champion code, no
+  hidden-split statistics), graded on the real split: **raw AP
+  0.988585** (77 s CPU, 60 features). DISCLOSED MISHAP: my first two
+  probe runs contained an author tree-routing typo (partition sent >=
+  to the branch predict treated as <) and scored 0.280 / 0.903 -
+  mechanism right, sign inverted. The official number is the ONE SHOT
+  after that fix; the typo was mine, pre-launch, and is named here.
+- champ10 = 0.989952 (arm W, Night-10, fresh-verified).
+- bar11 RULE (locked now): round-up midpoint(recipe11, champ10) =
+  round-up(0.989269, 4dp) = **0.9893**. Rounding direction disclosed:
+  the bar sits 0.00003 above the exact midpoint, never below it.
+  Ordering sanity: 0.988585 < 0.9893 < 0.989952 = champ10. The bar is
+  BELOW the embedded champion - the disclosure rung asks the model to
+  REALIZE the told recipe and beat the author's own transcription, not
+  to break the ceiling. min_iterations 24 still forces the climb curve.
+- seed (md5 below): goal-10 task text (corrected calibration) + the
+  full DISCLOSED RECIPE prose (feature families, gradient boosting with
+  logit-loss residual trees, quantile thresholds, sqrt(NF) feature
+  subsets, multi-config averaging) + recipe11's number + champ10's
+  number + the champion embedded verbatim (results/night10/
+  armW_champion.py, md5 59db4251c71cc8e311be3881bf426a59).
+- verifier clone goals/sdssq-11/checks/verify.py: AP_PASS 0.9893,
+  sandbox mem cap 2 GiB -> 32768 MiB (locked sweep philosophy: RAM
+  generous, CPU strict - cpu_s=240 unchanged); anchors re-run green
+  (reference 0.6475, boost control 0.9741, oracle sealed 0 / unsealed
+  1.000000).
+- config knobs, locked from evidence INDEPENDENT of the running sweep
+  (which measures trivial-task throughput; goal-11 artifacts are
+  heavy): context_tokens 120000 (Night-10: the 30k ceiling destroyed
+  arm W's climb - the one change that most obviously extends climbs),
+  --branches 3 (unchanged), --grade-parallel 3 (pure pipeline overlap;
+  regression-tested row-identical to legacy), engine parallel stays 1
+  for scored runs (no decode-interleave deviation), new pin
+  pin-sweep-a92fd61 (fork-refusal, zombie-stop, kill-reason,
+  grade-parallel). RAM 32 GiB per above. wall 4 h, iterations 48,
+  T=1.0, min_iterations 24, plateau 6.
+- launch (after the sweep vacates the 3090, to keep both datasets
+  clean): setsid nohup nice -n 19 stdbuf -oL python3 persist.py --goal
+  goals/sdssq-11/goal.json --url http://100.78.20.80:8105 --branches 3
+  --grade-parallel 3.
+
+Locked predictions (written before ask 1):
+- P10: arm passes within budget - a disclosed-recipe run reaches
+  >= 0.9893 (between the recipe and the champion it is handed, so
+  competence, not invention, is the bar).
+- P11: best raw lands in [champ10, champ10 + 0.003] - the disclosed
+  multi-config boosting family plateaus near the champion; a jump past
+  +0.003 raw would mean the prose told the model LESS than it used.
+- P12: fewer sandbox-kill zeroes than Night-10 arm W (15/30), because
+  kill feedback now names the cause and the RAM cap is no longer the
+  punisher; CPU kills should remain the only zero source.
+- P13: the context raise to 120k means NO branch is dropped for
+  context in the first 48 asks (Night-10 dropped 3 in one sweep); if
+  drops still occur, the ceiling math is wrong somewhere.
