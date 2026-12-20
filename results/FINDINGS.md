@@ -1599,3 +1599,88 @@ Locked predictions (written before ask 1):
 - P9: the first improvement in each arm comes from tuning-level changes
   (more trees/rounds, threshold density, feature add-ons), not from a
   learner class neither author has ever run on this ruler.
+
+### Night-10 results (2026-12-20): goal 10 two-arm ceiling test — bar holds; harness defects exposed
+
+Launched 13:24:23 UTC, both arms `--branches 3`, budgets per the
+addendum. Arm W killed manually at 15:56:12 after a harness deadlock
+(recorded below, NOT a science stop); arm X stopped clean on budget
+(`stop: budget - iterations 49`).
+
+Scoreboard (raw AP; verifier-recorded for bests, derived
+0.4524+s*(0.9907-0.4524) elsewhere):
+- arm W (qwen4-35b-a3b, 3090): 30 asks, BEST raw 0.989952
+  (SCORE 0.9986, ask 27, branch b8; fresh re-grade reproduces
+  0.9986 exactly; md5 59db4251c71cc8e311be3881bf426a59, 252 lines).
+  Top-5 norm: .9986 .9984 .9983 .9983 .9968. 15 zeros, 1 None.
+- arm X (qwen4exp-node0, program model): 49 asks, BEST raw 0.986420
+  (SCORE 0.992, ask 42 branch b11, re-verified 0.992; md5
+  b0ca920c8b08236299bdc277e2a34736, 335 lines). Top-5 norm all .992.
+  15 zeros, 8 None.
+- bar 0.9907 NOT cleared by either arm. Best-ever on ruler now 0.989952
+  (bar sits 0.00075 above it — three W asks finished within 0.0015 raw).
+
+Prediction verdicts (P6-P9, locked in the addendum before ask 1):
+- P6 (arm W does NOT reach 0.9907): **HOLDS on the scoreline, with a
+  disclosed caveat** — W was 0.00075 raw short when the harness
+  deadlocked; the last 18 asks of budget were never spent. The honest
+  statement: W did not reach the bar in 30 asks; we cannot say what
+  asks 31-48 would have produced. P6 scored as HOLDING because the
+  pre-registered event (pass) did not occur; the defect caveat stands.
+- P7 (arm W best > 0.980710): **HOLDS** — 0.989952, +0.0092 raw.
+- P8 (X fewer asks AND lower best than W): **HALF-FALSIFIED** — X's
+  best IS lower (0.986420 < 0.989952) but X completed MORE asks
+  (49 vs 30; W's count was truncated by the deadlock, X's engine was
+  not slower per-ask once grading shared the CPU politely). The
+  fewer-asks clause was written assuming CMP slowness; measurement
+  says per-ask wall was comparable (~150-250 s both arms).
+- P9 (first gains tuning-level, not new learner class): **HOLDS, with
+  a twist worth naming**: W's champion is a gradient-boosting ensemble
+  of depth-limited regression trees (logit-style boosting on gradients,
+  45 engineered features, multi-config averaging). Boosted TREES are a
+  class my own probes never ran (I probed depth-1 stump adaboost only);
+  but it is an obvious neighbor of the Night-9 bagged-trees champion,
+  and X (which produced stumps/ensembles in the same family) also
+  climbed. The mechanism difference W vs Night-9 champion (bagging ->
+  gradient boosting + feature expansion 40->45 + multi-config
+  averaging) is exactly the "tuning-neighborhood" the prediction
+  anticipated; neither arm invented an unprobed paradigm.
+
+Branch dynamics (fuel for the sweep + goal 11):
+- arm W: 15/30 asks scored 0.0 — mostly heavy artifacts killed in the
+  2 GiB/240 s sandbox (message conflated CPU vs memory, so the model
+  was nudged "your rule is wrong" for a compute problem). Reseed at
+  ask 3 broke an echo chamber; b1 lineage then climbed monotonically
+  .9936->.9986 through pure fork chains. Then the 30k context ceiling
+  ate b8, b9, b10 in one sweep (forks INHERIT over-ceiling context and
+  are insta-dropped on birth); live-branch list hit empty; persist
+  entered a zombie state (0% CPU, no stop line) until I killed it.
+- arm X: 2 context drops, 2 plateau reseeds (fresh + elite), ticket
+  floor protected fresh arms, clean budget stop. Plateau 0.9893 x many
+  rounds then a real crawl to 0.992 at asks 42-49.
+
+Harness defects found live (fix pass tonight, before any new scored run):
+1. forked branch inherits parent's over-ceiling context -> born dead;
+2. all-branches-gone (or all-dropped) -> zombie wait instead of a
+   clean stop line;
+3. sandbox kill message conflates CPU limit vs address-space cap vs
+   wall timeout -> misleading feedback ("rule is wrong" for a slow
+   program).
+
+What the night PROVED for the program:
+- warm-seeded climb works on both engines: same byte-identical seed,
+  both models beat the champion (W +0.0092, X +0.0057 raw) — cross-
+  model transfer of CODE is real (the gaia-era warm/cold lesson now on
+  a second ruler);
+- bar10 is at the frontier: author toolbox 0.9809 < X 0.9864 < W
+  0.9900 < bar 0.9907. Goal 11's disclosure design gets a real target;
+- the binding constraint on the CLIMB was conversation memory and
+  sandbox feedback granularity, not GPU flops (load 2.4/48 cores,
+  3090 idle between burst asks) — the harness sweep + context raise
+  are the evidence-backed next knobs;
+- W's new champion (md5 59db4251...) is the goal-11 seed artifact, and
+  its disclosed-recipe mechanism (boosted trees, 45 feats, multi-config
+  average) is the recipe to name in goal 11 per the ladder protocol.
+
+Archived: results/night10/ (armW/armX run.log + transcript + champion
+rank.py + best meta; feedback for both bests in goals/*/best/).

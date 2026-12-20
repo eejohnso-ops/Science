@@ -1,0 +1,8 @@
+raw AP=0.989952  pass bar=0.9907  prevalence floor=0.4524  reference=0.8000
+single stat AP: u-g^ 0.881  u-gv 0.280  g-r^ 0.683  g-rv 0.305  r-i^ 0.574  r-iv 0.354  i-z^ 0.494  i-zv 0.420  r^ 0.294  rv 0.772  r-psfr^ 0.636  r-psfrv 0.358
+top-50 returned: 50 QSO / 0 star
+profiles [r u-g g-r r-i i-z r-psfr]:
+  your first 10 correct: [  19.3352    0.4635    0.1012    0.0092    0.2245   -0.0066]
+  QSO mean:     [  19.5649    0.4768   -2.4802    0.1552    0.1283   -0.0898]
+  star mean:    [  18.1522    1.5468    0.6604    0.3240    0.1731   -0.0213]
+SCORE: 0.9986

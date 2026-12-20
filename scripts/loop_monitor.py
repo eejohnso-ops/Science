@@ -1,199 +1,613 @@
 #!/usr/bin/env python3
-"""Live monitor for a loop-kit persist run: is the GPU kept busy with useful work?
+"""Live monitor for loop-kit persist runs: is the GPU kept busy with useful work?
 
-Stdlib only. A background sampler polls the engine's /metrics (live.state,
-per-request records, hardware) every --every seconds and nvidia-smi every 5 s,
-appends compact samples to a JSONL log (so a restart keeps history), and
-re-reads the goal's transcript.jsonl for per-ask scores. One page, refreshing
-every 5 s, shows:
+Stdlib only, Linux only (/proc). No goal argument needed: every --every seconds
+the sampler
 
-  - engine busy fraction (not idle) over the last 15 min and since monitoring began
-  - engine busy % per minute, GPU utilization per GPU
-  - per-ask score with best-so-far, and the ask table
+  - finds every running `python persist.py ...` process and reads its argv
+    (--goal, --url, --branches, ...), working directory, and stdout file
+    (/proc/<pid>/fd/1 - persist prints one line per ask there, live, while
+    transcript.jsonl is only rewritten once per round, and the stdout file can
+    live anywhere, e.g. results/xmodel/a_run.log);
+  - classifies what each run is doing right now:
+        model    - persist holds an open TCP connection to its engine's port
+        verifier - persist has a child process (the verifier subprocess)
+        yield    - persist's last log line is a yield (engine busy elsewhere)
+        idle     - none of the above (persist's own overhead, or a stuck loop);
+  - polls each engine in use with GET /metrics (live.state) and nvidia-smi;
+  - maps each engine to the GPU(s) it runs on: the process listening on the
+    engine's port, its descendants, and nvidia-smi --query-compute-apps (so a
+    proxy in front of the engine and a multi-GPU engine both resolve); for an
+    engine on another host it falls back to /metrics hardware.gpu_pcie_bottleneck.card.
+
+Samples and the run registry persist under --state-dir, so a restart keeps
+history and finished runs stay listed (48 h). One page, refreshing every 5 s:
+a card per GPU (utilization, which engine and run task it), then a section per
+run (where the time went per minute, score per ask, health flags, asks table).
 
 Usage:
-  python3 scripts/loop_monitor.py --goal goals/<name> [--engine http://100.78.20.80:8105]
-      [--port 8791] [--host 127.0.0.1] [--log ~/.cache/loop-monitor/<name>.jsonl]
+  python3 scripts/loop_monitor.py [--port 8791] [--host 127.0.0.1]
+      [--goal goals/<name>]...   also show these goals when no process runs them
+      [--engine URL]...          also sample these engines
 
-Read-only: it never writes into the goal directory and never sends a request
-to the engine other than GET /metrics.
+Read-only: never writes into a goal directory, never signals a process, and
+sends no engine request other than GET /metrics.
 """
 import argparse
 import json
+import os
 import pathlib
+import re
+import socket
+import statistics
 import subprocess
 import threading
 import time
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-LOCK = threading.Lock()
-S = {"samples": [], "gpus": [], "requests": {}, "row_seen": {}, "live": None,
-     "engine_err": None, "started": time.time()}
+PERSIST_DEFAULT_URL = "http://127.0.0.1:8096"   # persist.py's own --url default
 KEEP_S = 48 * 3600
+CLK = os.sysconf("SC_CLK_TCK")
+VALUE_OPTS = {"--goal", "--url", "--iterations", "--wall-s", "--max-tokens", "--min-iterations",
+              "--hold-file", "--branches", "--yield-poll-s", "--engine-log", "--workspace"}
+ROW_RE = re.compile(r"^\s*(\d+) (PASS|fail) score (\S+) reuse (\S+) cache .*? in ([\d.]+)s"
+                    r"(?: \[(b\d+)\])?\s*$")
+
+LOCK = threading.Lock()
+S = {"samples": [], "runs": {}, "engines": {}, "gpus": [], "pinned": [], "started": time.time()}
 
 
-def http_json(url, timeout=3):
-    with urllib.request.urlopen(url, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+# ---------------------------------------------------------------- /proc helpers
+
+def _btime():
+    with open("/proc/stat") as f:
+        for line in f:
+            if line.startswith("btime"):
+                return int(line.split()[1])
+    return 0
+
+
+BTIME = _btime()
+
+
+def readlink(p):
+    try:
+        return os.readlink(p)
+    except OSError:
+        return None
+
+
+def proc_table():
+    """pid -> (ppid, start_epoch, comm)."""
+    out = {}
+    for d in os.listdir("/proc"):
+        if not d.isdigit():
+            continue
+        try:
+            with open(f"/proc/{d}/stat", "rb") as f:
+                st = f.read().decode("utf-8", "replace")
+            comm = st[st.index("(") + 1:st.rindex(")")]
+            rest = st[st.rindex(")") + 2:].split()
+            out[int(d)] = (int(rest[1]), BTIME + int(rest[19]) / CLK, comm)
+        except (OSError, ValueError, IndexError):
+            continue
+    return out
+
+
+def tcp_table():
+    """[(local_port, remote_port, state_hex, inode)] from /proc/net/tcp{,6}."""
+    rows = []
+    for fn in ("/proc/net/tcp", "/proc/net/tcp6"):
+        try:
+            with open(fn) as f:
+                lines = f.read().splitlines()[1:]
+        except OSError:
+            continue
+        for ln in lines:
+            p = ln.split()
+            try:
+                rows.append((int(p[1].rsplit(":", 1)[1], 16), int(p[2].rsplit(":", 1)[1], 16),
+                             p[3], int(p[9])))
+            except (IndexError, ValueError):
+                pass
+    return rows
+
+
+def socket_inodes(pid):
+    s = set()
+    try:
+        fds = os.listdir(f"/proc/{pid}/fd")
+    except OSError:
+        return s
+    for fd in fds:
+        ln = readlink(f"/proc/{pid}/fd/{fd}")
+        if ln and ln.startswith("socket:["):
+            s.add(int(ln[8:-1]))
+    return s
+
+
+def url_port(url):
+    u = urllib.parse.urlsplit(url)
+    return u.port or (443 if u.scheme == "https" else 80)
+
+
+def is_local_host(host):
+    try:
+        ip = socket.gethostbyname(host)
+    except OSError:
+        return False
+    if ip.startswith("127."):
+        return True
+    try:
+        with socket.socket() as s:
+            s.bind((ip, 0))   # only succeeds for an address of this machine
+        return True
+    except OSError:
+        return False
+
+
+# ---------------------------------------------------------------- discovery
+
+def find_runs(table):
+    runs = []
+    for pid, (_pp, start, comm) in table.items():
+        if not comm.startswith("python"):
+            continue
+        try:
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                argv = f.read().decode("utf-8", "replace").split("\0")[:-1]
+        except OSError:
+            continue
+        idx = next((k for k, a in enumerate(argv[1:4], 1) if a.endswith("persist.py")), None)
+        if idx is None:
+            continue
+        opts, pos, rest, k = {}, [], argv[idx + 1:], 0
+        while k < len(rest):
+            t = rest[k]
+            if t.startswith("--"):
+                name, eq, v = t.partition("=")
+                if eq:
+                    opts[name] = v
+                elif name in VALUE_OPTS and k + 1 < len(rest):
+                    opts[name] = rest[k + 1]
+                    k += 1
+                else:
+                    opts[name] = True
+            else:
+                pos.append(t)
+            k += 1
+        if (pos and pos[0] != "run") or not isinstance(opts.get("--goal"), str):
+            continue
+        cwd = readlink(f"/proc/{pid}/cwd") or "/"
+        gp = pathlib.Path(opts["--goal"])
+        gp = gp if gp.is_absolute() else pathlib.Path(cwd) / gp
+        gdir = gp.parent if gp.suffix == ".json" else gp
+        out = readlink(f"/proc/{pid}/fd/1")
+        log = out if out and out.startswith("/") and os.path.isfile(out) else None
+
+        def num(key, cast):
+            try:
+                return cast(opts[key])
+            except (KeyError, TypeError, ValueError):
+                return None
+        runs.append({
+            "key": f"{pid}-{int(start)}", "pid": pid, "started": start,
+            "goal_dir": os.path.normpath(str(gdir)), "name": gdir.name,
+            "url": str(opts.get("--url") or PERSIST_DEFAULT_URL).rstrip("/"),
+            "branches": num("--branches", int) or 1, "iterations": num("--iterations", int),
+            "wall_s": num("--wall-s", float), "resume": bool(opts.get("--resume")),
+            "log": log, "argv": " ".join(argv)})
+    return runs
+
+
+def descendants(pid, children):
+    out, todo = set(), [pid]
+    while todo:
+        p = todo.pop()
+        for c in children.get(p, []):
+            if c not in out:
+                out.add(c)
+                todo.append(c)
+    return out
+
+
+def engine_gpus_local(url, table, children, tcp, apps):
+    """GPU indices used by the process tree listening on the engine's port, or None."""
+    if not is_local_host(urllib.parse.urlsplit(url).hostname or ""):
+        return None
+    port = url_port(url)
+    listen = {ino for lp, _rp, st, ino in tcp if lp == port and st == "0A"}
+    if not listen:
+        return None
+    owner = next((pid for pid in table if listen & socket_inodes(pid)), None)
+    if owner is None:
+        return None
+    tree = {owner} | descendants(owner, children)
+    return sorted({apps[p] for p in tree if p in apps})
 
 
 def nvidia():
     try:
-        out = subprocess.run(
-            ["nvidia-smi", "--query-gpu=index,name,utilization.gpu,power.draw,memory.used",
-             "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=5).stdout
+        q = subprocess.run(["nvidia-smi", "--query-gpu=index,uuid,name,utilization.gpu,power.draw,"
+                            "memory.used,memory.total", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=5).stdout
+        a = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid",
+                            "--format=csv,noheader"], capture_output=True, text=True, timeout=5).stdout
     except (OSError, subprocess.TimeoutExpired):
-        return []
-    gpus = []
-    for line in out.strip().splitlines():
+        return [], {}
+
+    def f(x):
+        try:
+            return float(x)
+        except ValueError:
+            return None
+    gpus, by_uuid = [], {}
+    for line in q.strip().splitlines():
         p = [x.strip() for x in line.split(",")]
-        if len(p) == 5:
+        if len(p) == 7 and p[0].isdigit():
+            gpus.append({"i": int(p[0]), "name": p[2], "util": f(p[3]), "power": f(p[4]),
+                         "mem_used": f(p[5]), "mem_total": f(p[6])})
+            by_uuid[p[1]] = int(p[0])
+    apps = {}
+    for line in a.strip().splitlines():
+        p = [x.strip() for x in line.split(",")]
+        if len(p) == 2 and p[0].isdigit() and p[1] in by_uuid:
+            apps[int(p[0])] = by_uuid[p[1]]
+    return gpus, apps
+
+
+# ---------------------------------------------------------------- run files
+
+_cache = {}
+
+
+def read_json_cached(path):
+    """Parsed JSON, re-read only when mtime/size change (transcripts can be large)."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None, None
+    sig = (st.st_mtime, st.st_size)
+    hit = _cache.get(path)
+    if hit and hit[0] == sig:
+        return hit[1], st.st_mtime
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = None
+    _cache[path] = (sig, data)
+    return data, st.st_mtime
+
+
+def parse_log(path):
+    """(rows, events, last_line, mtime) from this run's part of a persist stdout file."""
+    if not path:
+        return [], [], None, None
+    try:
+        mtime = os.stat(path).st_mtime
+        with open(path, errors="replace") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return [], [], None, None
+    start = max((k for k, ln in enumerate(lines) if ln.startswith("argv:")), default=0)
+    rows, events = [], []
+    for ln in lines[start:]:
+        m = ROW_RE.match(ln)
+        if m:
             try:
-                gpus.append({"i": int(p[0]), "name": p[1], "util": float(p[2]),
-                             "power": float(p[3]) if p[3] not in ("[N/A]", "N/A") else None})
+                score = float(m.group(3))
             except ValueError:
-                pass
-    return gpus
+                score = None
+            rows.append({"i": int(m.group(1)), "pass": m.group(2) == "PASS", "score": score,
+                         "reuse": float(m.group(4)), "wall_s": float(m.group(5)),
+                         "branch": m.group(6)})
+        elif ln.strip() and not ln.startswith(("argv:", "goal:", "target ")):
+            events.append(ln.strip())
+    last = next((ln.strip() for ln in reversed(lines) if ln.strip()), None)
+    return rows, events, last, mtime
 
 
-def sampler(engine, every, log):
-    last_nv = 0.0
+def last_line(path):
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 2048))
+            tail = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return ""
+    return next((ln.strip() for ln in reversed(tail) if ln.strip()), "")
+
+
+# ---------------------------------------------------------------- sampler
+
+def sampler(extra_engines, every, state_dir):
+    samples_f = state_dir / "samples.jsonl"
+    runs_f = state_dir / "runs.json"
+    last_nv = last_map = last_save = 0.0
+    mapped = set()
+    apps = {}
     while True:
         t = time.time()
-        rec = {"t": round(t, 1)}
-        try:
-            m = http_json(engine.rstrip("/") + "/metrics")
-            live = m.get("live") or {}
-            rec["state"] = live.get("state")
-            rec["tok_s"] = live.get("tok_s")
-            reqs = m.get("requests") or []
-            with LOCK:
-                S["live"] = live
-                S["engine_err"] = None
-                for r in reqs:
-                    rid = r.get("id")
-                    if rid and rid not in S["requests"]:
-                        S["requests"][rid] = {k: r.get(k) for k in (
-                            "id", "time", "duration_s", "prompt_tokens", "reused",
-                            "output_tokens", "decode_tok_s", "finish")}
-                        rec.setdefault("req", []).append(S["requests"][rid])
-        except Exception as e:  # engine down or restarting: record the gap
-            rec["state"] = "unreachable"
-            with LOCK:
-                S["engine_err"] = str(e)[:200]
+        table = proc_table()
+        children = {}
+        for pid, (pp, _s, _c) in table.items():
+            children.setdefault(pp, []).append(pid)
+        found = find_runs(table)
+        tcp = tcp_table()
+        rec = {"t": round(t, 1), "e": {}, "r": {}}
+
         if t - last_nv >= 5:
             last_nv = t
-            g = nvidia()
-            if g:
-                rec["gpu"] = [[x["i"], x["util"], x["power"]] for x in g]
+            gpus, apps = nvidia()
+            if gpus:
+                rec["g"] = [[g["i"], g["util"], g["power"]] for g in gpus]
                 with LOCK:
-                    S["gpus"] = g
+                    S["gpus"] = gpus
+
+        engines = {r["url"] for r in found} | set(extra_engines)
+        remap = t - last_map >= 60 or not engines <= mapped
+        if remap:
+            last_map, mapped = t, set(engines)
+        for u in sorted(engines):
+            with LOCK:
+                e = S["engines"].setdefault(u, {"url": u, "requests": {}})
+            try:
+                with urllib.request.urlopen(u + "/metrics", timeout=3) as resp:
+                    m = json.loads(resp.read().decode("utf-8"))
+                live = m.get("live") or {}
+                rec["e"][u] = live.get("state") or "?"
+                card = ((m.get("hardware") or {}).get("gpu_pcie_bottleneck") or {}).get("card")
+                with LOCK:
+                    e.update(err=None, live=live, model=(m.get("engine") or {}).get("model"),
+                             card=card, last_ok=t)
+                    for q in m.get("requests") or []:
+                        if q.get("id") and q["id"] not in e["requests"]:
+                            e["requests"][q["id"]] = {k: q.get(k) for k in (
+                                "time", "duration_s", "decode_tok_s", "prompt_tokens", "output_tokens")}
+            except Exception as ex:   # engine down, restarting, or not strata
+                rec["e"][u] = "unreachable"
+                with LOCK:
+                    e["err"] = str(ex)[:160]
+            if remap:
+                g = engine_gpus_local(u, table, children, tcp, apps)
+                with LOCK:
+                    e["gpus_local"] = g
+
+        for r in found:
+            port = url_port(r["url"])
+            if children.get(r["pid"]):
+                ph = "verifier"
+            elif socket_inodes(r["pid"]) & {ino for _lp, rp, st, ino in tcp if rp == port and st == "01"}:
+                ph = "model"
+            elif r["log"] and last_line(r["log"]).startswith("yield:"):
+                ph = "yield"
+            else:
+                ph = "idle"
+            rec["r"][r["key"]] = ph
+
+        with LOCK:
+            live_keys = set()
+            for r in found:
+                live_keys.add(r["key"])
+                cur = S["runs"].setdefault(r["key"], {"seen": {}})
+                cur.update(r, alive=True, ended=None, last_seen=t, phase=rec["r"][r["key"]])
+            for k, cur in S["runs"].items():
+                if cur.get("alive") and k not in live_keys:
+                    cur.update(alive=False, ended=t, phase=None)
+            for k in list(S["runs"]):
+                if (S["runs"][k].get("last_seen") or 0) < t - KEEP_S:
+                    del S["runs"][k]
+            run_list = [dict(v) for v in S["runs"].values() if v.get("alive")]
+        for r in run_list:   # first time each ask appeared (stdout is per ask)
+            rows = parse_log(r.get("log"))[0]
+            if not rows:
+                tr, _ = read_json_cached(os.path.join(r["goal_dir"], "transcript.jsonl"))
+                rows = (tr.get("iterations") or []) if isinstance(tr, dict) else []
+            with LOCK:
+                cur = S["runs"][r["key"]]
+                first = not cur.get("baselined")   # asks already there at discovery: time unknown
+                for row in rows:
+                    cur["seen"].setdefault(str(row.get("i")), None if first else round(t))
+                cur["baselined"] = True
+
         with LOCK:
             S["samples"].append(rec)
-            cut = t - KEEP_S
-            while S["samples"] and S["samples"][0]["t"] < cut:
+            while S["samples"] and S["samples"][0]["t"] < t - KEEP_S:
                 S["samples"].pop(0)
+            snap_runs = json.dumps(S["runs"]) if t - last_save >= 15 else None
         try:
-            with log.open("a") as f:
+            with samples_f.open("a") as f:
                 f.write(json.dumps(rec, separators=(",", ":")) + "\n")
+            if snap_runs is not None:
+                last_save = t
+                tmp = runs_f.with_suffix(".tmp")
+                tmp.write_text(snap_runs)
+                tmp.replace(runs_f)
         except OSError:
             pass
         time.sleep(max(0.2, every - (time.time() - t)))
 
 
-def load_log(log):
-    if not log.exists():
-        return
+def load_state(state_dir):
     cut = time.time() - KEEP_S
-    for line in log.read_text().splitlines():
-        try:
-            rec = json.loads(line)
-        except ValueError:
-            continue
-        if rec.get("t", 0) < cut:
-            continue
-        S["samples"].append(rec)
-        for r in rec.get("req", []):
-            S["requests"][r["id"]] = r
+    sf = state_dir / "samples.jsonl"
+    if sf.exists():
+        kept = []
+        with sf.open() as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get("t", 0) >= cut and "r" in rec:
+                    kept.append(rec)
+        S["samples"] = kept
+        if sf.stat().st_size > 64 << 20:   # compact once it grows past 64 MiB
+            tmp = sf.with_suffix(".tmp")
+            tmp.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in kept))
+            tmp.replace(sf)
     if S["samples"]:
         S["started"] = S["samples"][0]["t"]
-
-
-def busy_frac(samples, since):
-    xs = [s for s in samples if s["t"] >= since and s.get("state") != "unreachable"]
-    if not xs:
-        return None
-    return sum(1 for s in xs if s.get("state") not in (None, "idle")) / len(xs)
-
-
-def snapshot(goal_dir):
-    now = time.time()
-    goal = {}
-    gj = goal_dir / "goal.json"
-    if gj.exists():
+    rf = state_dir / "runs.json"
+    if rf.exists():
         try:
-            goal = json.loads(gj.read_text())
+            runs = json.loads(rf.read_text())
         except ValueError:
-            pass
-    rows, tr_mtime = [], None
-    tr = goal_dir / "transcript.jsonl"
-    if tr.exists():
-        tr_mtime = tr.stat().st_mtime
-        try:
-            rows = json.loads(tr.read_text()).get("iterations") or []
-        except ValueError:
-            rows = []
-    best = None
-    bm = goal_dir / "best" / "meta.json"
-    if bm.exists():
-        try:
-            best = json.loads(bm.read_text())
-        except ValueError:
-            pass
-    with LOCK:
-        for r in rows:  # first time this monitor saw each ask (round granularity)
-            S["row_seen"].setdefault(r.get("i"), round(tr_mtime or now))
-        samples = list(S["samples"])
-        reqs = sorted(S["requests"].values(), key=lambda r: r.get("time") or 0)
-        live, err, gpus, started = S["live"], S["engine_err"], S["gpus"], S["started"]
-        seen = dict(S["row_seen"])
-    # per-minute buckets over the last 6 h
-    t0 = max(started, now - 6 * 3600)
-    buckets = {}
+            runs = {}
+        for r in runs.values():
+            if r.get("alive"):   # the sampler re-finds the live ones on its first pass
+                r.update(alive=False, ended=r.get("last_seen"), phase=None)
+        S["runs"] = {k: v for k, v in runs.items() if (v.get("last_seen") or 0) >= cut}
+
+
+# ---------------------------------------------------------------- snapshot
+
+def bucket_size(span):
+    for b in (60, 120, 300, 600, 900, 1800):
+        if span / b <= 240:
+            return b
+    return 3600
+
+
+def run_view(r, samples, engines, now):
+    gdir = pathlib.Path(r["goal_dir"])
+    goal, _ = read_json_cached(str(gdir / "goal.json"))
+    goal = goal if isinstance(goal, dict) else {}
+    tr, tr_mtime = read_json_cached(str(gdir / "transcript.jsonl"))
+    tr = tr if isinstance(tr, dict) else {}
+    best, _ = read_json_cached(str(gdir / "best" / "meta.json"))
+    log_rows, events, last, log_mtime = parse_log(r.get("log"))
+    rows = {row.get("i"): {k: row.get(k) for k in ("i", "branch", "round", "score", "pass",
+                                                     "wall_s", "reuse")}
+            for row in (tr.get("iterations") or [])}
+    for row in log_rows:          # stdout is per ask; the transcript lags a round
+        rows.setdefault(row["i"], row)
+    seen = r.get("seen") or {}
+    rows = [dict(v, seen=seen.get(str(i))) for i, v in sorted(rows.items(), key=lambda kv: kv[0] or 0)]
+    live_branches = [b.get("id") for b in tr["branches"]] if isinstance(tr.get("branches"), list) else None
+
+    budget = goal.get("budget") or {}
+    iters = r.get("iterations") or budget.get("iterations")
+    wall = r.get("wall_s") or budget.get("wall_s")
+    started = r.get("started") or now
+    end = r.get("ended") or now
+    t0 = max(started, now - KEEP_S)
+    bs = bucket_size(max(60.0, end - t0))
+    bk, tot, last15 = {}, {}, {}
     for s in samples:
-        if s["t"] < t0:
+        ph = s["r"].get(r["key"])
+        if ph is None:
             continue
-        b = int(s["t"] // 60) * 60
-        d = buckets.setdefault(b, {"n": 0, "busy": 0, "down": 0, "gpu": {}})
-        if s.get("state") == "unreachable":
-            d["down"] += 1
-        else:
-            d["n"] += 1
-            d["busy"] += s.get("state") not in (None, "idle")
-        for i, u, _p in s.get("gpu", []):
-            d["gpu"].setdefault(i, []).append(u)
-    minutes = [{"t": b,
-                "busy": (d["busy"] / d["n"]) if d["n"] else None,
-                "gpu": {i: sum(v) / len(v) for i, v in d["gpu"].items()}}
-               for b, d in sorted(buckets.items())]
-    recent = [r for r in reqs if (r.get("time") or 0) >= now - 900 and r.get("decode_tok_s")]
-    budget = goal.get("budget", {})
+        tot[ph] = tot.get(ph, 0) + 1
+        if s["t"] >= now - 900:
+            last15[ph] = last15.get(ph, 0) + 1
+        b = int(s["t"] // bs) * bs
+        d = bk.setdefault(b, {"t": b, "n": 0})
+        d["n"] += 1
+        d[ph] = d.get(ph, 0) + 1
+    minutes = [{"t": d["t"], "model": d.get("model", 0) / d["n"], "verifier": d.get("verifier", 0) / d["n"],
+                "yield": d.get("yield", 0) / d["n"]} for _b, d in sorted(bk.items())]
+
+    def frac(c):
+        n = sum(c.values())
+        return {k: c.get(k, 0) / n for k in ("model", "verifier", "yield", "idle")} if n else None
+
+    e = engines.get(r.get("url")) or {}
+    eng_states = [s["e"].get(r["url"]) for s in samples if s["t"] >= now - 900 and r.get("url") in s["e"]]
+    eng_states = [x for x in eng_states if x != "unreachable"]
+    reqs = [q for q in (e.get("requests") or {}).values()
+            if (q.get("time") or 0) >= now - 900 and q.get("decode_tok_s")]
+    gpus = e.get("gpus_local")
+    gpu_src = "process tree" if gpus else None
+    if not gpus and e.get("card") is not None:
+        gpus, gpu_src = [e["card"]], "/metrics card"
+
+    flags = []
+    if r.get("alive"):
+        if not gdir.exists():
+            flags.append(["info", "Goal directory not created yet."])
+        if live_branches == [] and (r.get("branches") or 1) > 1:
+            why = " (each was past context_ceiling)" if any("context_ceiling - dropped" in x for x in events[-6:]) else ""
+            ends = (f" It will only stop on its wall-clock budget, at "
+                    f"{time.strftime('%H:%M', time.localtime(started + wall))}.") if wall else ""
+            flags.append(["critical", f"No live branches: every branch was dropped{why}. persist keeps "
+                                      f"looping without asking the model.{ends}"])
+        if e.get("err") and (now - (e.get("last_ok") or 0)) > 10:
+            flags.append(["critical", f"Engine unreachable: {e['err']}"])
+        walls = [x["wall_s"] for x in rows[-10:] if x.get("wall_s")]
+        thresh = max(600.0, 3 * statistics.median(walls)) if walls else 900.0
+        last_ask = max([x["seen"] for x in rows if x.get("seen")] + [log_mtime or 0, started])
+        if r.get("phase") != "verifier" and now - last_ask > thresh:
+            flags.append(["warning", f"No new ask for {int((now - last_ask) // 60)} min."])
+        f15 = frac(last15)
+        if f15 and sum(last15.values()) >= 60 and f15["idle"] >= 0.5:
+            flags.append(["warning", f"Neither waiting on the model nor running the verifier for "
+                                     f"{f15['idle'] * 100:.0f}% of the last 15 min."])
+        if r.get("phase") == "yield":
+            flags.append(["info", "Yielding: the engine is busy with other work."])
     return {
-        "now": now, "goal": goal_dir.name, "objective": goal.get("objective"),
-        "model": goal.get("model"), "budget_iters": budget.get("iterations"),
-        "budget_wall_s": budget.get("wall_s"), "transcript_mtime": tr_mtime,
-        "monitor_started": started,
-        "rows": [{"i": r.get("i"), "branch": r.get("branch"), "round": r.get("round"),
-                  "score": r.get("score"), "pass": r.get("pass"), "wall_s": r.get("wall_s"),
-                  "reuse": r.get("reuse"), "seen": seen.get(r.get("i"))} for r in rows],
-        "best": best, "live": live, "engine_err": err, "gpus": gpus,
-        "busy_15m": busy_frac(samples, now - 900), "busy_all": busy_frac(samples, 0),
-        "tok_s_15m": (sum(r["decode_tok_s"] for r in recent) / len(recent)) if recent else None,
-        "minutes": minutes,
-        "gpu_names": {g["i"]: g["name"] for g in gpus},
+        "key": r["key"], "name": r.get("name"), "goal_dir": r["goal_dir"], "goal_exists": gdir.exists(),
+        "pid": r.get("pid"), "alive": r.get("alive"), "started": r.get("started"), "ended": r.get("ended"),
+        "url": r.get("url"), "log": r.get("log"), "branches": r.get("branches"), "argv": r.get("argv"),
+        "phase": r.get("phase"), "model": goal.get("model"), "objective": goal.get("objective"),
+        "engine_model": e.get("model"), "engine_state": (e.get("live") or {}).get("state"),
+        "engine_busy_15m": (sum(1 for x in eng_states if x not in ("idle", None)) / len(eng_states))
+        if eng_states else None,
+        "tok_s_15m": (sum(q["decode_tok_s"] for q in reqs) / len(reqs)) if reqs else None,
+        "gpus": gpus, "gpu_src": gpu_src, "budget_iters": iters, "budget_wall_s": wall,
+        "wall_end": (started + wall) if wall and r.get("started") else None, "transcript_mtime": tr_mtime,
+        "live_branches": live_branches, "log_mtime": log_mtime, "rows": rows, "events": events[-10:], "last_line": last,
+        "best": best if isinstance(best, dict) else None, "minutes": minutes, "bucket_s": bs,
+        "frac_15m": frac(last15), "frac_all": frac(tot), "flags": flags,
     }
 
+
+def snapshot():
+    now = time.time()
+    with LOCK:
+        samples = list(S["samples"])
+        runs = [dict(v) for v in S["runs"].values()]
+        engines = {u: dict(e, requests=dict(e.get("requests") or {})) for u, e in S["engines"].items()}
+        gpus = list(S["gpus"])
+        pinned = list(S["pinned"])
+        started = S["started"]
+    known = {r["goal_dir"] for r in runs}
+    for g in pinned:
+        if g not in known:
+            runs.append({"key": "goal:" + g, "name": os.path.basename(g), "goal_dir": g, "alive": None,
+                         "url": None, "seen": {}})
+    views = [run_view(r, samples, engines, now) for r in runs]
+    views.sort(key=lambda v: (v["alive"] is False, -(v["started"] or 0)))
+
+    t0 = max(started, now - 6 * 3600)
+    bs = bucket_size(now - t0)
+    gb = {}
+    for s in samples:
+        if s["t"] < t0 or "g" not in s:
+            continue
+        b = int(s["t"] // bs) * bs
+        for i, u, _p in s["g"]:
+            if u is not None:
+                gb.setdefault(i, {}).setdefault(b, []).append(u)
+    out_gpus = []
+    for g in gpus:
+        tasked = []
+        for u, e in engines.items():
+            eg = e.get("gpus_local") or ([e["card"]] if e.get("card") is not None else [])
+            if g["i"] in eg:
+                names = [v["name"] for v in views if v["alive"] and v["url"] == u]
+                tasked.append({"engine": u, "model": e.get("model"), "runs": names,
+                               "state": "unreachable" if e.get("err") else (e.get("live") or {}).get("state")})
+        out_gpus.append(dict(g, tasked=tasked, minutes=[[b, sum(v) / len(v)] for b, v in
+                                                         sorted(gb.get(g["i"], {}).items())]))
+    return {"now": now, "monitor_started": started, "gpus": out_gpus, "runs": views,
+            "n_alive": sum(1 for v in views if v["alive"])}
+
+
+# ---------------------------------------------------------------- page
 
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>loop monitor</title>
@@ -201,60 +615,56 @@ PAGE = r"""<!DOCTYPE html>
 <style>
 .viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--text-primary:#191919;
  --text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;--series-1:#257de0;--series-2:#f47230;
- --good:#0a7d1f;--critical:#c62828}
+ --good:#0a7d1f;--warning:#a86b00;--critical:#c62828}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
  --surface-0:#111111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2b2b2b;
- --axis:#4a4a4a;--series-1:#338ced;--series-2:#e76624;--good:#3fbf55;--critical:#ef6b6b}}
+ --axis:#4a4a4a;--series-1:#338ced;--series-2:#e76624;--good:#3fbf55;--warning:#fbb315;--critical:#ef6b6b}}
 :root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;
  --text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2b2b2b;--axis:#4a4a4a;--series-1:#338ced;
- --series-2:#e76624;--good:#3fbf55;--critical:#ef6b6b}
+ --series-2:#e76624;--good:#3fbf55;--warning:#fbb315;--critical:#ef6b6b}
 body{margin:0}
 .viz-root{background:var(--surface-0);color:var(--text-primary);font:14px/1.4 system-ui,sans-serif;
  min-height:100vh;padding:20px 24px;box-sizing:border-box}
-h1{font-size:18px;margin:0 0 2px}.sub{color:var(--text-secondary);font-size:13px;margin-bottom:16px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+h1{font-size:18px;margin:0 0 2px}.sub{color:var(--text-secondary);font-size:13px}
+h2.sec{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.gpus{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 12px}
 .tile,.card{background:var(--surface-1);border-radius:10px;padding:14px 16px}
-.tile .k{color:var(--text-secondary);font-size:12px}.tile .v{font-size:26px;font-weight:600;margin-top:2px}
-.tile .n{color:var(--text-secondary);font-size:12px;margin-top:2px}
+.k{color:var(--text-secondary);font-size:12px}.v{font-size:26px;font-weight:600;margin-top:2px}
+.n{color:var(--text-secondary);font-size:12px;margin-top:2px}
+.run{border-top:1px solid var(--grid);padding-top:14px;margin-top:18px}
+.runhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.runhead h3{font-size:17px;margin:0}
+.meta{color:var(--text-secondary);font-size:12px;margin-top:3px;word-break:break-word}
+.pill{font-size:12px;padding:1px 8px;border-radius:9px;border:1px solid var(--axis);color:var(--text-primary)}
+.flag{font-size:13px;margin-top:6px}.flag b{margin-right:4px}
+.flag.critical b{color:var(--critical)}.flag.warning b{color:var(--warning)}.flag.info b{color:var(--text-secondary)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-bottom:12px}
-.card h2{font-size:14px;margin:0 0 2px}.card .d{color:var(--text-secondary);font-size:12px;margin-bottom:6px}
-svg{display:block;width:100%;height:220px;overflow:visible}
+.card h4{font-size:14px;margin:0 0 2px}.card .d{color:var(--text-secondary);font-size:12px;margin-bottom:6px}
+svg{display:block;width:100%;height:200px;overflow:visible}svg.spark{height:64px;margin-top:6px}
 svg text{fill:var(--text-secondary);font-size:11px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin-top:4px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin-top:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
 .tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);
  border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;display:none;z-index:9;
  box-shadow:0 2px 8px rgba(0,0,0,.15)}
 table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:3px 8px;border-bottom:1px solid var(--grid)}th{color:var(--text-secondary);font-weight:500}
-td:first-child,th:first-child{text-align:left}.ok{color:var(--good)}.bad{color:var(--critical)}
-.tablewrap{max-height:320px;overflow:auto}
+td:first-child,th:first-child{text-align:left}.ok{color:var(--good)}.bad{color:var(--text-secondary)}
+.tablewrap{max-height:300px;overflow:auto}
+.ev{font:12px/1.5 ui-monospace,monospace;color:var(--text-secondary);white-space:pre-wrap;max-height:300px;overflow:auto}
+details>summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin:18px 0 6px}
 button{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--axis);border-radius:6px;
  padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.none{color:var(--text-secondary);font-size:13px}
 </style></head>
 <body><div class="viz-root">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
- <div><h1 id="title">loop monitor</h1><div class="sub" id="sub"></div></div>
+ <div><h1>loop monitor</h1><div class="sub" id="sub"></div></div>
  <button id="theme" aria-label="Toggle light/dark">Theme</button>
 </div>
-<div class="tiles" id="tiles"></div>
-<div class="grid2">
- <div class="card"><h2>Engine busy, % of each minute</h2>
-  <div class="d">Share of samples where the engine was not idle. Gaps mean the engine was unreachable.</div>
-  <svg id="c_busy" role="img" aria-label="Engine busy percent per minute"></svg></div>
- <div class="card"><h2>GPU utilization, % (nvidia-smi, 1-min mean)</h2>
-  <div class="d" id="gpu_d">Per GPU.</div>
-  <svg id="c_gpu" role="img" aria-label="GPU utilization per minute"></svg><div class="legend" id="gpu_leg"></div></div>
-</div>
-<div class="grid2">
- <div class="card"><h2>Score per ask</h2>
-  <div class="d">Verifier SCORE for each ask, with the best so far. 1.0 = pass.</div>
-  <svg id="c_score" role="img" aria-label="Score per ask"></svg>
-  <div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>ask score</span>
-   <span><span class="sw" style="background:var(--series-2)"></span>best so far</span></div></div>
- <div class="card"><h2>Asks</h2><div class="d">From transcript.jsonl (updated once per round). Seen = first time the monitor saw the row.</div>
-  <div class="tablewrap"><table id="tbl"></table></div></div>
-</div>
+<h2 class="sec">GPUs</h2><div class="gpus" id="gpus"></div>
+<h2 class="sec">Runs</h2><div id="runs"></div>
+<details id="pastwrap"><summary id="pastsum">Finished runs</summary><div id="past"></div></details>
 <div class="tip" id="tip"></div>
 </div>
 <script>
@@ -262,89 +672,146 @@ const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
 const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
 $('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme||
  (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark';draw(last)};
-const fmtT=t=>new Date(t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const fmtT=t=>t==null?'–':new Date(t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 const pct=x=>x==null?'–':(100*x).toFixed(0)+'%';
 const dur=s=>{if(s==null)return'–';s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:`${m}m`};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 const tip=$('tip');
 function showTip(ev,html){tip.innerHTML=html;tip.style.display='block';
  const x=Math.min(ev.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(ev.clientY+12)+'px'}
 function hideTip(){tip.style.display='none'}
 
-// generic frame: x numeric, y 0..ymax; returns scales
-function frame(svg,xs,ymax,yfmt,xfmt){
- svg.innerHTML='';const W=svg.clientWidth||600,H=220,L=40,R=12,T=8,B=24;
- const x0=Math.min(...xs),x1=Math.max(...xs)+(xs.length<2?1:0);
- const X=v=>L+(W-L-R)*(x1===x0?0.5:(v-x0)/(x1-x0)),Y=v=>T+(H-T-B)*(1-v/ymax);
- for(let k=0;k<=4;k++){const v=ymax*k/4;el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:css('--grid'),'stroke-width':1},svg);
+function frame(svg,xs,ylo,yhi,yfmt,xfmt,o={}){
+ svg.innerHTML='';const W=svg.clientWidth||600,H=svg.clientHeight||200,L=o.L??44,R=12,T=8,B=o.B??22;
+ let x0=Math.min(...xs),x1=Math.max(...xs);if(o.pad){x0-=o.pad;x1+=o.pad}
+ const X=v=>L+(W-L-R)*(x1===x0?0.5:(v-x0)/(x1-x0)),Y=v=>T+(H-T-B)*(1-(v-ylo)/(yhi-ylo));
+ const nt=o.yt??4;for(let k=0;k<=nt;k++){const v=ylo+(yhi-ylo)*k/nt;
+  el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:css('--grid'),'stroke-width':1},svg);
   const t=el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=yfmt(v)}
- const n=Math.min(6,xs.length);for(let k=0;k<n;k++){const v=x0+(x1-x0)*k/Math.max(1,n-1);
-  const t=el('text',{x:X(v),y:H-6,'text-anchor':k===0?'start':k===n-1?'end':'middle'},svg);t.textContent=xfmt(v)}
- el('line',{x1:L,x2:W-R,y1:Y(0),y2:Y(0),stroke:css('--axis'),'stroke-width':1},svg);
+ if(B>10){const n=Math.min(6,xs.length);for(let k=0;k<n;k++){const v=x0+(x1-x0)*k/Math.max(1,n-1);
+  const t=el('text',{x:X(v),y:H-5,'text-anchor':k===0?'start':k===n-1?'end':'middle'},svg);t.textContent=xfmt(v)}}
+ el('line',{x1:L,x2:W-R,y1:Y(ylo),y2:Y(ylo),stroke:css('--axis'),'stroke-width':1},svg);
  return {X,Y,W,H,L,R,T,B}
 }
 function empty(svg,msg){svg.innerHTML='';const t=el('text',{x:12,y:24},svg);t.textContent=msg}
-
-function drawBusy(d){const svg=$('c_busy'),m=d.minutes;
- if(!m.length)return empty(svg,'No samples yet.');
- const f=frame(svg,m.map(r=>r.t),1,v=>(100*v).toFixed(0)+'%',fmtT);
- const bw=Math.max(1,(f.W-f.L-f.R)/Math.max(m.length,1)-2);
- for(const r of m){if(r.busy==null)continue;const x=f.X(r.t)-bw/2,y=f.Y(r.busy),h=f.Y(0)-y;
-  el('rect',{x,y,width:bw,height:Math.max(0,h),rx:Math.min(2,bw/2),fill:css('--series-1')},svg)}
- hover(svg,f,m.map(r=>r.t),i=>`${fmtT(m[i].t)}<br>busy <b>${pct(m[i].busy)}</b>`)}
-
-function drawGpu(d){const svg=$('c_gpu'),m=d.minutes.filter(r=>Object.keys(r.gpu).length);
- const ids=[...new Set(m.flatMap(r=>Object.keys(r.gpu)))].sort().slice(0,2);
- const cols=['--series-1','--series-2'];
- $('gpu_leg').innerHTML=ids.map((g,k)=>`<span><span class="sw" style="background:var(${cols[k]})"></span>GPU ${g} ${d.gpu_names[g]||''}</span>`).join('');
- if(!m.length)return empty(svg,'No nvidia-smi samples yet.');
- const f=frame(svg,m.map(r=>r.t),100,v=>v.toFixed(0)+'%',fmtT);
- ids.forEach((g,k)=>{const pts=m.filter(r=>r.gpu[g]!=null).map(r=>`${f.X(r.t)},${f.Y(r.gpu[g])}`);
-  if(pts.length)el('polyline',{points:pts.join(' '),fill:'none',stroke:css(cols[k]),'stroke-width':2,'stroke-linejoin':'round'},svg)});
- hover(svg,f,m.map(r=>r.t),i=>`${fmtT(m[i].t)}`+ids.map(g=>`<br>GPU ${g}: <b>${m[i].gpu[g]==null?'–':m[i].gpu[g].toFixed(0)+'%'}</b>`).join(''))}
-
-function drawScore(d){const svg=$('c_score'),rows=d.rows.filter(r=>r.score!=null);
- if(!rows.length)return empty(svg,'No asks yet.');
- const ymax=Math.max(1,...rows.map(r=>r.score));
- const f=frame(svg,rows.map(r=>r.i),ymax,v=>v.toFixed(2),v=>'ask '+Math.round(v));
- el('line',{x1:f.L,x2:f.W-f.R,y1:f.Y(1),y2:f.Y(1),stroke:css('--axis'),'stroke-dasharray':'4 3'},svg);
- const pl=el('text',{x:f.W-f.R,y:f.Y(1)-4,'text-anchor':'end'},svg);pl.textContent='pass';
- let b=-Infinity;const best=rows.map(r=>(b=Math.max(b,r.score)));
- el('polyline',{points:rows.map((r,k)=>`${f.X(r.i)},${f.Y(best[k])}`).join(' '),fill:'none',
-  stroke:css('--series-2'),'stroke-width':2,'stroke-linejoin':'round'},svg);
- for(const r of rows)el('circle',{cx:f.X(r.i),cy:f.Y(r.score),r:4,fill:css('--series-1'),
-  stroke:css('--surface-1'),'stroke-width':2},svg);
- hover(svg,f,rows.map(r=>r.i),k=>{const r=rows[k];return `ask ${r.i} · ${r.branch||''} round ${r.round??'–'}<br>score <b>${r.score}</b>${r.pass?' (pass)':''}<br>best so far ${best[k]}<br>wall ${r.wall_s}s`})}
-
 function hover(svg,f,xs,html){const g=el('line',{y1:f.T,y2:f.H-f.B,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
  svg.onmousemove=ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;let k=0,bd=1e9;
   xs.forEach((v,i)=>{const dd=Math.abs(f.X(v)-px);if(dd<bd){bd=dd;k=i}});
   g.setAttribute('x1',f.X(xs[k]));g.setAttribute('x2',f.X(xs[k]));g.setAttribute('visibility','visible');showTip(ev,html(k))};
  svg.onmouseleave=()=>{g.setAttribute('visibility','hidden');hideTip()}}
 
-function tiles(d){const live=d.live||{},rows=d.rows,best=d.best;
- const used=rows.length,bi=d.budget_iters,state=d.engine_err?'unreachable':(live.state||'–');
- const bestScore=rows.reduce((a,r)=>r.score!=null&&r.score>a?r.score:a,-Infinity);
- const passes=rows.filter(r=>r.pass).length,wall=rows.reduce((a,r)=>a+(r.wall_s||0),0);
+// ---- GPUs
+function drawGpus(d){
+ $('gpus').innerHTML=d.gpus.length?d.gpus.map(g=>{
+  const t=g.tasked.length?g.tasked.map(x=>`${esc(x.model||'engine')} at ${esc(x.engine.replace(/^https?:\/\//,''))} · ${esc(x.state||'–')}`+
+   (x.runs.length?` · run${x.runs.length>1?'s':''} ${x.runs.map(esc).join(', ')}`:' · no live run')).join('<br>'):'Not tasked by any engine a run uses.';
+  return `<div class="card"><div class="k">GPU ${g.i} · ${esc(g.name)}</div>
+   <div class="v">${g.util==null?'–':g.util.toFixed(0)+'%'}</div>
+   <div class="n">${g.power==null?'':g.power.toFixed(0)+' W · '}${g.mem_used==null?'':(g.mem_used/1024).toFixed(1)+' / '+(g.mem_total/1024).toFixed(0)+' GiB'}</div>
+   <div class="n" style="margin-top:6px;color:var(--text-primary)">${t}</div>
+   <svg class="spark" id="gs_${g.i}" role="img" aria-label="GPU ${g.i} utilization"></svg></div>`}).join('')
+  :'<div class="none">nvidia-smi returned nothing.</div>';
+ for(const g of d.gpus){const svg=$('gs_'+g.i),m=g.minutes;if(!m.length){empty(svg,'No samples yet.');continue}
+  const f=frame(svg,m.map(r=>r[0]),0,100,v=>v.toFixed(0)+'%',fmtT,{yt:2,B:4,L:34});
+  el('polyline',{points:m.map(r=>`${f.X(r[0])},${f.Y(r[1])}`).join(' '),fill:'none',stroke:css('--series-1'),
+   'stroke-width':2,'stroke-linejoin':'round'},svg);
+  hover(svg,f,m.map(r=>r[0]),k=>`${fmtT(m[k][0])}<br>util <b>${m[k][1].toFixed(0)}%</b>`)}}
+
+// ---- runs
+const PH={model:'waiting on the model',verifier:'running the verifier',yield:'yielding to other engine work',idle:'neither (persist overhead or stuck)'};
+function skeleton(k){const s=document.createElement('div');s.className='run';s.id='run_'+k;s.innerHTML=`
+ <div class="runhead"><h3 id="${k}_name"></h3><span class="pill" id="${k}_pill"></span></div>
+ <div class="meta" id="${k}_meta"></div><div id="${k}_flags"></div>
+ <div class="tiles" id="${k}_tiles"></div>
+ <div class="grid2">
+  <div class="card"><h4>Where the time went</h4><div class="d" id="${k}_td"></div>
+   <svg id="${k}_time" role="img" aria-label="Time split per bucket"></svg>
+   <div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>waiting on the model</span>
+    <span><span class="sw" style="background:var(--series-2)"></span>running the verifier</span>
+    <span>empty = neither</span></div></div>
+  <div class="card"><h4>Score per ask</h4><div class="d">Verifier SCORE (1.0 = pass) and best so far. Asks scoring 0 or nothing sit on the bottom line.</div>
+   <svg id="${k}_score" role="img" aria-label="Score per ask"></svg>
+   <div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>ask score</span>
+    <span><span class="sw" style="background:var(--series-2)"></span>best so far</span>
+    <span><span class="sw" style="border:1.5px solid var(--text-secondary);background:none;border-radius:50%"></span>0 or no score</span></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h4>Asks</h4><div class="d">From the run's stdout (per ask) and transcript.jsonl (per round). Seen = when the monitor first saw it.</div>
+   <div class="tablewrap"><table id="${k}_tbl"></table></div></div>
+  <div class="card"><h4>Recent events</h4><div class="d" id="${k}_logp"></div><div class="ev" id="${k}_ev"></div></div>
+ </div>`;return s}
+
+function drawTime(k,r){const svg=$(k+'_time'),m=r.minutes;
+ $(k+'_td').textContent=`Share of each ${r.bucket_s>=3600?r.bucket_s/3600+' h':r.bucket_s/60+' min'} bucket, sampled every 2 s. The gap above the bars is time doing neither.`;
+ if(!m.length)return empty(svg,'No samples for this run yet.');
+ const f=frame(svg,m.map(x=>x.t),0,1,v=>(100*v).toFixed(0)+'%',fmtT,{pad:r.bucket_s/2});
+ const bw=Math.min(24,Math.max(1,(f.X(m[0].t+r.bucket_s)-f.X(m[0].t))-2));
+ for(const x of m){const xl=f.X(x.t)-bw/2;let base=0;
+  for(const [key,col] of [['model','--series-1'],['verifier','--series-2']]){const v=x[key];if(!v)continue;
+   const y=f.Y(base+v),h=f.Y(base)-y-(base>0?2:0);if(h>0.5)el('rect',{x:xl,y,width:bw,height:h,rx:Math.min(2,bw/2),fill:css(col)},svg);base+=v}}
+ hover(svg,f,m.map(x=>x.t),i=>{const x=m[i];return `${fmtT(x.t)}<br>model <b>${pct(x.model)}</b><br>verifier <b>${pct(x.verifier)}</b>`+
+  (x.yield?`<br>yield ${pct(x.yield)}`:'')+`<br>neither ${pct(Math.max(0,1-x.model-x.verifier-x.yield))}`})}
+
+function drawScore(k,r){const svg=$(k+'_score'),rows=r.rows;
+ if(!rows.length)return empty(svg,'No asks yet.');
+ const pos=rows.filter(x=>x.score>0).map(x=>x.score),hi=Math.max(1,...pos);
+ const lo0=pos.length?Math.min(...pos):0,lo=pos.length?Math.max(0,lo0-0.1*Math.max(hi-lo0,0.01)):0;
+ const f=frame(svg,rows.map(x=>x.i),lo,hi,v=>v.toFixed(hi-lo<0.05?3:2),v=>'ask '+Math.round(v),{pad:0.5});
+ el('line',{x1:f.L,x2:f.W-f.R,y1:f.Y(1),y2:f.Y(1),stroke:css('--axis'),'stroke-dasharray':'4 3'},svg);
+ const pl=el('text',{x:f.W-f.R,y:f.Y(1)-4,'text-anchor':'end'},svg);pl.textContent='pass';
+ let b=-Infinity;const best=rows.map(x=>(b=Math.max(b,x.score??-Infinity)));
+ const bp=rows.map((x,j)=>isFinite(best[j])&&best[j]>=lo&&best[j]>0?`${f.X(x.i)},${f.Y(best[j])}`:null).filter(Boolean);
+ if(bp.length)el('polyline',{points:bp.join(' '),fill:'none',stroke:css('--series-2'),'stroke-width':2,'stroke-linejoin':'round'},svg);
+ for(const x of rows){if(x.score>0&&x.score>=lo)el('circle',{cx:f.X(x.i),cy:f.Y(x.score),r:4,fill:css('--series-1'),stroke:css('--surface-1'),'stroke-width':2},svg);
+  else el('circle',{cx:f.X(x.i),cy:f.Y(lo),r:3.5,fill:css('--surface-1'),stroke:css('--text-secondary'),'stroke-width':1.5},svg)}
+ hover(svg,f,rows.map(x=>x.i),j=>{const x=rows[j];return `ask ${x.i}${x.branch?' · '+x.branch:''}${x.round!=null?' · round '+x.round:''}<br>score <b>${x.score??'none'}</b>${x.pass?' (pass)':''}`+
+  `<br>best so far ${isFinite(best[j])?best[j]:'–'}<br>wall ${x.wall_s??'–'} s`})}
+
+function updRun(k,r,now){
+ $(k+'_name').textContent=r.name;
+ const st=r.alive?(PH[r.phase]||'starting'):r.alive===false?'exited '+fmtT(r.ended):'no process';
+ $(k+'_pill').textContent=r.alive?'● live · '+st:st;
+ const g=r.gpus&&r.gpus.length?`GPU ${r.gpus.join('+')}`:'GPU unknown';
+ $(k+'_meta').innerHTML=[r.model||r.engine_model, r.url?`engine ${r.url} (${r.engine_model||'?'}, ${g}${r.gpu_src?' via '+r.gpu_src:''})`:null,
+  r.pid?`pid ${r.pid}, started ${fmtT(r.started)}`:null, r.branches>1?`${r.branches} branches`+(r.live_branches?` (live: ${r.live_branches.join(' ')||'none'})`:''):null,
+  r.wall_end?`wall budget ends ${fmtT(r.wall_end)}`:null].filter(Boolean).map(esc).join(' · ')+
+  (r.objective?`<br>${esc(r.objective)}`:'')+`<br>${esc(r.goal_dir)}${r.goal_exists?'':' (not created yet)'}`;
+ $(k+'_flags').innerHTML=r.flags.map(([lv,t])=>`<div class="flag ${lv}"><b>${lv==='critical'?'✖ Problem:':lv==='warning'?'▲ Warning:':'ℹ'}</b>${esc(t)}</div>`).join('');
+ const rows=r.rows,used=rows.length,f15=r.frac_15m,fa=r.frac_all;
+ const sc=rows.filter(x=>x.score!=null).map(x=>x.score),bs=sc.length?Math.max(...sc):null,np=rows.filter(x=>x.pass).length;
+ const seenT=rows.map(x=>x.seen).filter(Boolean),lastAsk=seenT.length?Math.max(...seenT):null;
  const T=[
-  ['Engine busy, last 15 min',pct(d.busy_15m),`now: ${state}${live.phase?' · '+live.phase:''}`],
-  ['Engine busy, whole monitor window',pct(d.busy_all),`since ${fmtT(d.monitor_started)} (${dur(d.now-d.monitor_started)})`],
-  ['Asks used',bi?`${used} / ${bi}`:`${used}`,`ask time logged ${dur(wall)}`],
-  ['Best score',isFinite(bestScore)?bestScore.toFixed(4):'–',`${passes} passing ask${passes===1?'':'s'}${best&&best.i?` · best file: ask ${best.i}`:''}`],
-  ['Decode speed, last 15 min',d.tok_s_15m==null?'–':d.tok_s_15m.toFixed(0)+' tok/s','mean over completed requests'],
- ];
- $('tiles').innerHTML=T.map(([k,v,n])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('')}
+  ['Useful time, last 15 min',f15?pct(f15.model+f15.verifier):'–',f15?`model ${pct(f15.model)} · verifier ${pct(f15.verifier)}`:'no samples in the last 15 min'],
+  ['Useful time, whole run',fa?pct(fa.model+fa.verifier):'–',fa?`model ${pct(fa.model)} · verifier ${pct(fa.verifier)} (monitored part)`:''],
+  ['Engine busy, last 15 min',pct(r.engine_busy_15m),`all clients · now ${esc(r.engine_state||'–')}${r.tok_s_15m?` · ${r.tok_s_15m.toFixed(0)} tok/s`:''}`],
+  ['Asks',r.budget_iters?`${used} / ${r.budget_iters}`:`${used}`,lastAsk?`last new ask ${dur(now-lastAsk)} ago`:r.log_mtime?`log last written ${dur(now-r.log_mtime)} ago`:'last ask time unknown'],
+  ['Best score',bs==null?'–':bs.toFixed(4),`${np} passing ask${np===1?'':'s'}${r.best&&r.best.i?` · best file: ask ${r.best.i}`:''}`]];
+ $(k+'_tiles').innerHTML=T.map(([a,b,c])=>`<div class="tile"><div class="k">${a}</div><div class="v">${b}</div><div class="n">${c}</div></div>`).join('');
+ drawTime(k,r);drawScore(k,r);
+ $(k+'_tbl').innerHTML='<tr><th>ask</th><th>branch</th><th>round</th><th>score</th><th>result</th><th>wall s</th><th>reuse</th><th>seen</th></tr>'+
+  [...rows].reverse().map(x=>`<tr><td>${x.i}</td><td>${x.branch||''}</td><td>${x.round??''}</td><td>${x.score??'–'}</td>`+
+  `<td class="${x.pass?'ok':'bad'}">${x.pass?'✓ pass':'✗ fail'}</td><td>${x.wall_s??''}</td><td>${x.reuse??''}</td><td>${x.seen?fmtT(x.seen):''}</td></tr>`).join('');
+ $(k+'_logp').textContent=r.log?`stdout: ${r.log}`:'stdout is not a file; asks come from transcript.jsonl only.';
+ $(k+'_ev').textContent=r.events.length?r.events.join('\n'):'(none)'}
 
-function table(d){const rows=[...d.rows].reverse();
- $('tbl').innerHTML='<tr><th>ask</th><th>branch</th><th>round</th><th>score</th><th>result</th><th>wall s</th><th>reuse</th><th>seen</th></tr>'+
-  rows.map(r=>`<tr><td>${r.i}</td><td>${r.branch||''}</td><td>${r.round??''}</td><td>${r.score??'–'}</td>`+
-  `<td class="${r.pass?'ok':'bad'}">${r.pass?'✓ pass':'✗ fail'}</td><td>${r.wall_s??''}</td><td>${r.reuse??''}</td><td>${r.seen?fmtT(r.seen):''}</td></tr>`).join('')}
-
-let last=null;
+let last=null;const keys={};let nk=0;
 function draw(d){if(!d)return;last=d;
- $('title').textContent=`loop monitor · ${d.goal}`;
- $('sub').textContent=`${d.model||''}${d.objective?' · '+d.objective:''}${d.transcript_mtime?' · transcript updated '+fmtT(d.transcript_mtime):' · no transcript yet'}${d.engine_err?' · engine unreachable: '+d.engine_err:''}`;
- tiles(d);drawBusy(d);drawGpu(d);drawScore(d);table(d)}
+ $('sub').textContent=`${d.n_alive} live run${d.n_alive===1?'':'s'} · finds persist.py processes every 2 s · monitoring since ${fmtT(d.monitor_started)} · updated ${fmtT(d.now)}`;
+ drawGpus(d);
+ const live=d.runs.filter(r=>r.alive!==false),past=d.runs.filter(r=>r.alive===false);
+ const want=new Set(d.runs.map(r=>r.key));
+ for(const [rk,k] of Object.entries(keys))if(!want.has(rk)){$('run_'+k)?.remove();delete keys[rk]}
+ for(const r of d.runs){const k=keys[r.key]||(keys[r.key]='r'+(nk++));let s=$('run_'+k);
+  const parent=r.alive===false?$('past'):$('runs');if(!s)s=skeleton(k);
+  if(s.parentNode!==parent)parent.appendChild(s);
+  if(r.alive===false&&!$('pastwrap').open)continue;updRun(k,r,d.now)}
+ let none=$('runs').querySelector('.none');
+ if(!live.length&&!none){none=document.createElement('div');none.className='none';
+  none.textContent='No persist.py process running. Start one and it appears here within 2 s.';$('runs').prepend(none)}
+ if(live.length&&none)none.remove();
+ $('pastwrap').style.display=past.length?'':'none';$('pastsum').textContent=`Finished runs (${past.length})`}
+$('pastwrap').addEventListener('toggle',()=>draw(last));
 async function tick(){try{const r=await fetch('api');draw(await r.json())}catch(e){$('sub').textContent='monitor unreachable: '+e}}
 tick();setInterval(tick,5000);addEventListener('resize',()=>draw(last));
 </script></body></html>"""
@@ -352,26 +819,30 @@ tick();setInterval(tick,5000);addEventListener('resize',()=>draw(last));
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--goal", required=True, help="goal directory (holds goal.json, transcript.jsonl)")
-    ap.add_argument("--engine", default="http://100.78.20.80:8105")
+    ap.add_argument("--goal", action="append", default=[],
+                    help="also show this goal dir when no persist process runs it (repeatable)")
+    ap.add_argument("--engine", action="append", default=[],
+                    help="also sample this engine even with no run on it (repeatable)")
     ap.add_argument("--port", type=int, default=8791)
     ap.add_argument("--host", default="127.0.0.1", help="bind address (0.0.0.0 to view over the network)")
-    ap.add_argument("--every", type=float, default=2.0, help="engine sample period, seconds")
-    ap.add_argument("--log", help="sample log (JSONL); default ~/.cache/loop-monitor/<goal>.jsonl")
+    ap.add_argument("--every", type=float, default=2.0, help="sample period, seconds")
+    ap.add_argument("--state-dir", default="~/.cache/loop-monitor",
+                    help="samples.jsonl + runs.json live here")
     a = ap.parse_args()
-    goal_dir = pathlib.Path(a.goal).resolve()
-    log = pathlib.Path(a.log).expanduser() if a.log else \
-        pathlib.Path.home() / ".cache" / "loop-monitor" / f"{goal_dir.name}.jsonl"
-    log.parent.mkdir(parents=True, exist_ok=True)
-    load_log(log)
-    threading.Thread(target=sampler, args=(a.engine, a.every, log), daemon=True).start()
+    state_dir = pathlib.Path(a.state_dir).expanduser()
+    state_dir.mkdir(parents=True, exist_ok=True)
+    load_state(state_dir)
+    S["pinned"] = [os.path.normpath(str(pathlib.Path(g).resolve().parent if g.endswith(".json")
+                                        else pathlib.Path(g).resolve())) for g in a.goal]
+    threading.Thread(target=sampler, args=([e.rstrip("/") for e in a.engine], a.every, state_dir),
+                     daemon=True).start()
 
     class H(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path.rstrip("/") in ("", "/index.html"):
                 body, ctype = PAGE.encode("utf-8"), "text/html; charset=utf-8"
             elif self.path.startswith("/api"):
-                body, ctype = json.dumps(snapshot(goal_dir)).encode("utf-8"), "application/json"
+                body, ctype = json.dumps(snapshot()).encode("utf-8"), "application/json"
             else:
                 self.send_error(404)
                 return
@@ -385,7 +856,7 @@ def main():
         def log_message(self, *args):
             pass
 
-    print(f"loop monitor: http://{a.host}:{a.port}/  goal={goal_dir}  engine={a.engine}  log={log}")
+    print(f"loop monitor: http://{a.host}:{a.port}/  state={state_dir}")
     ThreadingHTTPServer((a.host, a.port), H).serve_forever()
 
 

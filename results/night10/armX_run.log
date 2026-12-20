@@ -1,0 +1,69 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/sdssq-10x/goal.json --url http://127.0.0.1:8096 --branches 3
+goal: P2 goal 10 arm X (cross-model, program model): Qwen4exp-node0 given the SAME warm seed + champion as
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/sdssq-10x/checks/verify.py  branches 3
+   1 fail score None reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 41.3s [b0]
+   2 fail score 0.0 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 285.1s [b1]
+   3 fail score 0.0 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 268.7s [b2]
+   4 fail score 0.0 reuse 0.4183 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 270.8s [b0]
+   5 fail score 0.9814 reuse 0.4194 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 115.9s [b1]
+   6 fail score 0.989 reuse 0.4659 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 158.6s [b2]
+   7 fail score 0.9814 reuse 0.9924 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 110.0s [b0]
+   8 fail score 0.9814 reuse 0.9568 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 112.8s [b1]
+   9 fail score 0.0 reuse 0.9564 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 278.1s [b2]
+branch: retired b1, forked b2 -> b3
+  10 fail score 0.0 reuse 0.9683 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 263.1s [b0]
+  11 fail score 0.989 reuse 0.9939 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 156.2s [b2]
+  12 fail score 0.9893 reuse 0.9995 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 153.6s [b3]
+branch: retired b0, forked b3 -> b4
+  13 fail score 0.0 reuse 0.8044 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 80.2s [b2]
+  14 fail score 0.9893 reuse 0.7971 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 154.7s [b3]
+  15 fail score 0.989 reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 152.9s [b4]
+branch: retired b2, forked b4 -> b5
+  16 fail score 0.9893 reuse 0.8291 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 153.6s [b3]
+  17 fail score 0.989 reuse 0.8348 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 156.0s [b4]
+  18 fail score 0.989 reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 152.7s [b5]
+reseed(fresh): retired b4, seeded b6 from the seed prompt (best score stuck 2 rounds)
+  19 fail score 0.9893 reuse 0.9799 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 153.6s [b3]
+  20 fail score 0.989 reuse 0.9819 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 152.0s [b5]
+  21 fail score 0.0 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 275.6s [b6]
+  22 fail score 0.9893 reuse 0.9824 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 153.6s [b3]
+  23 fail score 0.989 reuse 0.9822 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 152.0s [b5]
+  24 fail score None reuse 0.4302 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 37.0s [b6]
+reseed(elite): retired b3, seeded b7 from the archived best (score 0.9893) (best score stuck 4 rounds)
+branch b5: ~32071 tokens past context_ceiling - dropped
+  25 fail score 0.0 reuse 0.9969 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 264.2s [b6]
+  26 fail score None reuse 0.4675 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 39.1s [b7]
+  27 fail score 0.0 reuse 0.9946 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 267.7s [b6]
+  28 fail score 0.0 reuse 0.9968 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 263.8s [b7]
+  29 fail score None reuse 0.9995 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 25.3s [b8]
+reseed(fresh): retired b6, seeded b9 from the seed prompt (best score stuck 6 rounds)
+  30 fail score 0.9893 reuse 0.9943 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 167.4s [b7]
+  31 fail score None reuse 0.9982 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 20.0s [b8]
+  32 fail score 0.8612 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 32.3s [b9]
+branch: retired b8, forked b7 -> b10
+plateau held: fresh arm(s) b7 b9 still under the ticket floor (4 asks)
+  33 fail score 0.0 reuse 0.9759 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 273.7s [b7]
+  34 fail score 0.9775 reuse 0.5795 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 194.1s [b9]
+  35 fail score 0.0 reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 272.3s [b10]
+reseed(elite): retired b7, seeded b11 from the archived best (score 0.9893) (best score stuck 8 rounds)
+plateau held: fresh arm(s) b9 b11 still under the ticket floor (4 asks)
+  36 fail score 0.0 reuse 0.9495 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 265.6s [b9]
+  37 fail score 0.9893 reuse 0.9963 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 169.2s [b10]
+  38 fail score None reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 35.6s [b11]
+plateau held: fresh arm(s) b9 b11 still under the ticket floor (4 asks)
+  39 fail score 0.0 reuse 0.9931 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 261.9s [b9]
+  40 fail score 0.9893 reuse 0.9832 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 151.2s [b10]
+  41 fail score 0.9896 reuse 0.9969 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 143.8s [b11]
+branch: retired b9, forked b11 -> b12
+branch b10: ~31448 tokens past context_ceiling - dropped
+  42 fail score 0.992 reuse 0.9699 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 268.2s [b11]
+  43 fail score None reuse 0.9995 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 32.0s [b12]
+branch: retired b12, forked b13 -> b14
+  44 fail score 0.992 reuse 0.7598 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 259.2s [b11]
+  45 fail score None reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 31.1s [b13]
+  46 fail score 0.992 reuse 0.9996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 254.9s [b14]
+  47 fail score 0.992 reuse 0.8319 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 260.6s [b11]
+  48 fail score 0.0 reuse 0.815 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 271.0s [b13]
+  49 fail score 0.992 reuse 0.8401 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 261.5s [b14]
+stop: budget - iterations 49
+box totals over the run: prompt 4886155 reused 4814978 reuse 0.9854
