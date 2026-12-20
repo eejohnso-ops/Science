@@ -1685,6 +1685,21 @@ What the night PROVED for the program:
 Archived: results/night10/ (armW/armX run.log + transcript + champion
 rank.py + best meta; feedback for both bests in goals/*/best/).
 
+Correction 18 (same day, found by scripts/loop_monitor.py audit): the
+Night-10 closeout killed W with `kill 3222868 3222864` - 3222868 was
+the `stdbuf` wrapper, and persist itself (pid 3222871, its child)
+survived. It ran until 16:55 UTC (59 min of accumulated CPU) but was
+structurally inert: with an empty branch list it made no asks and
+appended no SCORE rows - its loop only emitted "yield: engine reading
+a prompt" lines (98 of them, all AFTER the archive, so
+results/night10/armW_run.log remains the complete scored record). The
+"zombie wait" claim stands in substance (no stop line until wall or
+manual kill); "0% CPU" was wrong - the yield-poller burned CPU while
+the sweep kept the engine busy. The kill-reason/branch-guard fixes in
+pin-sweep-a92fd61 close the underlying defect; the launch-discipline
+lesson (kill the real persist pid, verify with kill -0 on the process
+`ps --ppid` names, not the stdbuf wrapper) is recorded here.
+
 ### Goal 11 pre-registration (2026-12-20, before any scored ask): the disclosure rung
 
 Night-0 protocol honored: "mechanism chosen after night 2 from what

@@ -51,7 +51,8 @@ PERSIST_DEFAULT_URL = "http://127.0.0.1:8096"   # persist.py's own --url default
 KEEP_S = 48 * 3600
 CLK = os.sysconf("SC_CLK_TCK")
 VALUE_OPTS = {"--goal", "--url", "--iterations", "--wall-s", "--max-tokens", "--min-iterations",
-              "--hold-file", "--branches", "--yield-poll-s", "--engine-log", "--workspace"}
+              "--hold-file", "--branches", "--yield-poll-s", "--engine-log", "--workspace",
+              "--grade-parallel"}
 ROW_RE = re.compile(r"^\s*(\d+) (PASS|fail) score (\S+) reuse (\S+) cache .*? in ([\d.]+)s"
                     r"(?: \[(b\d+)\])?\s*$")
 

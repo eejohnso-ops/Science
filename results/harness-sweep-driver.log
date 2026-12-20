@@ -9,3 +9,57 @@
 == cell p1_b4_gp1_n19
 {"label": "p1_b4_gp1_n19", "engine_parallel": 1, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.29, 0.17, 0.1, 0.08], "latency_after_s": [0.51, 0.16, 0.19, 0.17]}
 == cell p1_b4_gp1_n0
+{"label": "p1_b4_gp1_n0", "engine_parallel": 1, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.54, 0.28, 0.21, 0.14], "latency_after_s": [0.32, 0.06, 0.06, 0.07]}
+== cell p1_b4_gp3_n19
+{"label": "p1_b4_gp3_n19", "engine_parallel": 1, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [0.29, 0.13, 0.1, 0.08], "latency_after_s": [0.22, 0.07, 0.07, 0.07]}
+== cell p1_b4_gp3_n0
+{"label": "p1_b4_gp3_n0", "engine_parallel": 1, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [0.29, 0.14, 0.09, 0.07], "latency_after_s": [0.23, 0.06, 0.09, 0.09]}
+== cell p1_b6_gp1_n19
+{"label": "p1_b6_gp1_n19", "engine_parallel": 1, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.29, 0.14, 0.09, 0.08], "latency_after_s": [0.18, 0.07, 0.06, 0.07]}
+== cell p1_b6_gp1_n0
+{"label": "p1_b6_gp1_n0", "engine_parallel": 1, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.29, 0.14, 0.09, 0.08], "latency_after_s": [0.18, 0.07, 0.06, 0.07]}
+== cell p1_b6_gp3_n19
+{"label": "p1_b6_gp3_n19", "engine_parallel": 1, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.29, 0.15, 0.09, 0.08], "latency_after_s": [0.17, 0.07, 0.06, 0.06]}
+== cell p1_b6_gp3_n0
+{"label": "p1_b6_gp3_n0", "engine_parallel": 1, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.29, 0.14, 0.09, 0.08], "latency_after_s": [0.17, 0.07, 0.06, 0.07]}
+== cell p2_b3_gp1_n19
+{"label": "p2_b3_gp1_n19", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.82, 0.2, 0.14, 0.1], "latency_after_s": [0.3, 0.08, 0.07, 0.07]}
+== cell p2_b3_gp1_n0
+{"label": "p2_b3_gp1_n0", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.81, 0.2, 0.14, 0.1], "latency_after_s": [0.31, 0.08, 0.07, 0.06]}
+== cell p2_b3_gp3_n19
+{"label": "p2_b3_gp3_n19", "engine_parallel": 2, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.81, 0.19, 0.14, 0.1], "latency_after_s": [0.97, 0.08, 0.07, 0.08]}
+== cell p2_b3_gp3_n0
+{"label": "p2_b3_gp3_n0", "engine_parallel": 2, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.83, 0.19, 0.14, 0.1], "latency_after_s": [0.96, 0.08, 0.08, 0.07]}
+== cell p2_b4_gp1_n19
+{"label": "p2_b4_gp1_n19", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.81, 0.19, 0.14, 0.1], "latency_after_s": [0.24, 0.08, 0.08, 0.09]}
+== cell p2_b4_gp1_n0
+{"label": "p2_b4_gp1_n0", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.81, 0.19, 0.13, 0.1], "latency_after_s": [0.24, 0.08, 0.07, 0.08]}
+== cell p2_b4_gp3_n19
+{"label": "p2_b4_gp3_n19", "engine_parallel": 2, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.6, "latency_before_s": [0.82, 0.2, 0.14, 0.1], "latency_after_s": [0.24, 0.08, 0.07, 0.06]}
+== cell p2_b4_gp3_n0
+{"label": "p2_b4_gp3_n0", "engine_parallel": 2, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [0.82, 0.19, 0.13, 0.09], "latency_after_s": [0.23, 0.07, 0.07, 0.06]}
+== cell p2_b6_gp1_n19
+{"label": "p2_b6_gp1_n19", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.81, 0.19, 0.14, 0.1], "latency_after_s": [0.2, 0.08, 0.11, 0.08]}
+== cell p2_b6_gp1_n0
+{"label": "p2_b6_gp1_n0", "engine_parallel": 2, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.81, 0.22, 0.14, 0.1], "latency_after_s": [0.19, 0.07, 0.09, 0.1]}
+== cell p2_b6_gp3_n19
+{"label": "p2_b6_gp3_n19", "engine_parallel": 2, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.81, 0.22, 0.14, 0.1], "latency_after_s": [0.58, 0.08, 0.08, 0.06]}
+== cell p2_b6_gp3_n0
+{"label": "p2_b6_gp3_n0", "engine_parallel": 2, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.82, 0.2, 0.14, 0.1], "latency_after_s": [0.6, 0.08, 0.08, 0.07]}
+== cell p3_b3_gp1_n19
+{"label": "p3_b3_gp1_n19", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.84, 0.2, 0.14, 0.1], "latency_after_s": [0.3, 0.09, 0.08, 0.07]}
+== cell p3_b3_gp1_n0
+{"label": "p3_b3_gp1_n0", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.83, 0.2, 0.14, 0.11], "latency_after_s": [0.3, 0.08, 0.08, 0.07]}
+== cell p3_b3_gp3_n19
+{"label": "p3_b3_gp3_n19", "engine_parallel": 3, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.3, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [1.12, 0.12, 0.08, 0.08]}
+== cell p3_b3_gp3_n0
+{"label": "p3_b3_gp3_n0", "engine_parallel": 3, "asks": 12, "seconds": 30.0, "asks_per_hour": 1439.2, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [1.2, 0.08, 0.08, 0.06]}
+== cell p3_b4_gp1_n19
+{"label": "p3_b4_gp1_n19", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [0.25, 0.07, 0.08, 0.08]}
+== cell p3_b4_gp1_n0
+{"label": "p3_b4_gp1_n0", "engine_parallel": 3, "asks": 12, "seconds": 90.0, "asks_per_hour": 479.9, "latency_before_s": [0.84, 0.19, 0.14, 0.1], "latency_after_s": [0.25, 0.07, 0.07, 0.08]}
+== cell p3_b4_gp3_n19
+{"label": "p3_b4_gp3_n19", "engine_parallel": 3, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [1.5, 0.36, 0.26, 0.21], "latency_after_s": [1.47, 0.18, 0.18, 0.18]}
+== cell p3_b4_gp3_n0
+{"label": "p3_b4_gp3_n0", "engine_parallel": 3, "asks": 12, "seconds": 45.0, "asks_per_hour": 959.7, "latency_before_s": [0.83, 0.2, 0.14, 0.1], "latency_after_s": [1.6, 0.12, 0.08, 0.07]}
+== cell p3_b6_gp1_n19
