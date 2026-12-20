@@ -35,11 +35,23 @@ Setup (all fixed before any ask):
   labeled as previous-generation measurements; this split's fused
   detector figure 0.9565 given).
 - Arm A: task text only, cold, no starter, no recipe.
-- Budget BOTH arms: 1 branch, 12 iterations, T=1.0, wall 2 h.
-  Disclosed deviations from the historical sessions: 1 branch (was 3),
-  12 asks (was 40), different tokenizer/engine (32k context forces
-  this budget). Score-level comparisons to the historical ladder are
-  therefore NOT like-for-like; the BEHAVIORAL replication is the test.
+- Budget BOTH arms (AMENDED 2026-12-19, before any scored ask: the
+  original 1-branch/12-ask shape was forced by the withdrawn Ollama
+  route's context limit; persist.py sends temp/seed ONLY in branch
+  mode, so single-branch would silently run greedy - far from goal 8's
+  regime): 3 branches via --branches 3, 36 total scored asks, T=1.0
+  with the goal-8 sampling/branch ladder keys (reseed_after 2,
+  nudge_after 2, diverse_retire, elite_reseed, ticket_floor 4), wall
+  4 h, context ceiling 30k. Engine: --deterministic with drafting
+  (matching the program's own pinned engine, which ran all 306
+  historical asks exactly that way), --max-context 65536 (needs ~31k
+  max), parallel 1 (shared engines poison the cache-reuse metrics -
+  documented lesson). Remaining disclosed deviations: 36 asks (was
+  40), GPU engine vs CPU-only history, different tokenizer. The
+  BEHAVIORAL replication is the test; score-level comparisons to the
+  historical ladder are not like-for-like.
+- P1 reworded (unchanged in spirit): fusion structure appears by ask
+  6 of the winning D-arm branch (goal 8's realization was ask 3).
 
 Locked predictions:
 - P1 (D-behavior): the first artifact scores (runs within limits);

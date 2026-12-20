@@ -14,12 +14,19 @@
     "temperature": 1.0
   },
   "budget": {
-    "wall_s": 7200,
-    "iterations": 12,
-    "output_tokens": 80000,
+    "wall_s": 14400,
+    "iterations": 36,
+    "output_tokens": 200000,
     "context_tokens": 30000
   },
   "stop": {
     "plateau_after": 8
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
   }
 }
