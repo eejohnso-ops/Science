@@ -120,16 +120,20 @@ graded on — per-round feedback is computed from test labels, and the
 bars themselves were set from author measurements on that split. **And
 the caveat is now measured, not just stated** (E1/E1b/E1c,
 `results/holdout_clean.md`): on labels no verifier feedback ever saw,
-the lower ladder rungs transfer (arm B beats the hand reference +0.038,
-CI [+0.004, +0.074]) but **the top rung collapses: D−B drops from
-+0.011 (in-sample) to +0.003/+0.006 on two clean sets, CIs including
-zero** — while the disclosure-versus-cold contrast survives everywhere
-(E2: a second model, Qwen4-35B-A3B on GPU, realized the disclosed
-mechanism at ask 1 and passed at ask 10 on a fresh split, while 36
-cold asks never got near the bar; clean-half paired D−A +0.047,
-CI [+0.026, +0.075], `results/xmodel/`) — the disclosure rung's score gain is real-in-sample but
-unproven out-of-sample, and the night-3 champion's test-half AP was
-inflated by ~0.05. **Uncertainty:**
+the lower ladder rungs transfer (arm B beats the hand reference
++0.037 to +0.069 depending on fit shape, CIs excluding zero) but
+**the top rung collapses: D−B drops from +0.011 (in-sample) to
++0.001/+0.006 on clean sets, CIs including zero in every shape** —
+and the same decomposition holds on a second model (E2:
+Qwen4-35B-A3B on GPU, fresh split): the BEHAVIORAL signature
+replicates — fusion structure in arm D's ask-1 artifact, tuned to a
+pass (raw AP 0.9569) at ask 10, while the cold arm never built it in
+36 asks — but the clean-label score gap is starter-plus-disclosure
+vs cold (D−A +0.047); the disclosure-only increment is +0.003/+0.005
+with CI through zero (`results/xmodel/`,
+`results/holdout_bothsides.txt`). The disclosure rung's score gain
+is real-in-sample but unproven out-of-sample, and the night-3
+champion's test-half AP was inflated by ~0.05. **Uncertainty:**
 all headline APs carry bootstrap CIs (`results/uncertainty.txt`);
 the program's sub-noise readings ("+0.0001", "ceiling = height − 0.0011")
 are retracted (FINDINGS correction 16).

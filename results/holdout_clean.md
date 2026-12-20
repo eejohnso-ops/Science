@@ -52,10 +52,16 @@ also had to be clean for the night-3 CHAMPION, whose goal-3 selection
 touched test3 stars' DR2 labels. For the session-4-8 ladder (arm B,
 arm D — the artifacts of sessions 4-8, whose every feedback came from
 test4 labels only) the whole train4 is clean: those 1,239 DR4 labels
-entered zero feedback that selected B or D. Residual caveat, honest:
-~half of train4 stars had their DR2 labels seen in goal-3 feedback
-(champion lineage seeding); DR2→DR4 flip rate 0.7%, so effective label
-exposure ≤1%. (Champion row therefore carries mild ancestor exposure.)
+entered zero feedback that selected B or D. Residual caveat, honest
+(round-3 corrected): the champion's goal-3 selection DID see the DR2
+labels of ~half of train4 stars - exact census 623/1,239 = 50.3%
+(scripts/holdout_bothsides.py) - and with the DR2→DR4 flip rate at
+0.7% those labels almost certainly equal the DR4 ones. So ~50% of
+E1b is ANCESTOR-LINEAGE-exposed, not the "≤1%" the first draft
+claimed (inverted arithmetic). E1b remains free of DIRECT selection
+by B/D's own sessions; absolute levels may be lineage-inflated; the
+D−B pair largely cancels (B and D share the lineage); only E1's 603
+stars are clean of the lineage entirely.
 Also as in E1: deployment call shape `rank(train4-stripped, test)`
 where test ⊆ train4 curves — the fit-on-graded-star overlap is
 identical across all four artifacts. **Round-3 correction:** the
@@ -74,18 +80,22 @@ pattern rerun):
 | arm B attractor     | 0.9468   | [0.9194, 0.9694] | 0.9637  |
 | arm D fused         | 0.9523   | [0.9272, 0.9732] | 0.9750  |
 
-Paired bootstraps on the clean 1,239:
+Paired bootstraps on the clean 1,239 - both deployment shapes
+(round 3: the shape shifts pairings by ~half the D−B effect; full
+table `results/holdout_bothsides.txt`):
 
-| pairing    | mean    | 95% CI             | test-half value            |
-|------------|---------|--------------------|----------------------------|
-| D − B      | +0.0056 | [-0.0034, +0.0158] | +0.011 [+0.003, +0.021]    |
-| B − ref    | +0.0380 | [+0.0035, +0.0743] | +0.052 [+0.015, +0.090]    |
-| D − ref    | +0.0423 | [+0.0116, +0.0791] | —                          |
-| B − champ  | +0.0541 | [+0.0318, +0.0801] | —                          |
-| D − champ  | +0.0595 | [+0.0379, +0.0829] | —                          |
+| pairing  | self-overlap fit         | disjoint fit           | test-half value         |
+|----------|--------------------------|------------------------|-------------------------|
+| D − B    | +0.0056 [-0.0034, +0.0158] | +0.0012 [-0.0070, +0.0107] | +0.011 [+0.003, +0.021] |
+| B − ref  | +0.0371 [+0.0008, +0.0776] | +0.0687 [+0.0275, +0.1150] | +0.052 [+0.015, +0.090] |
 
-test-half B−ref from a paired bootstrap run 2026-12-19 with the same
-pattern (recorded at the bottom of `results/holdout_train4.txt`).
+Top rung (D−B): CIs include zero in EVERY shape and split
+generation. Lower rung (B vs hand reference): significant in both
+shapes - borderline self-overlap (CI lower bound +0.0008), solid
+disjoint-fit. Other E1b pairs (D−ref, B−champ, D−champ) were run
+self-overlap only, recorded in `results/holdout_train4.txt`;
+test-half B−ref from a paired bootstrap with the same pattern (same
+file, bottom).
 
 ## E1c: fresh third-generation split (seed 20261222) as a third read
 

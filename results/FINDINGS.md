@@ -147,13 +147,22 @@ did not invent the disclosed mechanism; its warm sibling realized it
 at ask 1.
 
 P4, clean half (20261222 train, zero feedback exposure to these new
-artifacts), bootstrap 1000:
-  arm D artifact  0.976351
-  arm A artifact  0.928312
-  PAIRED D-A = +0.0473  95% CI [+0.0258, +0.0747] - CI excludes zero.
+artifacts), bootstrap 1000, both deployment shapes (self-overlap /
+disjoint fit; results/holdout_bothsides.txt):
+  D-A = +0.0473 [+0.0258, +0.0747] | +0.0497 [+0.0270, +0.0779]
+  B-A = +0.0422 [+0.0196, +0.0707] | +0.0469 [+0.0242, +0.0754]
+  D-B = +0.0051 [-0.0012, +0.0121] | +0.0028 [-0.0039, +0.0095]
   (A's clean figure exceeds its test-half 0.900973 for the same
   subset-difficulty reason as the B/D controls above; compare within
   one half only.)
+  ROUND-3 DECOMPOSITION (fix 1): ~90% of the D-A gap is ALREADY in
+  B-A - it is the seeded starter, not the disclosure. The
+  disclosure-only increment (D-B) has CI through zero in both
+  shapes: the score-level disclosure gain is not shown on clean
+  labels for EITHER model (matching E1/E1b on the old split). The
+  contrast must be worded "starter PLUS disclosure vs cold". The
+  BEHAVIORAL result is unaffected: D's fusion in the ask-1 artifact;
+  A never built it in 36 asks.
 
 VERDICT vs locked predictions: P1 met with margin (structure ask 1,
 quality ask 10 vs "by ask 6"); P2 met (PASS 0.956904); P3 met on both
@@ -172,7 +181,9 @@ asks) - reproduces on a second model (35B-total/~3B-active MoE on
 GPU; NOT labeled larger or smaller than the program model: totals and
 active parameters rank opposite ways, and the record makes no
 capability ranking). The one clean-label contrast (D vs A) is
-+0.047 [+0.026, +0.075], significant. Still exactly one task family,
++0.047 [+0.026, +0.075] - but it is STARTER-PLUS-DISCLOSURE vs
+cold: the disclosure-only part (D-B) is +0.003..+0.005, CI through
+zero (round-3 fix 1). Still exactly one task family,
 still Qwen-lineage - the "interpretation, not finding" limit narrows
 but is not closed.
 
@@ -252,9 +263,11 @@ a fresh third split (20261222, 50% re-exposed, weaker clean read).
 Triangulated D−B: test4 +0.011 [CI excl 0] / fresh split +0.014 [CI
 excl 0] / clean-603 +0.003 [CI incl 0] / clean-1239 +0.0056 [CI incl
 0]. Direction always positive; on clean labels ~half the in-sample
-value, not significant -> the disclosure rung's score gain is
-real-in-sample, UNPROVEN out-of-sample. What DOES transfer
-significantly: B beats hand reference +0.038 [+0.004, +0.074] and the
+value, not significant (any call shape, any clean split generation)
+-> the disclosure rung's score gain is real-in-sample, UNPROVEN
+out-of-sample. What DOES transfer: B beats hand reference
++0.037 [+0.001, +0.078] self-overlap / +0.069 [+0.028, +0.115]
+disjoint-fit (round-3: shape-dependent, significant in both) and the
 night-3 champion +0.054 - the lower ladder rungs are real; the night-3
 champion's test AP was inflated ~0.05 by goal-3 selection. The loop's
 BEHAVIOR claims (verified recipe realized at ask 3, code inspected,

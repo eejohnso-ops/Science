@@ -1,0 +1,24 @@
+
+=== E2 split: seed 20261222, test n=1239 prev=0.2494 | clean n=1239 prev=0.2728 ===
+D          test-half 0.956904 | clean self 0.976351 | clean disjoint 0.978688
+A          test-half 0.900973 | clean self 0.928312 | clean disjoint 0.928312
+B          test-half 0.942266 | clean self 0.971199 | clean disjoint 0.975966
+authD      test-half 0.956519 | clean self 0.974810 | clean disjoint 0.977584
+ref        test-half 0.875417 | clean self 0.920155 | clean disjoint 0.924675
+paired D-A clean self-overlap: +0.0473 [+0.0258, +0.0747]
+paired D-A clean disjoint     : +0.0497 [+0.0270, +0.0779]
+paired B-A clean self-overlap: +0.0422 [+0.0196, +0.0707]
+paired B-A clean disjoint     : +0.0469 [+0.0242, +0.0754]
+paired D-B clean self-overlap: +0.0051 [-0.0012, +0.0121]
+paired D-B clean disjoint     : +0.0028 [-0.0039, +0.0095]
+
+=== E1b split: seed 20261221 clean n=1239 ===
+B     clean self 0.946787 | clean disjoint 0.956574
+D     clean self 0.952335 | clean disjoint 0.957832
+ref   clean self 0.908051 | clean disjoint 0.885952
+paired D-B clean self-overlap: +0.0056 [-0.0034, +0.0158]
+paired D-B clean disjoint     : +0.0012 [-0.0070, +0.0107]
+paired B-ref clean self-overlap: +0.0371 [+0.0008, +0.0776]
+paired B-ref clean disjoint     : +0.0687 [+0.0275, +0.1150]
+
+ancestor exposure: 623/1239 (50.3%) of the E1b clean set were in goal-3's test half (DR2-label exposure through the champion lineage)
