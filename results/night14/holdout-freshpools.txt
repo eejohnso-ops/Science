@@ -1,0 +1,12 @@
+champion md5: d02977d6423cafe45838a75fe8d50541
+embed md5:    06ba202234f4a718bf0045af345a7073
+graded pool 1400: champion=0.973160  embed=0.778863
+pool 1401: champion=0.889417  embed=0.721580  delta=+0.167838
+pool 1402: champion=0.938449  embed=0.648323  delta=+0.290127
+pool 1403: champion=0.863510  embed=0.816097  delta=+0.047414
+pool 1404: champion=0.885591  embed=0.733126  delta=+0.152465
+pool 1405: champion=0.903801  embed=0.776505  delta=+0.127296
+pool 1406: champion=0.939966  embed=0.815668  delta=+0.124298
+pool 1407: champion=0.835469  embed=0.712217  delta=+0.123252
+pool 1408: champion=0.951954  embed=0.838803  delta=+0.113151
+fresh mean: champion=0.9010 sd 0.0381  embed=0.7578 sd 0.0609  paired delta mean=+0.1432

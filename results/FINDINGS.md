@@ -2730,3 +2730,65 @@ Closeout protocol: fresh-pool paired re-grade pinned (pools 1401-1408,
 first use, pools + outputs disclosed); cpu_margin check; mechanism
 forensics per P26; archive to results/night14/; ls-remote verification
 after any push (correction 24).
+
+### Correction 25 (append-only, 2026-12-21, decorr-d14): two wiring defects + one anchor-calibration defect; the ruler is INVALID, P23-P27 were never tested by a scored run
+
+Three defects, all mine, all found within 70 minutes of the Night-14
+pre-registration, disclosed before any Night-15 design is locked:
+
+(a) VERIFIER CWD CONTRACT. My first verify.py main() did open(sys.argv[1]
+or "rank.py"); persist runs the verifier with cwd = branch workspace and
+NO argv - the pinned gaia verifiers read Path("rank.py") relative to that
+cwd. Launch 1 burned 48 asks (6 branches x rounds) at FileNotFoundError
+in ~6 min. No scores existed; archived results/decorr-d14/aborted-*.
+Fix commit a009836; preflight now runs the verifier FROM a workspace dir
+before any launch (new discipline).
+
+(b) SCORE LINE FORMAT. persist parses a "SCORE: x.xxxx" line; my verifier
+printed "score=x.xxxx", so rows carried score None and branch-control
+(nudge/reseed/plateau) flew blind. The pinned format is
+"raw AP=... pass bar=... floor=..." + "SCORE: ..." lines. Fixed in d15.
+
+(c) ANCHOR-CALIBRATION DEFECT (the substantive one). The "oracle anchor
+0.9203" was measured with a 200-point period grid over [0.29,0.57]. The
+period peaks on 300 d baselines are narrower than that grid: the anchor
+was aliasing its own fits. A 500-step grid locks the true period to
+<0.001 d, and at that resolution the whole ruler is EASY: the cold model's
+ask-2 artifact (a1-normalised harmonic-ratio, a one-line fix of the
+embed's metric) graded 0.973160 and beat my "oracle" on its own
+calibration pool (0.9232 on 1409). The embed was the soft artifact, not
+the ceiling: my anchor rule was a weak ESTIMATOR, not a Bayes bound.
+Ruler verdict: INVALID as a night-scale ladder (solved cold, ask 2,
+single metric change; the label-reversal trap never triggered because
+the embed's direction was already correct).
+
+Run-interruement record (NOT a scored run): launch 2 killed by author
+(SIGTERM, run.done rc=143 at 2026-12-21T03:39:37Z) at iteration 30 after
+the ruler was judged soft. The watchdog fired correctly on the dead
+process and its closeout was executed; per its own predicate, a
+killed-outside-launcher exit is recorded as an interruption, not scored.
+P23-P27 are recorded UNTESTED as scored predictions (b0's first artifact
+0.769 < 0.85, but P23's meaning required a valid ruler; P24 "not
+expected" was falsified at ask 2 ON AN INVALID RULER - no capability
+claim either way). The fresh-pool numbers below are DISCLOSED CALIBRATION
+DATA: reserved pools 1401-1408 were consumed by the embed AND the
+interrupted run's b1 artifact, so they are BURNED for any future d14
+comparison; Night-15 must reserve a new pool family.
+
+Calibration data from the interruption (results/night14/, champion
+md5 d02977d6423cafe45838a75fe8d50541, cpu 2%/120s): graded pool 1400
+champion 0.973160 / embed 0.778863; fresh pools 1401-1408 champion mean
+0.9010 sd 0.0381, embed mean 0.7578 sd 0.0609, PAIRED delta +0.1432
+(8/8 positive). The pair-grade machinery worked; the ruler under test
+did not.
+
+Lesson for ruler construction (adopts the failed night honestly):
+calibrate anchors at HIGH estimator resolution (grid matched to the
+baseline, never coarser), and set difficulty by SIGNAL OVERLAP
+(harmonic jitter ranges that overlap the classes, noise bands wide
+enough that noise inference itself matters, formal errors that LIE about
+sigma), not by estimator weakness. Sweep on pool 1509 with the fine grid
+before locking: strong-corrected-rule anchors land 0.85-0.90 at configs
+H1/H2/H3 (H1: raw-ratio 0.8660, residual-corrected 0.8815, true-noise
+oracle 0.9049) - a real band where a bar above the naive metric is
+reachable but not free.

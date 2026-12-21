@@ -1,0 +1,9 @@
+{
+  "status": "run interrupted (SIGTERM by author after ruler judged soft); artifact used as calibration evidence only",
+  "branch": "b1",
+  "md5": "d02977d6423cafe45838a75fe8d50541",
+  "graded_pool_1400_raw": 0.973160,
+  "ask_at_which_produced": 2,
+  "fresh_pools_mean": 0.9010,
+  "run_done": "rc=143 at=2026-12-21T03:39:37Z"
+}
