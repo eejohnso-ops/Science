@@ -2922,3 +2922,79 @@ the run sized by measured ask_s. All Night-15 evidence:
 results/night15/ (run.log, transcript.jsonl, champion, meta, fresh-pool
 table). Watchdog v2 behaved correctly on both the interrupted d14 run
 and this clean exit.
+
+---
+
+## NIGHT 16 PRE-REGISTERED (2026-12-21, ~04:40 UTC): the overnight run on the ruler that has headroom - sdssq, bar ABOVE everything known
+
+After Night-15's economics correction (measured ask_s, not folklore) and
+the two planted-ruler failures, the overnight task returns to PROGRAM 2's
+sdssq ruler (real DR16Q labels; the only scored ruler with demonstrated
+headroom above its champion: the gaia ruler is exhausted, planted rulers
+are one-metric-fix from ceiling).
+
+Goal `sdssq-16` (clone of the pinned sdssq-11 verifier, AP_PASS moved
+0.9893 -> **0.9930**; everything else byte-identical: split 20261220,
+md5-pinned series, sandbox 240 s CPU / 32 GiB). Seed = goal-11 seed.md
+with the pass-bar text corrected to the wired verifier (correction-21
+discipline) and the disclosed anchor list updated; embedded artifact =
+champion10/11, md5 59db4251c71cc8e311be3881bf426a59, 252 lines, raw
+0.989952 re-measured at preflight through THIS clone (SCORE: 0.9944
+line present; missing-rank contract path verified in earlier clones).
+
+ANCHORS (all measured through the pinned loader today, author-side
+probes only - no loop asked):
+- hand adaboost calibration body: r250/13feat mean 0.976690, r500 mean
+  0.976645, r250/19feat mean 0.980828, r500/19feat mean 0.980815 over
+  splits 20261220/21/22 (per-split spread ~0.004);
+- champion 59db4251: graded 0.989952; capstone fresh 0.990917/0.991664/
+  0.989821 (seeds 20261221-23, BURNED for closeout by the capstone);
+- split-noise scale for good artifacts ~0.001-0.002 (capstone deltas).
+BAR 0.9930 = ~0.003 above the best known fresh artifact value, ~2 sd of
+split noise above champion: deliberately NOT reachable by transcription
+or reproduction (Night-11 lesson: improvement pressure comes from an
+unreachable bar; a PASS, if it comes, is the discovery).
+
+RESERVED: fresh split seeds **20270110-17** (8 seeds), first use at
+closeout for the champion's paired re-grade vs champion10/11. (20261221-
+23 burned; 20270101-08/20261231-38 are the burned gaia families, a
+different data space, not reused.)
+
+HARNESS (sized per the Night-15 economics correction): measured
+throughput on THIS contract ~55-63 asks/h grade-bound (Night-11: 24 asks
+in ~21 min at b3; pipelining probe: 63 asks/h). 12 h wall, iteration cap
+1000, min_iterations 500, plateau_after 60 rounds, b6/gp3/--pipeline
+(pin-pipeline-880b99e), context ceiling 120k with branch-drop+reseed
+mechanics (correction-18 pids; P13 evidence: 0 drops at 120k). max-tokens
+24000. Engine 8105 qwen4-35b-a3b (name gate re-verified tonight: model id
+matches goal.json). Completion marker + watchdog v2.
+
+PREDICTIONS (locked before first scored ask):
+- P33 BAR: raw >= 0.9930 NOT reached. Every mechanism known to the
+  author (boost-tune ladder tops 0.9808; champion lineage plateaus
+  0.9899-0.9917) sits below it; the loop's own Night-10 climb was
+  +0.0092/17 asks and Night-11 bought ZERO/24 at a lower bar. If it
+  falls: first scored MECHANISM DISCOVERY on real labels since the
+  program began - forensics mandatory.
+- P34 PLATEAU: graded best lands in [0.9899, 0.9930). If graded best
+  EXCEEDS 0.9930 - see P33; if it stays <= 0.989952 for >=400 asks the
+  plateau clock (60 rounds) ends the run early - recorded as the
+  improvement-budget measurement: what 8-12 h of loop pressure buys on
+  a near-saturated real task (expected: ~0.000-0.001).
+- P35 ECONOMICS: >=700 scored asks inside the wall (measured ~58/h x
+  12 h = 696 plus pipelining gain); context mechanics sustain the night
+  (>=10 reseeded arms, zero all-branch context stops). If asks < 400,
+  the throughput model is wrong again - measure and record.
+- P36 TRANSFER: on the RESERVED family (20270110-17, first use), the
+  final champion beats champion10/11's mean by >= 0.0005 on >=5/8 seeds
+  if the graded best improved > 0.001; if the graded best did not
+  improve, paired deltas must be ~symmetric (no phantom gain) - either
+  side failing invalidates the graded-split reading.
+- P37 CPU: champion cpu_margin <= 80% of 240 s at closeout (champion11
+  90-91 s = 38%; boosting-heavier artifacts could creep).
+
+Closeout protocol (watchdog prompt carries it): rc verification via
+run.done + pgrep; archive run.log/transcript/champion(_meta) to
+results/night16/; reserved-family paired re-grade vs champion10/11 via
+the pinned clone (seeds + per-seed outputs disclosed); P33-P37 judged;
+cpu_margin; append-only results block; commit + push + ls-remote verify.

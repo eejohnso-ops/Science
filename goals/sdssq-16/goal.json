@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 16 (overnight climb, sdssq): qwen4-35b-a3b seeded with the champion artifact (raw 0.989952, md5 59db4251, disclosed recipe as in goal 11) on the sdssq ruler (split 20261220, pinned verifier clone). BAR raw AP 0.9930 - ABOVE every known artifact (champion 0.989952; hand-boost probe 0.9808) and ~2 split-noise sd above champion fresh (capstone 0.9898-0.9917): climb-pressure design per the Night-11 lesson. Sized by MEASURED economics (Night-15 correction): ~46 s/ask on this contract, 1000-iteration cap, 12 h wall, min_iterations 500, plateau_after 60. b6/gp3/--pipeline (pin-pipeline-880b99e). Closeout referee: RESERVED fresh split seeds 20270110-17 (first use); capstone seeds 20261221-23 burned by the capstone.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 43200,
+    "iterations": 1000,
+    "output_tokens": 6000000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 60,
+    "min_iterations": 500
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-16/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}
