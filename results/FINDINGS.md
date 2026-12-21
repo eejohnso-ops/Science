@@ -3029,3 +3029,99 @@ Consequences, recorded honestly:
 New standing rule: a scored launch must pass --url EXPLICITLY, and
 the name gate must curl /v1/models at the URL string read back from
 the live persist process (ps argv), never at a remembered IP.
+
+## NIGHT 16W PRE-REGISTERED (2026-12-21, 16:05 UTC, BEFORE the sdssq-16 closeout and before ANY use of reserved family 20270110-17): the planned 3090 arm, run as its own goal
+
+Why this exists: correction 26. Night 16 was pre-registered as a
+qwen4-35b-a3b climb on the 3090 (engine 8105), but every scored ask went
+to qwen4exp-node0 on 8096. That run stays the PROGRAM-ENGINE ARM (arm X
+lineage: a different model working on another model's champion). This block
+pre-registers the arm night 16 was meant to be: arm W lineage, the SAME
+checkpoint that evolved champion 59db4251 at Night 10. It is the
+self-improvement arm.
+
+Authorship disclosure: written after seeing sdssq-16's graded trajectory
+(graded best raw 0.991641 at ask 422, plateaued since), and BEFORE its
+closeout, its P33-P37 verdicts, and any reserved-family re-grade. Nothing
+below may change after the sdssq-16 closeout lands. Any change is a
+correction that quotes this block.
+
+GOAL `sdssq-16w`: a byte-identical clone of goals/sdssq-16:
+- checks/verify.py md5 8720b85095614580f5f4cb628e89fa04 (paths are
+  __file__-relative, so the clone reads the same data/dr16q series);
+- seed.md md5 a49a844ab2d68ede1c8e877414ab245b (embeds champion10/11,
+  md5 59db4251, the SAME starting artifact as sdssq-16; NOT the
+  sdssq-16 champion);
+- goal.json: identical except `objective` text (names this arm and
+  this block) and `verifier.cmd` (absolute path to the clone). `model`
+  stays "qwen4-35b-a3b". Budget, stop, branch and sampling are
+  byte-identical (12 h wall, 1000 iterations, min_iterations 500,
+  plateau_after 60, b6 ladder, temperature 1.0).
+- Preflight anchor: champion 59db4251 grades raw 0.989952 through THIS
+  clone. If it doesn't, stop: no launch.
+
+HARNESS: identical to sdssq-16, so that the engine and model are the ONLY
+variables. loop-kit pinned at 880b99e (verify `git -C ~/Projects/loop-kit
+rev-parse HEAD` before launch, or check out that commit in a worktree and
+point the launch at it). Flags: `--branches 6 --grade-parallel 3
+--max-tokens 24000 --pipeline --url http://127.0.0.1:8105`. **--url is
+mandatory** (correction 26 rule).
+NAME GATE: after launch, read the URL back from the live persist argv
+(`ps -o args= -p <persist pid>`), then `curl <that URL>/v1/models`. The
+advertised id must equal "qwen4-35b-a3b". Record both outputs. Also
+confirm within 10 min that 8105's request log shows this run's prompts
+and 8096's does not.
+GPU: the 3090 is dedicated to this run for its duration. Record GPU0
+memory and compute apps at launch. Any shared use mid-run is a correction,
+not a footnote.
+
+RESERVED (new, first use at THIS run's closeout): fresh split family B =
+seeds **20270120-27** (8 seeds). Nobody grades anything on family B
+before this run's closeout. Family A (20270110-17) is consumed by the
+sdssq-16 closeout tonight. It is reused below as a CROSS-referee for this
+arm's champion, which is legitimate because no loop ever sees a fresh
+split and this block is locked before family A's first use.
+
+PREDICTIONS (locked before ask 1 of sdssq-16w):
+- P38 BAR: raw >= 0.9930 NOT reached. Same reasoning as P33. The
+  program-engine arm plateaued at graded 0.991641 for 100+ asks.
+- P39 GRADED: graded best lands in [0.9899, 0.9930). This arm's graded
+  best minus sdssq-16's graded best (0.991641) is NOT a prediction. It is
+  reported, and it is never used to rank the arms (graded-split
+  selection-in-sample, correction 14/23).
+- P40 ECONOMICS: median ask_s <= 18 s (3090 decode about 2x the
+  CMP's, measured on the CMP tonight: ask_s median 26 s). Asks/h within
+  ±20% of sdssq-16's measured rate (~47/h), because the contract is
+  GRADE-BOUND (sdssq-16: grade_s median 189 s, incl. gp3 queue wait).
+  A faster engine should NOT buy proportionally more asks. If asks/h
+  exceeds 1.2x, the grade-bound model is wrong: measure and record.
+  GPU duty (model_s / wall) reported from loop_monitor samples for BOTH
+  arms.
+- P41 TRANSFER + ARM COMPARISON, the referee for everything above:
+  (a) on family B, this arm's champion vs champion10/11, paired per
+      seed, judged by the P36 rule (>= +0.0005 on >= 5/8 if the graded best
+      improved by > 0.001; otherwise symmetric deltas, no phantom gain);
+  (b) cross-referee: BOTH arms' champions (sdssq-16 and sdssq-16w)
+      re-graded on BOTH families A and B (16 seeds), paired per seed.
+      One arm is called better ONLY if it leads on >= 12/16 seeds AND
+      its mean paired delta is > 0.0005 on each family separately.
+      Otherwise the verdict is "no detectable arm difference". That is
+      a valid answer, not a failure.
+- P42 CPU: champion cpu_margin <= 80% of 240 s.
+
+CLOSEOUT (same protocol as night 16):
+- verify rc via run.done + pgrep;
+- archive run.log, transcript and champion(+meta) to results/night16w/;
+- family B paired re-grade + the 16-seed cross-referee via the pinned
+  clone (seeds and per-seed outputs disclosed);
+- P38-P42 judged; cpu_margin;
+- mechanism forensics IF P41(a) holds: diff the champion against the
+  seed embed and the disclosed recipe BEFORE calling anything found
+  (correction 23 rule);
+- append-only results block; commit + push + ls-remote verify.
+
+Known bookkeeping caveat (recorded now, not discovered later):
+`persist.py --resume` restarts budget.iterations at 0, so row `i`
+repeats after a resume. This arm is a single unresumed run. If it is
+interrupted and resumed, the resume boundary (len(history) at resume)
+is recorded, and analysis offsets i by it.
