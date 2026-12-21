@@ -3227,3 +3227,44 @@ no reserved referee family touched.
   (11436 -> on-demand strata 11435) - no persistent OpenAI /v1
   listener; probing there would disturb live services, so the probe
   used the idle 8096 engine instead.
+
+### Night-16w addendum (append-only, 2026-12-21 23:01 UTC, MID-RUN, before any 16w closeout): two pre-registration blocks exist for sdssq-16w; BOTH are judged
+
+sdssq-16w has two pre-registration blocks: 86ac196 (16:05 UTC, P38-P42)
+and d5103d2 (16:15 UTC, applies P33-P37 to this goal). Both were
+committed before launch (persist start 16:15:20 UTC) and pushed together
+at 16:15:18 UTC. d5103d2 does not mention 86ac196. Neither block is
+edited or withdrawn.
+
+Seen before writing this: 312 asks, graded best raw 0.991300 (ask 278,
++0.001348 over champion 59db4251), median ask_s 12.4, median grade_s
+207.7 (incl. queue wait). No fresh-split result for either arm was seen,
+and none is recorded in this file. This addendum adds no prediction and
+changes no threshold.
+
+RULE: the 16w closeout reports a verdict for every prediction in BOTH
+sets, including where they disagree. Neither set may be dropped or
+preferred after the fact.
+- Bar: P33 and P38 are the same claim (raw >= 0.9930 not reached).
+- Graded best: P34 and P39 give the same interval, [0.9899, 0.9930).
+  P39 also bars ranking the arms by graded score.
+- Throughput: P35 and P40 differ. P35 is judged as d5103d2 amended it
+  (record ask_s; judge against the model, not the 700-ask number).
+  P40 is judged on its own numbers (median ask_s <= 18 s; asks/h within
+  20% of ~47/h; GPU duty for both arms).
+- Transfer: P36 and P41(a) use the same rule. For 16w both are judged
+  on family B (20270120-27), the referee both blocks reserve. P36's
+  text names family A because it was written for sdssq-16.
+- Arm comparison: P41(b) exists only in 86ac196 and is still owed: both
+  champions on families A and B, 16 seeds, thresholds as written.
+- CPU: P37 and P42 are the same claim.
+
+Deviation from 86ac196: its --url was http://127.0.0.1:8105. The run uses
+http://100.78.20.80:8105, the same engine on the address it binds
+(disclosed in d5103d2).
+
+Open item: sdssq-16 stopped at 16:33:39 UTC, and as of this addendum its
+closeout is not in this file and results/night16/ does not exist.
+d5103d2 lists family A as burned by that closeout. Whether family A has
+been graded must be stated in the sdssq-16 closeout, with the time and
+outputs of any grading already done.
