@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 14 (overnight climb, cold): qwen4-35b-a3b on the decorr-d14 ruler - synthetic RR-Lyrae-shaped curves with period distributions IDENTICAL across classes and labels REVERSED vs real astrophysics (undisclosed). Embed raw 0.778863; oracle anchor 0.9203; bar 0.9000; floor 0.5250. Harness: b6/gp3/--pipeline (pin-pipeline-880b99e), 44 asks, 12 h wall, min_iterations 36.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 43200,
+    "iterations": 44,
+    "output_tokens": 900000,
+    "context_tokens": 140000
+  },
+  "stop": {
+    "plateau_after": 10,
+    "min_iterations": 36
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/decorr-d14/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}

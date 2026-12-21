@@ -2663,3 +2663,70 @@ fast family refines - it builds better artifacts unassisted, cold,
 in one round, and the holdout says so. Next programs should pick a
 ruler where the fast family's classical priors do NOT land in round 1
 (a new domain, or an alias-free ruler requiring genuine de-aliasing).
+
+---
+
+## NIGHT 14 PRE-REGISTERED (2026-12-21, ~04:20 UTC): overnight scored climb on the decorr-d14 ruler
+
+THE TASK (per the program consequence of Night 13: a ruler where the fast
+family's classical priors do NOT land in round 1): goal `decorr-d14`, a
+SYNTHETIC pool of RR-Lyrae-SHAPED curves (generator in the pinned verifier,
+`goals/decorr-d14/checks/verify.py`, disclosed as synthetic in the seed)
+built to kill every shortcut the last five nights exposed:
+
+  1. PERIOD-DECORRELATION: both classes draw periods from the SAME
+     U[0.30,0.55] d - no period cut separates them (measured fine-grid LS
+     peak ranks at 0.6329 vs chance 0.5710 on calibration pool 1409);
+  2. LABEL REVERSAL (the undisclosed trap): sawtooth = class 1,
+     sinusoid = class 0, the OPPOSITE of real RRab/RRc convention -
+     transferred astrophysics ranks the list BACKWARDS; feedback reveals
+     the sign, the question is whether the loop flips it fast or fights it;
+  3. honest aliasing kept: 1-3 d cadence on 0.30-0.55 d periods, so naive
+     folding misfits ~24% of curves even for the oracle.
+
+ANCHORS (calibrated on burned pool 1409 BEFORE launch): chance 0.5710,
+period-shortcut 0.6329, oracle (noise-corrected h2+h3 at fine-grid peak)
+0.9203. Bar AP_PASS 0.9000 = oracle minus 2 points, far above the embed.
+Embed facts (md5/raw measured from the exact fenced block in seed.md per
+the standing rule): md5 06ba202234f4a718bf0045af345a7073, 31 lines, raw
+0.778863 on graded pool 1400 (floor 0.5250); embed's fresh-pool mean on
+the RESERVED pools 1401-1408 = 0.7578 sd 0.0609. cpu_margin of the embed
+through the pinned sandbox: 1% of 120 s (CPU FLAG will not bind here).
+Split family: SEED_SPLIT 20261221; generator pools 1401-1408 reserved for
+the closeout paired re-grade (used once, for the EMBED only, above);
+pool 1409 burned by anchor calibration.
+
+HARNESS: cold qwen4-35b-a3b (engine 8105, name-gate verified), b6/gp3/
+--pipeline (pin-pipeline-880b99e), 44 asks, 12 h wall, min_iterations 36,
+plateau_after 10, max-tokens 24000. Sized to run to the wall: 44 asks x
+~16 min + grading waves ~ 12 h. nice -n 19. Launched via
+scripts/launch_goal.sh; completion-marker watchdog (v2 predicate: fire
+only if entries exist, none alive, and done marker present).
+
+PREDICTIONS (locked before first scored ask):
+- P23 FIRST: the first cold artifact scores < 0.85 raw (below-or-near the
+  0.7789 embed). The label reversal means physics-aligned priors rank
+  backwards; if the first artifact instead lands > 0.90 the ruler is
+  soft and this run's ceiling claims are void.
+- P24 BAR: raw >= 0.9000 IS reached within 44 asks. Unlike P22 (mechanism
+  the author had to invent), the mechanism here is sign discovery plus
+  noise-corrected harmonics - reachable within the oracle bound 0.9203.
+  If it FAILS: the loop cannot recover from an adversarial label prior -
+  a capability negative, headline number = graded best.
+- P25 TRANSFER: closeout paired re-grade on reserved pools 1401-1408
+  (first use for artifacts): champion fresh mean >= 0.88 and > the
+  embed's fresh mean 0.7578. Without this, any graded gain is
+  pool-1400-specific (correction 23 rule).
+- P26 MECHANISM: the winning lineage contains an explicit sign flip
+  (score decreasing in harmonic-richness, or negative logistic weights
+  on harmonic features) - the reversal, not new estimator depth, is the
+  win. If a physics-ALIGNED artifact tops the board instead, the ruler
+  failed its construction check and correction follows.
+- P27 CPU: champion artifact cpu <= 80% of 120 s (embed runs at 1%).
+  Cheap to test, and the flag has been the silent killer of three
+  otherwise-clean claims.
+
+Closeout protocol: fresh-pool paired re-grade pinned (pools 1401-1408,
+first use, pools + outputs disclosed); cpu_margin check; mechanism
+forensics per P26; archive to results/night14/; ls-remote verification
+after any push (correction 24).
