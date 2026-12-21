@@ -3167,3 +3167,19 @@ run.done gate, archive to results/night16w/, reserved-family paired
 re-grade vs champion10/11 59db4251, P33-P37 with arm labels,
 cpu_margin vs 240 s, append-only results block, commit/push/
 ls-remote).
+
+### Night-16w launch record (2026-12-21 16:15 UTC)
+
+Launched via scripts/launch_goal.sh goals/sdssq-16w --branches 6
+--grade-parallel 3 --max-tokens 24000 --pipeline --url
+http://100.78.20.80:8105. GPU0 at launch: 23,496 MiB, and the ONLY
+process on the card is the 8105 engine (strata pid 1298184, 23,482
+MiB) - dedicated. Engine restarted 14:57 UTC by request after the
+user freed the card (had briefly held 13.6 GB of user work).
+Live-argv name gate: URL in persist argv == 100.78.20.80:8105,
+/v1/models there = qwen4-35b-a3b. Engine attribution verified at
++9 min: 8105 shows 12 requests, prompts 3.8k-17k (16w seed scale);
+8096 shows ONLY 103-107k prompts (sdssq-16/8096-arm conversations,
+wall-stop 16:32) - no 16w traffic leaked to 8096. persist pids
+1303957/1303958; done marker goals/sdssq-16w/run.done; watchdog v2
+armed (aut_2996343b5001c3, 16 h expiry).
