@@ -1,0 +1,41 @@
+pool 2478 curves; graded split 20261221; fresh 20270101..20270108
+verify: goals/rrlyrae-modes-dr4-climb/checks/verify.py (only SEED_SPLIT swapped); sandbox cpu_s=120
+  champ12b   md5 ac954c8968ff083a13de156db2e7e653  396 lines
+  incumbent  md5 bd8842fed04de766db3daab3502865be  331 lines
+  night8D    md5 e0e5934cc66f682546e160a33ac182dc  361 lines
+  champ12    md5 b4bf5b69aa337083b246cdbfe9d59455  460 lines
+  night6best md5 aeac15d8a5068e95d32342605b669d65  324 lines
+  champ13    md5 8aeb6411b4b264988c94ff409c1357d7  497 lines
+  authorN1   md5 9392cb8a94c839716849499e6093ee6b  401 lines
+
+1. SANDBOX RE-GRADE (raw AP; * = graded split)
+   seed          champ12b  incumbent    night8D    champ12 night6best    champ13   authorN1
+   20261221*    0.972353   0.963625   0.974960   0.956302   0.963718   0.988100   0.985720
+   20270101     0.923683   0.934245   0.954836   0.934958   0.955484   0.980714   0.969222
+   20270102     0.952295   0.941618   0.959984   0.942604   0.949195   0.982194   0.978582
+   20270103     0.942091   0.958919   0.972772   0.946071   0.969956   0.988019   0.982515
+   20270104     0.957814   0.958620   0.960168   0.947460   0.957348   0.986004   0.983500
+   20270105     0.946430   0.938375   0.959715   0.933259   0.951083   0.986846   0.980624
+   20270106     0.950528   0.954407   0.967813   0.953552   0.966500   0.985317   0.981408
+   20270107     0.965505   0.960919   0.971933   0.954725   0.968259   0.988779   0.985234
+   20270108     0.946269   0.946075   0.961006   0.945837   0.957236   0.984873   0.979432
+   fresh mean      0.9481     0.9491     0.9635     0.9448     0.9594     0.9853     0.9801
+   fresh min       0.9237     0.9342     0.9548     0.9333     0.9492     0.9807     0.9692
+   fresh max       0.9655     0.9609     0.9728     0.9547     0.9700     0.9888     0.9852
+   fresh sd        0.0123     0.0104     0.0065     0.0077     0.0079     0.0028     0.0049
+   >=0.9700           0/8        0/8        2/8        0/8        0/8        8/8        7/8
+   >=0.9500           4/8        4/8        8/8        2/8        7/8        8/8        8/8
+   cpu s/grade   113-115     11-11      39-40       1-1       39-40     101-106     34-36  
+   paired champ12b - incumbent: graded +0.0087; fresh mean -0.0011 (sd 0.0093), champ12b ahead on 4/8
+
+2. CHAMPION-12b ABLATION (its own rank(); emulation == sandbox AP on all 9 splits)
+   period-derived = period, amp1, h_ratio, h3_ratio, amp_norm, bin_var, grad_asym
+   all 13 features (as shipped)     graded 0.9724  fresh mean 0.9481 (min 0.9237, max 0.9655)
+   minus 7 period-derived           graded 0.9474  fresh mean 0.9199 (min 0.9053, max 0.9389)
+   minus the period value only      graded 0.9633  fresh mean 0.9405 (min 0.9228, max 0.9561)
+
+3. PERIOD RECOVERY (champion's searched period vs DR4 catalogue period, whole pool)
+   RRab within 1%: 1535/1831 = 0.838
+   RRc  within 1%: 205/647 = 0.317
+   graded test, rank by TRUE DR4 period ascending: AP 0.9990
+   graded test, rank by champion's found period ascending: AP 0.4402

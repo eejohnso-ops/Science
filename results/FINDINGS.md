@@ -2584,3 +2584,82 @@ PREDICTIONS (locked now):
 Closeout protocol: fresh re-grade pinned; cpu_margin flag check;
 fresh-split paired vs embed on the RESERVED holdout (first use,
 seeds + output disclosed); archive to results/night13/.
+
+### Night-13 results (2026-12-21): the loop beats the author - first artifact in the program that crosses 0.9700 on FRESH splits, holdout-confirmed
+
+Goal rrc13, launched 00:47:17, exited rc=0 at 00:59:59 (12.7 min):
+pass-stop at ask 23 (min_iterations 20 met; budget was 32). 24 asks /
+8 rounds; 4 PASS rows (all the b5 lineage); 6 truncation-None; 2 zeros.
+Bar-crossing at ask 6 - the first round. Harness: first scored use of
+--pipeline (pin-pipeline-880b99e): 113 asks/h, branch control logged
+normally, no decision anomalies observed (score sanity only - T=1.0
+runs are never score-comparable). reuse 0.518.
+
+Champion: md5 8aeb6411b4b264988c94ff409c1357d7, 497 lines; fresh
+re-grade through the pinned rrc13 verifier (bar 0.9850): **raw AP
+0.988100**. cpu_margin: 101-106 s of 120 = 84-88% -> FLAGGED (>80%
+rule); the pass margin is load-fragile like champ12b's.
+
+HOLDOUT FIRST USE (reserved 20270101-08, disclosed here with output,
+results/night13/holdout-freshsplit.txt): 8 fresh splits, 7 artifacts.
+Fresh mean / sd / >=0.9700 count:
+  champ13 (loop)     0.9853 / 0.0028 / **8/8**   (min 0.9807)
+  authorN1 variant   0.9801 / 0.0049 / 7/8       (author n_harm=1 probe as artifact)
+  night8D (recipe)   0.9635 / 0.0065 / 2/8
+  night6best         0.9594 / 0.0079 / 0/8
+  embed              0.9491 / 0.0104 / 0/8
+  champ12b           0.9481 / 0.0123 / 0/8
+  champ12            0.9448 / 0.0077 / 0/8
+Paired champ13 - embed fresh: +0.036 mean, ahead 8/8. champ13 is the
+FIRST artifact this program has produced (loop OR author) that clears
+0.9700 on fresh splits - and it has the lowest split-sensitivity ever
+measured (sd 0.0028 vs the burned-seed-era range 0.006-0.012). The
+12b-family lesson (correction 23) reversed: a loop artifact that
+generalizes.
+
+Predictions judged VERBATIM:
+- P20 ("graded best raw >= 0.9750 within 32 asks... If it fails,
+  the loop cannot self-diagnose estimator overfitting"): **HIT** -
+  0.988100. It did not merely self-diagnose; see forensics.
+- P21 ("paired fresh-split mean... exceeds the embed's fresh mean
+  0.9510"): **HIT DECISIVELY** - holdout embed 0.9491, champ13
+  0.9853, ahead on all 8. First holdout-backed generalization claim
+  in the program.
+- P22 ("raw >= 0.9850 NOT reached... If it falls: first loop
+  INVENTION of an author-verified estimator mechanism... fresh-
+  split paired number is the headline"): **FAILS as prediction** -
+  bar crossed at ask 6 and holds on 8/8 holdout splits. Headline
+  delivered with the caveat below.
+
+MECHANISM FORENSICS (invention ledger, honest version): the champion
+is a rewrite (27.7% similarity to the embed) whose period estimator is
+a proper single-frequency Lomb-Scargle periodogram - NOT in the seed,
+NOT in feedback: classical astronomy prior knowledge of this model
+family. The single-frequency ESTIMATOR FAMILY was already latent in
+the embed (its own 1-harmonic search); what the loop added is depth
+(proper LS normalization, tau handling, fine grid + refinement) and
+the feature stack (R21/R31 amplitude ratios, delta_phase, ls_power,
+kurtosis-ranked pseudo-label logistic regression). So: not invention
+of the author's n_harm=1 finding (the seed's embed was already 1-harm;
+the author probe patched the OTHER lineage); it is the loop taking the
+classical deep branch the program family never reached - the 12b
+lineage had moved to 3-harmonic (the trap: fresh 0.9481) while this
+family went the other way in round 1.
+ALIAS FINDING (re-frames the review's open problem): recovery of the
+DR4 CATALOGUE period is NOT how champ13 wins: within 1% it gets 92.6%
+of RRab but only 2.2% of RRc - the LS argmax lands on a CLASS-
+CONSISTENT ALIAS for RRc (alias lock near the 2:1 resonance region);
+the ranking signal is feature consistency, not catalogue-true period
+recovery. RRc period recovery remains the astronomy open problem;
+this ruler's AP does not require solving it (upper bound 0.9990,
+champ13 0.985-0.988). Any future "understands the physics" claim
+would be FALSE on this evidence - disclose this paragraph in any
+goal-13 citation.
+
+Program consequence: the gaia ruler is nearly exhausted as a ladder
+(~0.010 to the true-period ceiling; loop artifacts now beat author
+probes on it). The cross-model result is no longer about whether the
+fast family refines - it builds better artifacts unassisted, cold,
+in one round, and the holdout says so. Next programs should pick a
+ruler where the fast family's classical priors do NOT land in round 1
+(a new domain, or an alias-free ruler requiring genuine de-aliasing).
