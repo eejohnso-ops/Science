@@ -1,0 +1,33 @@
+{
+  "objective": "HARNESS PROBE (not a science goal): grade-parallel 9 vs 3 throughput A/B on the sdssq contract, engine 8096 (idle big GPU, disjoint from the 3090's 16w run); same seed+verifier as 16w (md5 8720b850), graded split 20261220 only - no reserved referee family touched.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 3000,
+    "iterations": 48,
+    "output_tokens": 500000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 4,
+    "min_iterations": 12
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/hprobe-1/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4exp-node0"
+}

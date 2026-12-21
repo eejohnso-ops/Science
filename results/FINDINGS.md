@@ -3183,3 +3183,47 @@ Live-argv name gate: URL in persist argv == 100.78.20.80:8105,
 wall-stop 16:32) - no 16w traffic leaked to 8096. persist pids
 1303957/1303958; done marker goals/sdssq-16w/run.done; watchdog v2
 armed (aut_2996343b5001c3, 16 h expiry).
+
+### HARNESS ECONOMICS PROBE hprobe-1 (2026-12-21 ~18:10 UTC): grade-parallel 9 buys ~nothing under pipelining; memoization is the real lever
+
+Author-side harness probe (NOT a science goal): byte-copy of the
+16w seed+verifier (md5 8720b850) on engine 8096 (idle big GPU,
+disjoint GPU from the 3090's 16w run), b6/gp9/--pipeline, wall
+3000 s, cut short once the A/B answered. Graded split 20261220 only;
+no reserved referee family touched.
+
+- THROUGHPUT A/B: gp9 probe = 24 asks in ~27 min (~53/h, mean round
+  wall 266 s) vs the arm-16 gp3 baseline on the same engine+contract
+  (47/h, ~250 s). ~+10-15%, NOT the ~2x the queueing math predicted.
+  Why the prediction was wrong: pipelining starts each grade the
+  moment its ask returns, so at gp3 the six grades already overlap
+  the next rounds' asks; grade_s in rows includes pool-queue wait,
+  so it overstates per-grade CPU; the true per-round serial cost is
+  the 6-ask chain (~160 s) plus the last grade's tail. gp3 capacity
+  (3 x ~260 = ~780 CPU-s) already meets demand (~6 x ~130 = ~780).
+  CORRECTED RECOMMENDATION: for b6 on this contract, gp 3-4 is
+  right; gp9 costs 3x sandbox-RAM headroom for ~10%. The "94% of
+  wall in verifier" monitor stat is wall-attribution, not a capacity
+  deficit - do not treat it as idle-gpu evidence.
+- MEMOIZATION IS THE WIN: a zero-cost md5 observer on the live 16w
+  workspace sampled every 60 s: 379 of 399 inter-sample pairs (95%)
+  had UNCHANGED file content - the loop re-grades identical files
+  round after round (arm-16 plateau: same 0.9974-75 rescored, and
+  re-burned 240 s cap-kills on recycled heavy artifacts; zeros cost
+  15% of verifier CPU-seconds, nearly all cap-kills). Grading is
+  deterministic in (artifact md5, verifier md5, split), so a score
+  cache is exact - zero information loss. Estimated saving: majority
+  of verifier CPU once a run plateaus. Candidate loop-kit feature
+  (opt-in, logged in rows), to be proposed against a loop-kit
+  version after the pinned 880b99e record.
+- INTERFERENCE, reported honestly: the probe was NOT free of cost to
+  the 3090 run. GPU: zero interference (different card, 8105
+  untouched). Host: load 4->9; during the probe window 16w's
+  grade_s crept 114->170 and rate ~57->43 asks/h (partly heavier
+  artifacts on its own climb - cannot fully separate; ask_s stable
+  at 12.8 s). Verdict: acceptable for a 30-minute probe; do not run
+  concurrent graders for long stretches alongside a scored run.
+- CMP note: the CMP 170HX host runs the qwen-swap ollama-shim
+  (11436 -> on-demand strata 11435) - no persistent OpenAI /v1
+  listener; probing there would disturb live services, so the probe
+  used the idle 8096 engine instead.
