@@ -2512,3 +2512,75 @@ it is inert and stays off. Science runs keep determinism caveats:
 T=1.0 replies were NOT reproducible between control and cell (engine
 seeds best-effort under concurrency - already known from program-2
 repeat arms), so probes may not be score-compared, only rate-compared.
+
+### Author-side mechanism finding (2026-12-21, UNSCORED): the 12b champion's 3-harmonic fit is itself the RRc-period killer; n_harm=1 recovers it and clears the bar on fresh splits
+
+Method (author-side, the ensemble_check pattern; disclosed as such):
+loaded results/night12b/champion_ac954c89.py, forced the harmonic
+count in _fit_harmonics (search/grid/features otherwise identical,
+champion's OWN rank() via gaia_freshsplit emulation), recomputed
+features for the full pool per variant, compared period vs DR4
+catalogue, AP via the pinned verify module (seeds: graded 20261221 +
+exploratory burned 20261231/32).
+
+  n_harm   RRab recovery   RRc recovery   AP graded   fresh 31 / 32
+    3 (as shipped)  0.838      0.317        0.9724      0.9467/0.9631
+    2               0.829      0.328        0.9731      0.9549/0.9602
+    1               0.792      0.866        0.9857      0.9795/0.9812
+
+Reading: RRc is sinusoidal; a 3-harmonic fit overfits its noise and
+the chi2-argmax period collapses (32% recovery). One harmonic recovers
+87% of RRc periods and lifts AP past the 0.9700 bar on the graded AND
+both burned fresh splits (paired vs embed: +0.028 fresh). RRab
+recovery dips 0.05 but AP still wins - the sawtooth is recoverable
+from the correct-period features alone. The ruler's open problem
+(correction 23, review request e) has a ONE-LINE-STYLE mechanism;
+whether a LOOP can invent the mode-adaptive harmonic count without
+disclosure is the science question - goal 13 below.
+Caveats (disclosed): EMULATION-only for the variants (emulate==sandbox
+was proven for the shipped champion on 9 splits; rank() path
+unmodified here); burned seeds used for the author probe; the
+RESERVED holdout 20270101-08 stays untouched until goal-13 closeout.
+This finding was written before goal 13's first scored ask.
+
+### Goal 13 pre-registration (2026-12-21, before ask 1): can the loop INVENT the mode-adaptive estimator? (RRc axis, bar 0.9850)
+
+Ruler: goals/rrc13/checks/verify.py - byte-clone of the pinned dr4-
+climb verifier with ONLY AP_PASS 0.9700 -> 0.9850 (author-mechanism
+level minus epsilon); split 20261221; sandbox cpu_s=120 unchanged.
+Seed: goals/rrlyrae-modes-dr4-climb/seed.md BYTE-IDENTICAL (embed
+0.963625, md5 bd8842fe, 331 lines per correction 23(d)) - the author
+finding (n_harm=1) is in the RECORD, NOT in the prompt.
+Arm: qwen4-35b-a3b COLD (same exposure as 12b; disclosed).
+Config: branches 6, gp3, --pipeline (first scored use; pin-pipeline-
+880b99e), max-tokens 24000, context 120k, T=1.0, 32 iterations,
+min_iterations 20, plateau 6.
+Anchors (all measured): embed 0.9636 graded / 0.9510 fresh mean;
+champ12b 0.9724 / 0.9445 (FLAGGED: 89-98% CPU); author mechanism
+n_harm=1: 0.9857 / ~0.98 (UNSCORED, emulation-only); true-period
+rank 0.9990.
+Bar rule: 0.9850 sits ABOVE every artifact the loops have produced
+(Night-11 lesson: bars below champion give flat climbs; unreachable
+bar pressure is the design).
+PREDICTIONS (locked now):
+- P20 BEST: graded best raw >= 0.9750 within 32 asks. The champion
+  family's systematic is known (over-fitting harmonics); 32 asks of
+  PASS-seeking with structural feedback should at least find
+  regularization-adjacent changes (fewer harmonics, amplitude
+  thresholds). If it fails, the loop cannot self-diagnose estimator
+  overfitting - a capability statement.
+- P21 TRANSFER: paired fresh-split (RESERVED holdout 20270101-08,
+  first use, disclosed at use) mean of the best artifact exceeds the
+  embed's fresh mean 0.9510. Without this, any graded gain is the
+  20261221 artifact (correction 23 standing rule).
+- P22 BAR: raw >= 0.9850 NOT reached (inventing the mode-adaptive
+  harmonic count without disclosure; night-4..7 family failed harder
+  bars for 126 asks; the fast family's unassisted ceiling so far is
+  0.9724 graded / 0.9445 fresh). If it falls: first loop INVENTION
+  of an author-verified estimator mechanism - mechanism forensics
+  required (harmonic count? alternative estimator? did the CPU-kill
+  feedback history seed it?) and the fresh-split paired number is
+  the headline.
+Closeout protocol: fresh re-grade pinned; cpu_margin flag check;
+fresh-split paired vs embed on the RESERVED holdout (first use,
+seeds + output disclosed); archive to results/night13/.

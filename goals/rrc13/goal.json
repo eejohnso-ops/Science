@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 13 (RRc estimator invention, cold): qwen4-35b-a3b on the dr4-climb seed (incumbent 0.963625 embed, NO author finding disclosed in the seed) against bar raw AP 0.9850. Author-side probe (record, 2026-12-21): forcing n_harm=1 in the champion pipeline recovers RRc periods 87% and grades 0.9857/fresh 0.98 - the finding is in the RECORD, not in the prompt. Split 20261221 graded; closeout validates on reserved holdout 20270101-08 (first use). Harness: b6/gp3/--pipeline (pin-pipeline-880b99e), 32 asks.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 14400,
+    "iterations": 32,
+    "output_tokens": 600000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 6,
+    "min_iterations": 20
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/rrc13/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}
