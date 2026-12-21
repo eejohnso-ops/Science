@@ -1,0 +1,33 @@
+{
+  "objective": "GOAL 16w (overnight climb, sdssq, 3090 COLD ARM - the run correction 26 showed sdssq-16 was NOT): qwen4-35b-a3b on engine 100.78.20.80:8105 (RTX 3090), seeded with the champion artifact (raw 0.989952, md5 59db4251) on the sdssq ruler (bar raw AP 0.9930) (split 20261220, pinned verifier clone md5 8720b850). BAR raw AP 0.9930 above every known artifact; climb-pressure design per the Night-11 lesson. Engine URL passed EXPLICITLY per correction-26 rule; GPU0 dedicated. Closeout referee: RESERVED fresh split seeds 20270120-27 (first use); families 20261221-23 (capstone), 20270110-17 (sdssq-16/8096-arm closeout) burned.",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 43200,
+    "iterations": 1000,
+    "output_tokens": 6000000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 60,
+    "min_iterations": 500
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-16w/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}

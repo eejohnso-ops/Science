@@ -3125,3 +3125,45 @@ Known bookkeeping caveat (recorded now, not discovered later):
 repeats after a resume. This arm is a single unresumed run. If it is
 interrupted and resumed, the resume boundary (len(history) at resume)
 is recorded, and analysis offsets i by it.
+
+### NIGHT 16w PRE-REGISTERED (2026-12-21 ~15:10 UTC): the REAL 3090 cold arm - goal sdssq-16w
+
+Correction-26 follow-through, user-authorized. `goals/sdssq-16w`:
+verifier clone BYTE-IDENTICAL to sdssq-16 (md5
+8720b85095614580f5f4cb628e89fa04, AP_PASS 0.9930), seed.md BYTE-
+IDENTICAL (md5 a49a844ab2d68ede1c8e877414ab245b; embed champion md5
+59db4251, 252 lines). goal.json differs ONLY in objective text and
+verifier path. loop-kit pinned 880b99e. Preflight through THIS clone
+from a workspace dir: raw AP=0.989952, SCORE: 0.9944 line present,
+bar fail as designed.
+
+Engine per correction-26 rule: launched with EXPLICIT
+--url http://100.78.20.80:8105 (the 3090 engine binds the tailscale
+IP only - 127.0.0.1:8105 has no listener; deviation from the user's
+proposed URL, same engine). Name gate re-checked AT THAT URL against
+live persist argv: id qwen4-35b-a3b. Engine restarted 14:57 UTC after
+the user freed the card; GPU0 dedicated to this run (memory recorded
+at launch). Verification duty: within 10 min of launch, 8105's
+metrics must show this run's prompts (seed-prompt-scale ~5-10k,
+growing) while 8096 shows only the sdssq-16/8096-arm conversations
+(50-86k).
+
+PREDICTIONS: P33-P37 as pre-registered for the 3090 cold arm apply to
+THIS goal (they were written before any scored ask of the qwen4-35b-
+a3b arm; the 8096 arm's disclosed plateau 0.9975-normalized/never-
+cross is a DIFFERENT model and does not amend them). P35's >=700-ask
+threshold was calibrated on program-engine throughput; for 16w record
+measured ask_s (3090 expectation ~60 s grade-bound rounds) and judge
+throughput against the model, not the number.
+
+RESERVED referee family for the 16w closeout: fresh split seeds
+**20270120-27** (8 seeds, first use; md5-mix split, SEED_SPLIT swap
+only, series bytes untouched). NOBODY grades 20270120-27 before the
+16w closeout. Already burned: 20261221-23 (capstone), 20270110-17
+(sdssq-16 8096-arm closeout).
+
+Closeout protocol identical to the Night-16 pre-reg (rc/pgrep/
+run.done gate, archive to results/night16w/, reserved-family paired
+re-grade vs champion10/11 59db4251, P33-P37 with arm labels,
+cpu_margin vs 240 s, append-only results block, commit/push/
+ls-remote).
