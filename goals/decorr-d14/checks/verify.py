@@ -38,7 +38,6 @@ import os
 import pathlib
 import random
 import sys
-
 LOOP_KIT = os.environ.get("LOOP_KIT") or str(pathlib.Path(__file__).resolve().parents[4] / "loop-kit")
 if LOOP_KIT not in sys.path:
     sys.path.insert(0, LOOP_KIT)
@@ -147,10 +146,16 @@ def run_artifact(rank_path, train, test):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "rank.py"
-    ap, floor, err, _cpu = grade(path)
+    rank = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("rank.py")
+    if not rank.exists():
+        print("contract: rank.py missing - reply with exactly one fenced "
+              "block containing the whole file")
+        print("SCORE: 0.00")
+        sys.exit(1)
+    ap, floor, err, _cpu = grade(str(rank.resolve()))
     if err:
-        print(f"FAIL {err}")
+        print(err)
+        print("SCORE: 0.00")
         sys.exit(1)
     print(f"raw AP={ap:.6f}  pass bar={AP_PASS:.4f}  floor={floor:.4f}  "
           f"score={max(0.0, min(1.0, (ap - floor) / (AP_PASS - floor))):.4f}")
