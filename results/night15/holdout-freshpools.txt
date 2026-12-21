@@ -1,0 +1,13 @@
+champion md5: b7c86efbade1d1d370ccbbec1f5b3dd4
+embed md5: 1f240f736a305d338cfeefd6ff659d99
+graded 1500: champion=0.996801  embed=0.751394
+pool 1501: champion=0.998992  embed=0.663455  delta=+0.335537
+pool 1502: champion=0.994056  embed=0.729920  delta=+0.264136
+pool 1503: champion=0.989190  embed=0.793952  delta=+0.195238
+pool 1504: champion=0.993702  embed=0.700927  delta=+0.292774
+pool 1505: champion=0.991184  embed=0.818758  delta=+0.172426
+pool 1506: champion=0.997228  embed=0.827144  delta=+0.170085
+pool 1507: champion=0.994247  embed=0.760932  delta=+0.233315
+pool 1508: champion=0.995132  embed=0.674258  delta=+0.320874
+fresh mean: champion=0.9942 sd 0.0029  embed=0.7462 sd 0.0598  paired delta mean=+0.2480 positive=8/8
+champion on burned calib pool 1509: 0.988064 (true-noise oracle anchor was 0.9049)

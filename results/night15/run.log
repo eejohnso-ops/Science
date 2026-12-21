@@ -1,0 +1,44 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/decorr-d15/goal.json --branches 6 --grade-parallel 3 --max-tokens 24000 --pipeline
+goal: GOAL 15 (overnight climb, cold): qwen4-35b-a3b on the decorr-d15 ruler - synthetic RR-shaped curves,
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/decorr-d15/checks/verify.py  branches 6
+   1 fail score 0.6503 reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s [b0]
+   2 fail score 0.0813 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 24.9s [b1]
+   3 fail score 0.2849 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 22.2s [b2]
+   4 fail score 0.0 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 16.2s [b3]
+   5 fail score None reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 1.7s [b4]
+   6 PASS score 1.0 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 13.4s [b5]
+   7 fail score 0.6503 reuse 0.7728 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 4.6s [b0]
+   8 fail score 0.3627 reuse 0.5697 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 19.3s [b1]
+   9 fail score 0.7281 reuse 0.4499 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 16.7s [b2]
+  10 fail score 0.5449 reuse 0.4731 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 20.2s [b3]
+  11 fail score None reuse 0.892 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 1.8s [b4]
+  12 PASS score 1.0 reuse 0.5526 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 21.2s [b5]
+  13 fail score 0.698 reuse 0.9504 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.7s [b0]
+  14 fail score 0.5438 reuse 0.9827 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 5.8s [b1]
+  15 fail score 0.7416 reuse 0.9843 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.7s [b2]
+  16 fail score 0.9554 reuse 0.9856 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.7s [b3]
+  17 fail score None reuse 0.9831 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 1.5s [b4]
+  18 PASS score 1.0 reuse 0.9903 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 16.3s [b5]
+reseed(fresh): retired b4, seeded b6 from the seed prompt (best score stuck 2 rounds)
+  19 fail score 0.698 reuse 0.9783 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.6s [b0]
+  20 fail score 0.4828 reuse 0.9846 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 5.8s [b1]
+  21 fail score 0.0565 reuse 0.9867 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.7s [b2]
+  22 PASS score 1.0 reuse 0.9878 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 10.4s [b3]
+  23 fail score 0.0 reuse 0.9926 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 20.6s [b5]
+  24 fail score 0.6503 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 4.1s [b6]
+branch: retired b1, forked b5 -> b7
+  25 fail score 0.698 reuse 0.9721 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.5s [b0]
+  26 fail score 0.7188 reuse 0.9886 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 9.4s [b2]
+  27 PASS score 1.0 reuse 0.9945 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.0s [b3]
+  28 fail score 0.6503 reuse 0.9892 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.4s [b5]
+  29 fail score 0.6503 reuse 0.775 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 5.1s [b6]
+  30 PASS score 1.0 reuse 0.999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 18.0s [b7]
+reseed(elite): retired b0, seeded b8 from the archived best (score 1.0) (best score stuck 4 rounds)
+  31 fail score 0.0383 reuse 0.9899 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 10.0s [b2]
+  32 PASS score 1.0 reuse 0.9951 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s [b3]
+  33 fail score 0.072 reuse 0.9168 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 13.1s [b5]
+  34 PASS score 1.0 reuse 0.9503 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 13.7s [b6]
+  35 PASS score 1.0 reuse 0.8414 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 20.0s [b7]
+  36 fail score 0.0 reuse 0.5419 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 23.1s [b8]
+branch: retired b2, forked b7 -> b9
+box totals over the run: prompt 474786 reused 460933 reuse 0.9708

@@ -1,0 +1,16 @@
+{
+  "status": "clean scored exit (rc=0, pass-stop at iteration 36 = min_iterations)",
+  "run_done": "rc=0 at=2026-12-21T03:51:36Z",
+  "champion": {
+    "branch": "b5",
+    "ask": 1,
+    "md5": "b7c86efbade1d1d370ccbbec1f5b3dd4",
+    "graded_pool_1500_raw": 0.996801,
+    "fresh_pools_mean": 0.9942,
+    "fresh_sd": 0.0029
+  },
+  "first_pass_iteration": 6,
+  "total_wall_s": 424.5,
+  "iterations": 36,
+  "cpu_margin": "2% of 120 s"
+}

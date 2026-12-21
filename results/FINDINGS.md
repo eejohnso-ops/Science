@@ -2858,3 +2858,67 @@ PREDICTIONS (locked before first scored ask):
 Closeout protocol: as Night-14's, with the correction-25 preflight
 evidence and pool-family disclosure; archive to results/night15/;
 ls-remote verification after push (branch: master).
+
+### Night-15 results (2026-12-21): clean pass-stop at iteration 36 - and the ruler was ALREADY TOO EASY; the overnight-economics model was wrong by ~100x
+
+Goal decorr-d15, launched 03:41-ish UTC, exited rc=0 at 03:51:36Z
+(run.done): PASS at first permitted stop - min_iterations 36 reached and
+the first pass came at ITERATION 6 (branch b5, its FIRST ask on that
+branch; champion md5 b7c86efbade1d1d370ccbbec1f5b3dd4, graded pool 1500
+raw **0.996801**). 36 iterations in 424 s of wall.
+
+PREDICTION VERDICTS:
+- P28 SHORTCUT: HIT on appearance (fine-grid + a1-normalized-ratio
+  artifact present by ask 6), MISS on landing: it did not land in
+  0.84-0.90, it landed at 0.9968. The d14 metric-fix lesson held family-
+  wide and then some.
+- P29 BAR: **FAILS as prediction - the bar 0.9000 was crossed at ask 6**
+  with 0.9968, and the artifact exceeds the disclosed true-noise oracle
+  anchor 0.9049 on the graded pool AND 0.9881 on the burned calibration
+  pool 1509. Mechanism forensics (per the pre-registered branch of P29):
+  the champion does a 1000-step grid + ±50 refinement (locks periods to
+  ~1e-4 d) and scores (h2^2+h3^2)/h1^2. There was no deep noise-inference
+  stage - the anchor trio (0.8660/0.8815/0.9049) was a set of WEAK
+  ESTIMATORS, not a Bayes bound: at full period resolution the class
+  distributions barely overlap (the jitter U[0.4,1.3] low tail 0.20 vs
+  sinusoid ceiling 0.10 stays separable at N~150-250 epochs with sigma
+  <=0.05). Correction cascade: correction 25's lesson REPEATED -
+  a third calibration pass still under-set the ceiling. The signal-
+  overlap knob must be sized by BAYES-SEPARATION arithmetic (tail overlap
+  vs per-curve SNR), not by what a hand-built corrected rule achieves.
+- P30 TRANSFER: HIT emphatically - reserved pools 1501-1508 (artifact
+  first use), champion fresh mean 0.9942 sd 0.0029 vs embed 0.7462 sd
+  0.0598, paired deltas positive 8/8, mean +0.2480 (per-pool table in
+  results/night15/holdout-freshpools.txt).
+- P31 MECHANISM: lineage = fine grid + normalization, NO noise stage;
+  champion 0.9881 on 1509 vs oracle anchor 0.9049 -> the pre-registered
+  correction triggers: the oracle anchor was an estimator bound, not a
+  Bayes bound. The label-reversal trap AGAIN never triggered: the
+  embed's ranking direction was already correct (class 1 = harmonic-
+  rich), so the undisclosed reversal changed nothing for this family -
+  construction check FAILED as a trap (it remains only a fairness guard
+  against textbook-transfer).
+- P32 CPU: HIT - champion 2% of 120 s.
+
+THE OVERNIGHT-ECONOMICS FINDING (the real headline of the night): the
+budget model "44 asks x ~16 min = 12 h" was wrong. Measured on this run:
+ask_s mean 9.2 s (min 1.5, max 23.5), grade_s mean 2.8 s, total 424 s
+for 36 iterations. With prefix-cache reuse 0.97 and short artifact
+outputs (~7k tokens/branch), this engine clears 5 asks/minute. A genuine
+12-hour scored run needs ~2,000 iterations or an output-token cap per
+ask two orders of magnitude larger - budget sizing must be MEASURED
+(ask_s x iterations), not assumed from wall-clock folklore. (The gaia-era
+"~16 min per ask" memory conflated wall-clock round latency under GPU
+load with ask time.)
+
+PROGRAM STATE AFTER NIGHT 15: two rulers built tonight were each solved
+cold within 6 asks (d14 invalid, d15 valid but ~100x too soft). The
+ruler-construction failure is now the binding constraint, not the loop:
+every synthetic ruler whose class signal is harmonic-ratio at high SNR
+is one metric fix away from ceiling. Next ruler must compute its bar
+from a BAYES-arithmetic ceiling (class-overlap integral vs per-curve
+SNR at matched grid resolution), with the bar set just under THAT, and
+the run sized by measured ask_s. All Night-15 evidence:
+results/night15/ (run.log, transcript.jsonl, champion, meta, fresh-pool
+table). Watchdog v2 behaved correctly on both the interrupted d14 run
+and this clean exit.
