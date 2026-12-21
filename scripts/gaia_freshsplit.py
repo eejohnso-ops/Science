@@ -55,6 +55,8 @@ ARTIFACTS = {  # label -> (path or None for the seed embed, expected md5)
     "night8D": (ROOT / "results/night8/best/rank.py", "e0e5934cc66f682546e160a33ac182dc"),
     "champ12": (ROOT / "results/night12/champion_b4bf5b69.py", "b4bf5b69aa337083b246cdbfe9d59455"),
     "night6best": (ROOT / "results/night6/best/rank.py", None),
+    "champ13": (ROOT / "results/night13/champion_8aeb6411.py", "8aeb6411b4b264988c94ff409c1357d7"),
+    "authorN1": (ROOT / "results/night13/author_nharm1_variant.py", None),
 }
 PERIOD_DERIVED = ["period", "amp1", "h_ratio", "h3_ratio", "amp_norm", "bin_var", "grad_asym"]
 
