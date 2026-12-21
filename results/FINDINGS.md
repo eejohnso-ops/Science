@@ -2998,3 +2998,34 @@ run.done + pgrep; archive run.log/transcript/champion(_meta) to
 results/night16/; reserved-family paired re-grade vs champion10/11 via
 the pinned clone (seeds + per-seed outputs disclosed); P33-P37 judged;
 cpu_margin; append-only results block; commit + push + ls-remote verify.
+
+### Correction 26 (2026-12-21 14:55 UTC, MID-RUN, sdssq-16): wrong engine - the whole run is the program-engine arm, not the 3090 cold arm
+
+Discovered while answering "can I use the 3090?": engine 8105's own
+metrics show its LAST request at 00:58 UTC, before this run started
+(04:32). launch_goal.sh passed no --url, so persist used its default
+http://127.0.0.1:8096 - the program engine, advertised id
+qwen4exp-node0. 8096's request log (live prompts 48k-86k tokens at
+~30 s intervals through rounds 78-82) matches the run exactly. The
+pre-launch name-gate curl checked 8105's advertised id - the WRONG
+engine for the URL persist actually used. persist.py has no model
+gate in code; the gate was always manual and I pointed it at the
+wrong port.
+
+Consequences, recorded honestly:
+- all 486+ scored asks came from qwen4exp-node0 on the big GPU
+  (GPU1); the 3090 engine sat idle all day;
+- the run is NOT the planned 3090 qwen4-35b-a3b climb. P33-P37
+  judged at closeout carry the arm caveat; the cold-arm question
+  stays UNTESTED (re-run requires --url AND a user decision, since
+  the 3090 has been freed for user work at their request -
+  llm-serve-qwen4-3090 stopped 14:55 UTC, GPU0 at 559 MiB);
+- the data is still a valid overnight qwen4exp-node0 arm on the
+  bar-0.9930 design: plateaued 0.9975 normalized (~raw 0.9916,
+  +0.0016 over champion 0.989952) from ask ~420 on, never crossing;
+- economics differ from the pre-reg model (measured ask_s ~26 s on
+  8096 vs ~60 s sdssq-era expectation on the 3090).
+
+New standing rule: a scored launch must pass --url EXPLICITLY, and
+the name gate must curl /v1/models at the URL string read back from
+the live persist process (ps argv), never at a remembered IP.
