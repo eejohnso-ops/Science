@@ -3268,3 +3268,31 @@ closeout is not in this file and results/night16/ does not exist.
 d5103d2 lists family A as burned by that closeout. Whether family A has
 been graded must be stated in the sdssq-16 closeout, with the time and
 outputs of any grading already done.
+
+### Correction 27 (2026-12-21 23:10 UTC): family A was NOT burned; dual-session provenance; watchdog collision
+
+- d5103d2's "Already burned: ... 20270110-17 (sdssq-16/8096-arm
+  closeout)" was PREMATURITY, not a fact: the sdssq-16 closeout never
+  executed. No grader has ever touched 20270110-17 (nothing in
+  results/, scripts/ or goals/ references it as graded). Family A is
+  first-used NOW by scripts/familyA_holdout16.py as part of the
+  sdssq-16 closeout; its window is logged in the output header.
+- Why the closeout never ran: aut_296e105ff001 (night16-closeout-
+  watchdog) polled 480 times then EXPIRED at 20:34 UTC; its predicate
+  matched "sdssq-16" as a substring, so from 16:15 it saw the live
+  sdssq-16w entries and stayed in the alive branch forever. Lesson
+  for watchdog v3: exact goal-name match, and expiry must be derived
+  from the run's own deadline, never a fixed offset.
+- Dual-session record: 86ac196 (P38-P42) and ea66e03 (addendum) were
+  authored by a parallel Claude session at the user's request; both
+  P-blocks predate 16w's first scored ask (16:15), so the
+  pre-registration discipline held. The 16w watchdog
+  (aut_2996343b5001c3) was updated to judge BOTH blocks with the
+  P41(b) arm-comparison rule (>=12/16 leads AND mean paired delta
+  >0.0005 on each family A and B, else "no detectable arm
+  difference").
+- Memoization metric, per the parallel session's note: the 95%
+  figure measures file-unchanged samples, not confirmed repeated
+  grades (close proxy here since the verifier re-runs each branch's
+  current file every round, but a real cache design must log artifact
+  md5 AT GRADE TIME and count actual repeats).
