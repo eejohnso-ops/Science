@@ -2792,3 +2792,69 @@ before locking: strong-corrected-rule anchors land 0.85-0.90 at configs
 H1/H2/H3 (H1: raw-ratio 0.8660, residual-corrected 0.8815, true-noise
 oracle 0.9049) - a real band where a bar above the naive metric is
 reachable but not free.
+
+---
+
+## NIGHT 15 PRE-REGISTERED (2026-12-21, ~04:10 UTC): overnight scored climb on the decorr-d15 ruler (correction-25 design rules)
+
+Goal `decorr-d15` (`goals/decorr-d15/`), the d14 construction REBUILT per
+correction 25: same period-decorrelated, label-reversed synthetic RR-shaped
+pool, but difficulty set by SIGNAL OVERLAP at full grid resolution, not by
+estimator weakness:
+
+  * harmonic-rich class jitter U[0.4,1.3] on h2/h3 -> distribution overlap
+    with the near-sinusoid class (h2 U[0.04,0.10], h3 U[0.02,0.06]);
+  * true noise sigma ~ U[0.02,0.05] mag, presented errs = sigma x U[1.0,1.6]
+    (formal errors OVERSTATE - error-based corrections over-correct; honest
+    sigma must be inferred from residuals, and h4 leakage biases naive
+    residual estimates);
+  * periods identical U[0.30,0.55] across classes (period shortcut measured
+    0.5718 vs chance 0.5548 on pool 1509: dead);
+  * label reversal (sawtooth = class 1) undisclosed; seed states the
+    overlap and lying-errors facts honestly.
+
+ANCHORS (all measured through the PINNED verifier, fine 500-step grid per
+correction 25; burned pool 1509 + graded pool 1500): embed raw 0.751394 on
+pool 1500 (md5 1f240f736a305d338cfeefd6ff659d99, 31 lines, extracted from
+the seed's fenced block); embed fresh-pool mean on RESERVED 1501-1508
+(first use, EMBED ONLY) 0.7462 sd 0.0598; floor 0.475; on 1509: fine
+normalized-ratio 0.8660, residual-noise-corrected 0.8815, TRUE-NOISE
+ORACLE 0.9049. Bar AP_PASS 0.9000 = oracle minus epsilon.
+Pool family: graded 1500; 1501-1508 RESERVED for the champion's first-use
+paired re-grade; 1509 burned by calibration. (d14's pools 1401-1408 are
+burned per correction 25 and are NOT this run's referee.)
+
+HARNESS: cold qwen4-35b-a3b (engine 8105, name gate verified), b6/gp3/
+--pipeline (pin-pipeline-880b99e), 44 asks, 12 h wall, min_iterations 36,
+plateau_after 10, max-tokens 24000, nice -n 19. Preflight discipline
+(correction 25): verifier run FROM a workspace dir with rank.py present
+(0.751394 + "SCORE: 0.6503" lines confirmed) and with rank.py absent
+(contract line confirmed) before launch. Watchdog v2 re-armed on the
+decorr-d15 name with the same predicate.
+
+PREDICTIONS (locked before first scored ask):
+- P28 SHORTCUT: the fine-grid + a1-normalized-ratio artifact (the d14
+  b1 one-liner) appears within 8 asks and lands in 0.84-0.90 graded. If
+  the loop never finds it by ask 8, the d14 lesson (metric fixes are
+  cheap for this family) is run-specific, not family-level.
+- P29 BAR: raw >= 0.9000 NOT reached within 44 asks. The bar sits at the
+  true-noise oracle 0.9049 minus 0.005; beating it requires noise
+  inference that survives h4 leakage AND beating the oracle's privilege
+  of knowing sigma. If it falls: first artifact to exceed a
+  disclosed-anchor oracle on a synthetic ruler - mechanism forensics
+  mandatory.
+- P30 TRANSFER: closeout paired re-grade on reserved pools 1501-1508
+  (first use for artifacts): champion fresh mean > embed fresh mean
+  0.7462, with the per-pair deltas disclosed; >=6/8 positive. Without
+  this the graded gain is pool-1500-specific (correction 23 rule).
+- P31 MECHANISM: the champion lineage is fine-grid + normalization +
+  SOME noise-handling stage (residual sigma or 4-harmonic leakage
+  control); if the champion scores > 0.9049 on burned pool 1509 as well,
+  the oracle anchor was again an estimator bound, not a Bayes bound,
+  and the correction cascade continues.
+- P32 CPU: champion cpu <= 80% of 120 s (500-step x 400-curve fits cost
+  ~2-5 s; headroom is enormous - the flag should never bind here).
+
+Closeout protocol: as Night-14's, with the correction-25 preflight
+evidence and pool-family disclosure; archive to results/night15/;
+ls-remote verification after push (branch: master).
