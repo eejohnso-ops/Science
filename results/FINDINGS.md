@@ -2459,3 +2459,56 @@ Locked reads (written before implementation):
 GPU duty-cycle caveat stays honest either way: utilization is the
 SERIES of model and verifier phases; pipelining raises overlap,
 not model fraction alone.
+
+### Throughput probe results (2026-12-21): per-branch pipelining - WIN in the wave-heavy regime, FLAT where waves=1; GPU duty ceiling is workload physics, not scheduling
+
+Implementation: loop-kit 880b99e --pipeline (default OFF). Correctness
+gate green FIRST (test_pipeline_same_rows_and_overlap: rows score-
+identical at gp1 and gp3, each branch graded exactly once, overlap
+measurable at gp1; 79/79 suite). Live cells, pinned rulers, engine
+8105, launched 00:14/00:26 UTC:
+
+cell 1 gaia (dr4-climb seed, b6/gp3/mt24000): 24 asks / 10.5 min =
+  137 asks/h vs control crossgaia-12b 30 asks / 21.5 min = 84 asks/h
+  = **1.64x**. Round wall 157 s vs 255 s. nvidia duty sampled through
+  the cell: 9/12 windows at 99-100% (sum ask_s 429 s / 628 s wall =
+  68% engine-busy) vs the control regime where asks and grading never
+  overlapped across the second grading wave.
+cell 2 sdssq (goal-11 clone, b3/gp3): 18 asks / 17.4 min = 62 asks/h
+  vs control sdssq-11 24 asks / 22.9 min = 63 asks/h = **0.99x**.
+  Util sampling: only 4/30 windows >=50%.
+
+MECHANISM OF THE RESULT (the honest general rule): pipelining deletes
+ONLY the surplus of ceil(branches/grade_parallel) - 1 grading waves
+that used to serialize after the ask phase. gaia b6/gp3: 2 waves -> 1,
+gain 1.64x. sdssq b3/gp3: 1 wave -> 1, gain zero. Cross-round overlap
+(ask round k+1 while round k grades) is structurally impossible:
+round k+1's prompt contains round k's verifier feedback - the
+dependency is the science. Therefore:
+- GPU duty ceiling = model/(model+grade) share of serial work
+  (sum ask_s / sum grade_s: gaia 0.28, sdssq 0.13): in answer-light
+  regimes the 3090 is genuinely NOT needed; pushing utilization
+  there is chasing a metric, not science. In answer-heavy regimes
+  pipelining recovers most of it (gaia: ~68% engine-busy achieved).
+- Metric caveat (disclosed): the monitor's exclusive model/verifier
+  phase fractions BREAK under overlap (both busy at once): both cells
+  read "model 0.12" regardless of duty. nvidia sampling + ask_s/
+  grade_s sums are the valid instruments; monitor phase split should
+  be re-cut as concurrent sets (follow-up, cosmetic).
+- Pre-registered reads revisited: throughput >=1.5x met (cell 1);
+  the "model-phase >=70% (monitor)" criterion is VOID as written -
+  its metric is invalid under pipelining; replaced by sampled duty
+  and disclosed, not re-scored retroactively. sdssq cell reads FLAT
+  exactly as the pre-registration's FLAT branch anticipated.
+- Control correction (in-tree): cell 2 goal.json objective text says
+  control "18 asks ~54 min, ~20/h" - WRONG (scratch text written
+  pre-run); actual monitor-measured control is 24 asks / 22.9 min =
+  63/h. Probe goals are not scored science; corrected here.
+
+Decision per pre-registration: WIN in the wave regime -> --pipeline
+adopted for future goals WITH branches > grade_parallel (pin-pipeline-
+880b99e cut for next scored runs); where branches <= grade_parallel
+it is inert and stays off. Science runs keep determinism caveats:
+T=1.0 replies were NOT reproducible between control and cell (engine
+seeds best-effort under concurrency - already known from program-2
+repeat arms), so probes may not be score-compared, only rate-compared.

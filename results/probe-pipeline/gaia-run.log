@@ -1,0 +1,32 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/probe-pipe-gaia/goal.json --url http://100.78.20.80:8105 --branches 6 --grade-parallel 3 --max-tokens 24000 --pipeline
+note: min_iterations 40 exceeds the iteration budget 24; the budget wins
+goal: THROUGHPUT PROBE cell 1 (not a scored science goal): gaia dr4-climb workload identical to crossgaia-
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-climb/checks/verify.py  branches 6
+   1 fail score 0.9407 reuse 0.0 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 89.5s [b0]
+   2 fail score 0.8322 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 92.1s [b1]
+   3 fail score 0.0 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 31.0s [b2]
+   4 PASS score 1.0 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 49.3s [b3]
+   5 fail score 0.9342 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 95.9s [b4]
+   6 fail score 0.9616 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 77.7s [b5]
+   7 fail score 0.0 reuse 0.5075 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 135.1s [b0]
+   8 fail score None reuse 0.4643 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 2.0s [b1]
+   9 fail score 0.9685 reuse 0.4017 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 117.2s [b2]
+  10 PASS score 1.0 reuse 0.5711 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 52.2s [b3]
+  11 fail score 0.982 reuse 0.5029 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 27.6s [b4]
+  12 fail score 0.9843 reuse 0.4905 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 34.8s [b5]
+  13 fail score 0.9344 reuse 0.3994 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 27.1s [b0]
+  14 fail score 0.9587 reuse 0.4622 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 85.8s [b1]
+  15 fail score 0.9597 reuse 0.2823 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 119.4s [b2]
+  16 PASS score 1.0 reuse 0.3998 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 52.9s [b3]
+  17 fail score 0.9765 reuse 0.3639 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 31.4s [b4]
+  18 fail score 0.9804 reuse 0.3563 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 30.6s [b5]
+reseed(fresh): retired b0, seeded b6 from the seed prompt (best score stuck 2 rounds)
+  19 fail score 0.9996 reuse 0.968 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 89.0s [b1]
+  20 fail score 0.0 reuse 0.9798 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 147.7s [b2]
+  21 PASS score 1.0 reuse 0.9973 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 50.7s [b3]
+  22 fail score 0.9844 reuse 0.9776 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 26.4s [b4]
+  23 fail score 0.9843 reuse 0.9777 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 26.2s [b5]
+  24 fail score 0.0 reuse 0.9989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 56.7s [b6]
+branch: retired b2, forked b3 -> b7
+stop: budget - iterations 24
+box totals over the run: prompt 243091 reused 161551 reuse 0.6646

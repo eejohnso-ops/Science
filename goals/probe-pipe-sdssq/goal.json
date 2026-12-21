@@ -1,0 +1,33 @@
+{
+  "objective": "THROUGHPUT PROBE cell 2 (not a scored science goal): sdssq-11 workload identical (pinned 0.9893 verifier, b3/gp3) with --pipeline ON, 18 asks fixed. Control: sdssq-11 itself (18 asks in ~54 min, grade-bound; GPU idle during 240 s grades).",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 7200,
+    "iterations": 18,
+    "output_tokens": 300000,
+    "context_tokens": 100000
+  },
+  "stop": {
+    "plateau_after": 99,
+    "min_iterations": 40
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/sdssq-11/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}

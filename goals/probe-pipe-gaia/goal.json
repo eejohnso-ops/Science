@@ -1,0 +1,33 @@
+{
+  "objective": "THROUGHPUT PROBE cell 1 (not a scored science goal): gaia dr4-climb workload identical to crossgaia-12b (seed byte-identical, pinned climb verifier, b6/gp3/max-tokens 24000) with --pipeline ON. Fixed 24 asks (budget stop; min_iterations set past budget). Control: crossgaia-12b itself (model phase 39.9 pct, ~85 asks/h, 30 asks in 21.3 min).",
+  "prompt_file": "seed.md",
+  "target_file": "rank.py",
+  "sampling": {
+    "temperature": 1.0
+  },
+  "budget": {
+    "wall_s": 7200,
+    "iterations": 24,
+    "output_tokens": 600000,
+    "context_tokens": 120000
+  },
+  "stop": {
+    "plateau_after": 99,
+    "min_iterations": 40
+  },
+  "branch": {
+    "reseed_after": 2,
+    "nudge_after": 2,
+    "diverse_retire": true,
+    "elite_reseed": true,
+    "ticket_floor": 4
+  },
+  "verifier": {
+    "cmd": [
+      "python3",
+      "/home/eejohnso/Projects/Science/goals/rrlyrae-modes-dr4-climb/checks/verify.py"
+    ],
+    "timeout_s": 900
+  },
+  "model": "qwen4-35b-a3b"
+}
