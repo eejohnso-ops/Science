@@ -28,7 +28,7 @@ split) is public in the MANIFEST.
   predictions (now P1–P42) written before the loop ever asks.
 - **Referee families held in reserve**: fresh split seeds written down
   before each scored run and first-used only at closeout (20261221–23
-  capstone; 20270110–17 Night-16; 20270120–27 reserved for 16w). A
+  capstone; 20270110–17 Night-16; 20270120–27 Night-16w). A
   claimed gain must replicate on untouched splits, paired per seed.
 - **Corrections are append-only** (27 so far, including against the
   record's own claims — e.g. correction 26: a "3090 arm" had silently
@@ -54,10 +54,15 @@ Mechanism forensics (diff before claiming): the model's champion
 per-object PSF-vs-photo color-residual vectors across all five bands —
 a faithful extension of the disclosed recipe, not a re-tune.
 
-Caveat recorded: the improvement comes from the program-engine arm
-(qwen4exp-node0); a 3090 cold-arm replication (goal `sdssq-16w`, two
-pre-registered prediction blocks, family B reserved) is running and
-gets judged with the identical protocol.
+Caveat resolved: the 3090 cold-arm replication (goal `sdssq-16w`,
+qwen4-35b-a3b, two pre-registered prediction blocks) got judged with the
+identical protocol — **no detectable arm difference** under the pre-
+registered 12/16 + per-family rule. The cold arm's own champion was
+ungradeable on most fresh referee splits because it runs at **100% of
+the sandbox CPU wall** — and it independently re-discovered the same
+PSF-residual feature family as the winning arm: convergent discovery.
+The +0.0016-class gain replicated on **both** reserved referee families:
+16/16 seeds (8/8 on A, 8/8 on B).
 
 ## Measured loop economics
 

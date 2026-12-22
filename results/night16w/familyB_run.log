@@ -1,0 +1,29 @@
+final round 91: 6 candidate files
+graded-split b58: raw=None md5=f66cee05 err=runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap
+graded-split b61: raw=None md5=562a45ff err=runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap
+graded-split b62: raw=0.990773 md5=3a2da97a err=None
+graded-split b63: raw=None md5=7b073d52 err=runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap
+graded-split b64: raw=None md5=7972ef29 err=runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap
+graded-split b65: raw=0.991232 md5=a608a322 err=None
+champion: {'raw': 0.9912321249252102, 'md5': 'a608a32236dbf49abbe7cbb5ba3a2ff1', 'path': '/home/eejohnso/Projects/Science/goals/sdssq-16w/workspace/b65/rank.py', 'ask_i': 537}
+B {'seed': 20270120, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9916550420731614, 'err_x': None, 'embed': 0.9898476331561711, 'err_e': None}
+B {'seed': 20270121, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9925140026062051, 'err_x': None, 'embed': 0.9908251600259811, 'err_e': None}
+B {'seed': 20270122, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9926947823359494, 'err_x': None, 'embed': 0.9912414349917434, 'err_e': None}
+B {'seed': 20270123, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9925221459073725, 'err_x': None, 'embed': 0.9909642812331414, 'err_e': None}
+B {'seed': 20270124, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9925504596267917, 'err_x': None, 'embed': 0.9910895193005791, 'err_e': None}
+B {'seed': 20270125, 'champ16w': 0.9916584946290882, 'err_w': None, 'champ8096': 0.9923006158031361, 'err_x': None, 'embed': 0.9907289153263598, 'err_e': None}
+B {'seed': 20270126, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9923282321371655, 'err_x': None, 'embed': 0.9906431899414323, 'err_e': None}
+B {'seed': 20270127, 'champ16w': None, 'err_w': 'runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap', 'champ8096': 0.9927691677216662, 'err_x': None, 'embed': 0.9912302630819556, 'err_e': None}
+A(post-hoc) 20270110 0.9910092448223279 None
+A(post-hoc) 20270111 0.992455020595139 None
+A(post-hoc) 20270112 0.9928023725697543 None
+A(post-hoc) 20270113 0.9922025838726716 None
+A(post-hoc) 20270114 0.9912223198457046 None
+A(post-hoc) 20270115 0.9919972773097476 None
+A(post-hoc) 20270116 0.9921160405071854 None
+A(post-hoc) 20270117 0.9926808053199663 None
+{'pair': '16w(3090) vs 8096', 'leads_of_16': 0, 'mean_delta_per_family': {'A': -0.000442, 'B': -0.000642}, 'arm_rule': '16w(3090) vs 8096: NO detectable arm difference'}
+{'pair': '8096 vs 16w(3090)', 'leads_of_16': 9, 'mean_delta_per_family': {'A': 0.000442, 'B': 0.000642}, 'arm_rule': '8096 vs 16w(3090): NO detectable arm difference'}
+{'pair': '16w(3090) vs embed', 'leads_of_16': 9, 'mean_delta_per_family': {'A': 0.001114, 'B': 0.00093}, 'arm_rule': '16w(3090) vs embed: NO detectable arm difference'}
+{'pair': '8096 vs embed', 'leads_of_16': 16, 'mean_delta_per_family': {'A': 0.001556, 'B': 0.001596}, 'arm_rule': '8096 vs embed: better'}
+window: {'start_utc': '2026-12-22T04:25:38Z', 'end_utc': '2026-12-22T05:35:49Z'}

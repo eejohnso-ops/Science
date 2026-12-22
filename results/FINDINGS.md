@@ -3427,3 +3427,79 @@ Probe lessons (watchdog-v3 family): read the error BODY (the lang=ADQL hint
 was served to us in a VOTable), test protocol failure before trusting a
 negative verdict, and never trust piped exit codes. scripts/q_probe_gaia.py
 updated to the working v2.
+
+## NIGHT 16w RESULTS (appended 2026-12-22 05:50 UTC): the 3090 COLD ARM
+## (qwen4-35b-a3b @ 100.78.20.80:8105) - judged on BOTH pre-reg blocks
+
+Arm: qwen4-35b-a3b on the RTX 3090, launched 16:15 UTC 2026-12-21 with
+explicit --url (correction-26 rule honored); closed correctly by the
+watchdog (name-collision lesson honored). Run record: STOPPED AT WALL
+(rc=1, 2026-12-22T04:22:08Z, 43606 s > 43200 s budget) - no PASS ever.
+537 scored asks, 91 rounds, ZERO passes. Zeros 231 (43.0%!) vs the 8096
+arm's 23%: ~194 are CPU-cap-kill-shaped (grade_s > 200 s) - the cold arm
+persistently wrote heavier artifacts. Measured: median ask_s 13.9,
+median grade_s 228.7, 44.8 asks/h.
+
+CHAMPION (fresh re-grade through the run's own pinned verifier clone,
+md5 8720b850 asserted in-script, ties keep first): b65 final,
+md5 a608a32236dbf49abbe7cbb5ba3a2ff1, raw **0.991232** on the graded
+split (normalized best seen 0.9973 at ask 469). NOTE: 4 of the 6
+final-round files (b58,b61,b63,b64) were CPU-cap-killed on the fresh
+re-grade - this arm lived on the physics edge of the sandbox.
+
+VERDICTS - both blocks, per the merged judgment rule (neither dropped):
+- P38 = P33 BAR: **HIT** (0.991232 < 0.9930).
+- P39 = P34 PLATEAU: **HIT** (in [0.9899, 0.9930)). P39's not-a-prediction
+  clause, report-only: 16w graded best 0.991232 vs 8096 arm's 0.991641.
+- P40 ECONOMICS: **HIT** (median ask_s 13.9 <= 18; 44.8 asks/h within
+  +/-20% of 47/h). GPU duty measured from monitor samples: engine 8105
+  busy 19.1% of wall (generating 14.4% + reading 4.8%), GPU0 mean util
+  17.9%, persist wall 95% in verifier phases. The GRADE-BOUND model is
+  confirmed to absurdity: a 2x faster engine bought almost nothing.
+- P35 (as amended by d5103d2 - judged vs the model, not 700): **HIT**.
+- P41(a) = P36-rule transfer, on FAMILY B (20270120-27, FIRST USE here,
+  window 04:25-05:36 UTC, 4 workers nice 19): **INDETERMINATE -
+  measurement failure**. The 16w champion was CPU-cap-killed on 7/8 B
+  grades (runtime straddles 240 s; cpu_margin says 100%, see P42). Only
+  seed 20270125 gradeable: 16w 0.991658 vs embed 0.990729 (+0.00093,
+  n=1 supports). The >=5/8 clause (triggered by the +0.00128 graded gain)
+  could not be evaluated. Per-seed disclosure in
+  results/night16w/familyB-holdout.jsonl. Post-hoc addendum (burned
+  family A, exploratory per correction 23, labeled): b65 graded on 8/8 A
+  splits and beat embed 8/8, mean +0.001114 - the failure is CPU physics
+  at grade time, not model quality. (b65 survives on every A split and
+  dies on 7/8 B splits: a runtime cliff exactly at the wall.)
+- P41(b) ARM RULE (16 seeds = A+B, >=12 leads AND >0.0005 mean delta on
+  EACH family): verdict **"no detectable arm difference"** (8096 leads
+  9/16, mean deltas +0.000442 A / +0.000642 B - short of 12 leads).
+  Honest note: the comparison was lopsided - 16w's champion was
+  gradeable on only 9/16 pairs. Fallback verdict, as pre-registered,
+  is valid not failure.
+- P42 = P37 CPU: **FAILS / FLAGGED**: cpu_margin 240-240 s of 240 =
+  **100%** - worst margin in program history; the causal explanation
+  for the P41(a) measurement failure above.
+
+HEADLINE THE OTHER ARM WON (family B's first use double-confirming the
+8096 result): on 16w's own reserved family B, the sdssq-16 (8096-arm)
+champion 8290667b beat embed 59db4251 on **8/8 B seeds**, deltas
++0.001454 to +0.001807, mean **+0.001596** - the +0.0016-class transfer
+replicates on a SECOND untouched family: 16/16 across A+B combined.
+Per the P41(b) rule machinery: "8096 vs embed: better".
+
+MECHANISM (diff-before-claim per P41(a), since graded gain >0.001):
+16w champion 295 lines, similarity 0.69 to the seed embed and only 0.44
+to the 8096 champion, yet it INDEPENDENTLY builds the same model-vs-psf
+color-residual feature family (dm vectors across 5 bands plus their
+products, differences and moments: mean_dm, var_dm, sqrt(mean^2+var)).
+Two different models, one seed lineage, same extension of the disclosed
+recipe: convergent discovery, and still not "from nothing" - the
+disclosed recipe's feature-vector pattern made the door.
+
+REFEREE LEDGER: family B (20270120-27) now BURNED (first use this
+closeout). All reserved families are exhausted: any future scored run
+must mint fresh families at launch, pre-registered, before ask 1.
+
+Artifacts: results/night16w/ = run.log, transcript.jsonl, run.done.txt,
+final_workspace/ (6 files), champion_b65_0p9912.py, champion_meta.json,
+familyB-holdout.jsonl (all seeds + verdicts + window), familyB_run.log,
+cpu_margin_b65.txt.
