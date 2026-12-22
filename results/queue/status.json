@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2089479,
- "updated": "2026-12-22T04:33:48Z",
+ "daemon_pid": 2415460,
+ "updated": "2026-12-22T13:20:21Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -99,15 +99,30 @@
    "id": "q8-gaia-ladder-v2",
    "title": "gaia ladder v2: boost fixed (logit gradient + SS gain bug) - the real feasibility verdict",
    "cmd": "python3 -u scripts/q_gaia_ladder.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q8-gaia-ladder-v2.log",
    "pid": 2089507,
    "started": "2026-12-22T04:33:43Z",
-   "ended": null,
-   "exit": null,
+   "ended": "2026-12-22T05:15:59Z",
+   "exit": 0,
    "log_handle_open": true,
-   "last_line": "slice rows=50001 features=54 label_cols=7",
-   "updated": "2026-12-22T04:33:48Z"
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/gaia_vari/ladder.md",
+   "updated": "2026-12-22T05:15:54Z"
+  },
+  "q9-gaia-harvest": {
+   "id": "q9-gaia-harvest",
+   "title": "ruler slice: 200k vari_summary rows, no filter, md5-pinned (Track-1 input)",
+   "cmd": "python3 -u scripts/q_gaia_harvest.py",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q9-gaia-harvest.log",
+   "pid": 2415488,
+   "started": "2026-12-22T13:15:41Z",
+   "ended": "2026-12-22T13:17:26Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/data/gaia_vari/ruler200k.tsv: 50001 rows, md5 3462969ec8f664b3be55624c6c5d5eb6",
+   "updated": "2026-12-22T13:17:21Z"
   }
- }
+ },
+ "note": "chain complete"
 }

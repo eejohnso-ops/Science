@@ -3503,3 +3503,29 @@ Artifacts: results/night16w/ = run.log, transcript.jsonl, run.done.txt,
 final_workspace/ (6 files), champion_b65_0p9912.py, champion_meta.json,
 familyB-holdout.jsonl (all seeds + verdicts + window), familyB_run.log,
 cpu_margin_b65.txt.
+
+## LOOP-KIT PIN ADVANCE (appended 2026-12-22): pin-scorecache-ecb03a0
+Track-2 software move, motivated entirely by the night-16w measurements
+(43% zero-scores re-graded every round; ~194 deterministic CPU-cap kills
+re-run all night; 95% of persist wall in verifier phases; observer
+97.8% md5-stable files at 60-s cadence).
+
+Feature: --score-cache (opt-in, default OFF keeps every transcript row
+byte-identical). Verdicts memoized on md5(verifier config + full
+workspace tree path+bytes), persisted to score_cache.json (resume-safe).
+Honesty rules baked in: wall-clock timeouts (code 124) are NEVER
+memoized (load-dependent verdict); deterministic CPU-cap kills ARE
+(the measured whale); memoized rows carry memo:true + grade_s 0.0;
+run end reports fresh/memo counts. Deterministic-verifier assumption
+documented (true for every pinned goal verifier here).
+
+Suite: 82/83 green; the one error is the pre-existing pinned test-source
+defect recorded in the queue closeout (unescaped % in the test's own
+template at 880b99e) - NOT a regression; +4 new tests (identical-grades-
+once, default-path-unchanged, per-unique-artifact, no-memo-timeout).
+Pin discipline: 880b99e untouched; goals' pinned verifier clones
+untouched; new pin = new tag pin-scorecache-ecb03a0, pushed (ls-remote
+verified). WHETHER the next scored night uses the flag is a
+pre-registration decision (throughput predictions P35/P40-class assumed
+grade-bound economics; memoization changes that economics and must be
+declared before ask 1).

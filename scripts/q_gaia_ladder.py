@@ -23,13 +23,15 @@ family; single worker, nice'd by the queue. Output: results/gaia_vari/ladder.md.
 """
 import hashlib
 import math
+import os
 import pathlib
 import random
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SLICE = ROOT / "data" / "gaia_vari" / "slice80k.tsv"
-OUTMD = ROOT / "results" / "gaia_vari" / "ladder.md"
+# slice/output overridable via env so the same ladder runs on any pinned slice
+SLICE = pathlib.Path(os.environ.get("Q_SLICE", str(ROOT / "data" / "gaia_vari" / "slice80k.tsv")))
+OUTMD = pathlib.Path(os.environ.get("Q_OUT", str(ROOT / "results" / "gaia_vari" / "ladder.md")))
 SPLIT_SEED = 20261222
 LABELS = ("in_vari_long_period_variable", "in_vari_eclipsing_binary",
           "in_vari_rotation_modulation", "in_vari_short_timescale",
