@@ -1,0 +1,10 @@
+
+=== q3-probe-gaia started 2026-12-22T03:28:45Z :: python3 -u scripts/q_probe_gaia.py
+TAP reachability: <html><head><title>TAP+ HOME PAGE</title></head><body><h1 style="text-align: center">TAP+ HOME PAGE</h1> <h3 style="text
+tables like 'vari%class%': FAILED HTTP Error 503: 503
+tables like 'blazhko%': FAILED HTTP Error 503: 503
+tables like 'rr_lyrae%': FAILED HTTP Error 503: 503
+tables like 'variable%': FAILED HTTP Error 400: 400
+gaiadr3.vari_class_extended : unavailable ( HTTP Error 503: 503 )
+gaiadr3.vari_summary : unavailable ( HTTP Error 400: 400 )
+external.gaiaedr3_lrgv : unavailable ( HTTP Error 503: 503 )

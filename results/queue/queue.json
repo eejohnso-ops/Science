@@ -47,6 +47,11 @@
  {
   "id": "q10-ladder-ruler",
   "title": "ladder v2 on the unbiased 50k ruler slice (prevalences + reference levels for bar-setting)",
-  "cmd": "Q_SLICE=data/gaia_vari/ruler50k.tsv Q_OUT=results/gaia_vari/ladder_ruler50k.md python3 -u scripts/q_gaia_ladder.py"
+  "cmd": "bash -c 'Q_SLICE=data/gaia_vari/ruler50k.tsv Q_OUT=results/gaia_vari/ladder_ruler50k.md python3 -u scripts/q_gaia_ladder.py'"
+ },
+ {
+  "id": "q11-lpv-anatomy",
+  "title": "LPV error anatomy + deep-probe ceiling on ruler50k: label-noise vs findable structure; bar-setting gate",
+  "cmd": "python3 -u scripts/q_gaia_anatomy.py"
  }
 ]

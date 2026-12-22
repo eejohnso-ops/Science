@@ -1,0 +1,6 @@
+
+=== q9-gaia-harvest started 2026-12-22T13:15:41Z :: python3 -u scripts/q_gaia_harvest.py
+job: https://gea.esac.esa.int/tap-server/tap/async/cf7503d5-fe09-11f1-b5bd-bc97e148b76b-O
+state: EXECUTING
+state: COMPLETED
+wrote /home/eejohnso/Projects/Science/data/gaia_vari/ruler200k.tsv: 50001 rows, md5 3462969ec8f664b3be55624c6c5d5eb6

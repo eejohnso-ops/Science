@@ -1,0 +1,9 @@
+
+=== q8-gaia-ladder-v2 started 2026-12-22T04:33:43Z :: python3 -u scripts/q_gaia_ladder.py
+slice rows=50001 features=54 label_cols=7
+in_vari_long_period_variable prev 0.017 rand 0.0169 log 0.1852 boost 0.9358  (865s)
+in_vari_eclipsing_binary prev 0.169 rand 0.1687 log 0.4961 boost 0.5212  (1120s)
+in_vari_rotation_modulation prev 0.190 rand 0.1911 log 0.1731 boost 0.1986  (1311s)
+in_vari_short_timescale prev 0.080 rand 0.0804 log 0.0938 boost 0.4580  (1750s)
+in_vari_ms_oscillator prev 0.007 rand 0.0065 log 0.1481 boost 0.3258  (2533s)
+wrote /home/eejohnso/Projects/Science/results/gaia_vari/ladder.md

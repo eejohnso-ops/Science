@@ -1,0 +1,29 @@
+
+=== q6-gaia-slice started 2026-12-22T03:44:11Z :: python3 -u scripts/q_gaia_slice.py
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 101, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 59, in main
+    url = run_async()
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 53, in run_async
+    raise RuntimeError("no jobURL in async response: " + body[:300])
+RuntimeError: no jobURL in async response: <?xml version="1.0" encoding="UTF-8"?>
+<uws:job version="1.0"  xmlns:uws="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:esatapplus="http://esa.int/xml/EsaTapPlus" xs
+
+=== q6-gaia-slice started 2026-12-22T03:44:57Z :: python3 -u scripts/q_gaia_slice.py
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 61, in main
+    url = run_async()
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_slice.py", line 54, in run_async
+    raise RuntimeError("no job id in async response: " + body[:400])
+RuntimeError: no job id in async response: <?xml version="1.0" encoding="UTF-8"?>
+<uws:job version="1.0"  xmlns:uws="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:esatapplus="http://esa.int/xml/EsaTapPlus" xsi:schemaLocation="http://www.ivoa.net/xml/UWS/v1.0 http://www.ivoa.net/xml/UWS/v1.0 http://esa.int/x
+
+=== q6-gaia-slice started 2026-12-22T03:46:27Z :: python3 -u scripts/q_gaia_slice.py
+job: https://gea.esac.esa.int/tap-server/tap/async/458d6b8f-fdba-11f1-85cb-bc97e148b76b-O
+state: COMPLETED
+wrote /home/eejohnso/Projects/Science/data/gaia_vari/slice80k.tsv: 50030 rows, md5 e2c5eda88c55ac584a65c2bffdd6caca

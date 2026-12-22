@@ -1,0 +1,42 @@
+
+=== q7-gaia-ladder started 2026-12-22T04:09:34Z :: python3 -u scripts/q_gaia_ladder.py
+slice rows=1 features=59 label_cols=7
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 187, in main
+    prev = sum(yte) / len(yte)
+           ~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+=== q7-gaia-ladder started 2026-12-22T04:09:55Z :: python3 -u scripts/q_gaia_ladder.py
+slice rows=1 features=59 label_cols=7
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 187, in main
+    prev = sum(yte) / len(yte)
+           ~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+=== q7-gaia-ladder started 2026-12-22T04:10:15Z :: python3 -u scripts/q_gaia_ladder.py
+slice rows=1 features=59 label_cols=7
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ladder.py", line 187, in main
+    prev = sum(yte) / len(yte)
+           ~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+=== q7-gaia-ladder started 2026-12-22T04:12:10Z :: python3 -u scripts/q_gaia_ladder.py
+slice rows=50001 features=54 label_cols=7
+in_vari_long_period_variable prev 0.017 rand 0.0169 log 0.1852 boost 0.0170  (141s)
+in_vari_eclipsing_binary prev 0.169 rand 0.1687 log 0.4961 boost 0.1662  (280s)
+in_vari_rotation_modulation prev 0.190 rand 0.1911 log 0.1731 boost 0.1986  (423s)
+in_vari_short_timescale prev 0.080 rand 0.0804 log 0.0938 boost 0.0790  (568s)
+in_vari_ms_oscillator prev 0.007 rand 0.0065 log 0.1481 boost 0.0066  (696s)
+wrote /home/eejohnso/Projects/Science/results/gaia_vari/ladder.md

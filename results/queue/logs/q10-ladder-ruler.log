@@ -1,0 +1,16 @@
+
+=== q10-ladder-ruler started 2026-12-22T13:22:30Z :: Q_SLICE=data/gaia_vari/ruler50k.tsv Q_OUT=results/gaia_vari/ladder_ruler50k.md python3 -u scripts/q_gaia_ladder.py
+nice: execvp: No such file or directory (os error 2)
+
+=== q10-ladder-ruler started 2026-12-22T13:22:50Z :: bash -c 'Q_SLICE=data/gaia_vari/ruler50k.tsv Q_OUT=results/gaia_vari/ladder_ruler50k.md python3 -u scripts/q_gaia_ladder.py'
+slice rows=50001 features=54 label_cols=7
+
+=== q10-ladder-ruler started 2026-12-22T13:31:25Z :: bash -c 'Q_SLICE=data/gaia_vari/ruler50k.tsv Q_OUT=results/gaia_vari/ladder_ruler50k.md python3 -u scripts/q_gaia_ladder.py'
+slice rows=50001 features=54 label_cols=7
+families 5 across 5 processes
+in_vari_long_period_variable prev 0.014 rand 0.0156 log 0.3071 boost 0.9212  (920s)
+in_vari_eclipsing_binary prev 0.151 rand 0.1517 log 0.1540 boost 0.4572  (920s)
+in_vari_rotation_modulation prev 0.043 rand 0.0445 log 0.0643 boost 0.3817  (920s)
+in_vari_short_timescale prev 0.025 rand 0.0261 log 0.0359 boost 0.3550  (920s)
+in_vari_rrlyrae prev 0.017 rand 0.0171 log 0.0243 boost 0.6372  (920s)
+wrote results/gaia_vari/ladder_ruler50k.md

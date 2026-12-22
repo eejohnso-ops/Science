@@ -1,0 +1,8 @@
+
+=== q4-probe-mpc started 2026-12-22T03:29:35Z :: python3 -u scripts/q_probe_mpc.py
+MPC home: HTTP 200, first bytes b'<!DOCTYPE html>\n<html>\n<head>\n  <title>IAU Minor Planet Center</title>\n    <link rel="stylesheet" type="text/css" href="'
+MPC MPC file sample (ObsCode): FAILED HTTP Error 404: Not Found
+MPC MPOs feed (needs auth?): FAILED HTTP Error 404: Not Found
+JPL Small-Body search API: FAILED HTTP Error 400: Bad Request
+JPL SBQuery (observability): HTTP 200, first bytes b'API VERSION: 1.2\nAPI SOURCE: NASA/JPL Horizons API\n\n********************************************************************'
+Astroquery static MPCORB mirror: HTTP 200, first bytes b'\x1f\x8b\x08\x08\x8b\x1e)k\x02\x03MPCORB.DAT\x00\xcc[\xdbr\xdb\xc6\xb2}\xd7W\xa0\xea<l\xab\xcaA\xe6~\xd9OG\xb1\x95l\xef\xf8\xa2r\x9c\xdb#DB"\xb6I\x80\x05\x92\xd1\xd1\xdf\x9f\xd5=\x03\n\x80\xa8\xd0\xe7\xed\xa8\x1c\x9b\x02\x81\xc1\xf4t\xf7Z\xab{&\x1f\xde}\xfc\xf4\xb9\xb8y\x7f\xf5\xf1\xfaK\xf1\xe6\xfa\xe3\x97\xeb\xcf\xc5\xa7\xcf?\xbc\xfbR\xbc\xbd\xfar\xf5\xc3'

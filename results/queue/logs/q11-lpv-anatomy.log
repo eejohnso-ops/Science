@@ -1,0 +1,3 @@
+
+=== q11-lpv-anatomy started 2026-12-22T13:55:04Z :: python3 -u scripts/q_gaia_anatomy.py
+rows 50001 train 25095 test 24906

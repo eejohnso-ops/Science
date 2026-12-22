@@ -3529,3 +3529,31 @@ verified). WHETHER the next scored night uses the flag is a
 pre-registration decision (throughput predictions P35/P40-class assumed
 grade-bound economics; memoization changes that economics and must be
 declared before ask 1).
+
+## GAIA LADDER v2 ON THE UNBIASED RULER SLICE (appended 2026-12-22, queue q10)
+Slice: data/gaia_vari/ruler50k.tsv (md5 3462969e..., TOP 200000 ORDER BY
+source_id, NO filter; ESAC anon cap delivered 50001 rows). Split seed
+20261222; train 25095 / test 24906; 56 features (per-band stats + 2 colors).
+Table: results/gaia_vari/ladder_ruler50k.md. Run was process-parallel
+(5 families / 5 workers, 920 s) per the user's ~50%-of-cores policy.
+
+LPV (in_vari_long_period_variable) one-vs-rest: prevalence 0.014,
+AP random 0.0156 | logistic 0.3071 | boosted 0.9212 -> headroom candidate,
+NOT saturated/circular (<0.99). Filtered q6 slice had boost 0.9358: the
+num_selected_g_fov>50 filter inflated the reference level ~0.015 - exactly
+why the ruler slice is unfiltered. Other families stay hard on unbiased
+data (EB 0.457 was 0.521 filtered; rotmod 0.382; short-timescale 0.355;
+RRlyrae 0.637; prev<0.005 skipped: cepheid, ms_oscillator).
+
+DECISION (2026-12-22): CONDITIONAL GO toward a Gaia scored night on the
+3090, LPV one-vs-rest as the ruler instance. Gate = q11 anatomy
+(scripts/q_gaia_anatomy.py, running): if the boost residual is dominated
+by label contradiction (sdssq pattern), the band 0.9212->ceiling is thin
+and the bar design becomes climb-pressure-above-ladder (sdssq-16 style,
+which worked: champion 0.9916 beat hand-ladder 0.9808); if residual is
+findable structure, expect more climb and set bar accordingly. Either way
+the ladder is band-steepness gauge, not champion ceiling.
+Design template = goals/sdssq-16w: pinned-md5 split-mix, sandboxed artifact
+(240 s CPU cap - note: both sdssq champions live at that cap edge, the
+Gaia contract's cap must be declared and P-predictions framed around it),
+normalized SCORE, fresh referee families minted pre-launch (all old burned).
