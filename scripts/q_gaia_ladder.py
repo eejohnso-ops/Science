@@ -23,6 +23,7 @@ family; single worker, nice'd by the queue. Output: results/gaia_vari/ladder.md.
 """
 import hashlib
 import math
+import multiprocessing
 import os
 import pathlib
 import random
@@ -37,6 +38,7 @@ LABELS = ("in_vari_long_period_variable", "in_vari_eclipsing_binary",
           "in_vari_rotation_modulation", "in_vari_short_timescale",
           "in_vari_rrlyrae", "in_vari_cepheid", "in_vari_ms_oscillator")
 MAX_TRAIN = 25000
+TRAIN, TEST = [], []   # set by main(); read by fork()-inherited pool workers
 
 
 # ---------------- stdlib boosting, from scripts/recipe11_probe.py (proven) ----
@@ -154,6 +156,30 @@ def logistic(Xtr, ytr, Xte, epochs=15, lr=0.05, seed=7):
 
 # ---------------- slice load -------------------------------------------------
 
+def _family(li):
+    """One label family's ladder run; top-level so fork()-context workers can
+    pick it. Reads TRAIN/TEST globals (inherited at fork). Seeds are per-family
+    constants, so results are identical whether families run serial or parallel."""
+    name = LABELS[li]
+    ytr = [r[2][li] for r in TRAIN]
+    yte = [r[2][li] for r in TEST]
+    prev = sum(yte) / len(yte)
+    rng = random.Random(1)
+    ap_rand = average_precision(sorted(range(len(yte)), key=lambda i: rng.random()), yte)
+    Xtr = [r[1] for r in TRAIN]
+    Xte = [r[1] for r in TEST]
+    s = logistic(Xtr, ytr, Xte)
+    ap_log = average_precision(sorted(range(len(yte)), key=lambda i: -s[i]), yte)
+    idx = list(range(len(TRAIN)))
+    random.Random(3).shuffle(idx)
+    sub = idx[:MAX_TRAIN]
+    trees = boost([Xtr[i] for i in sub], [ytr[i] for i in sub],
+                  n_est=60, lr=0.10, max_depth=5, min_samp=40, seed=5)
+    s = [sum(predict(t, x) for t in trees) for x in Xte]
+    ap_boost = average_precision(sorted(range(len(yte)), key=lambda i: -s[i]), yte)
+    return name, len(yte), prev, ap_rand, ap_log, ap_boost
+
+
 def main():
     t0 = time.perf_counter()
     raw = SLICE.read_text().splitlines()
@@ -193,40 +219,35 @@ def main():
     half = lambda sid: int(hashlib.md5(f"{sid}:{SPLIT_SEED}".encode()).hexdigest()[:8], 16) % 2
     train = [r for r in rows if half(r[0]) == 0]
     test = [r for r in rows if half(r[0]) == 1]
+    global TRAIN, TEST
+    TRAIN, TEST = train, test          # pool workers inherit these at fork()
     md = ["# Gaia vari_summary ladder v2 (author slice, split seed %d; boost v2 = logit gradient)\n" % SPLIT_SEED,
           f"slice rows {len(rows)}; train {len(train)} / test {len(test)}; "
           f"features {len(rows[0][1])} (per-band stats + 2 color terms).\n",
           "| label family | n_test | prevalence | AP random | AP logistic | AP boosted | verdict |",
           "|---|---|---|---|---|---|---|"]
-    for li, name in enumerate(LABELS):
-        ytr = [r[2][li] for r in train]
-        yte = [r[2][li] for r in test]
-        prev = sum(yte) / len(yte)
-        if not (0.005 < prev < 0.5):
-            md.append(f"| {name} | {len(yte)} | {prev:.3f} | skip (prevalence) | | | |")
-            continue
-        rng = random.Random(1)
-        ap_rand = average_precision(sorted(range(len(yte)), key=lambda i: rng.random()), yte)
-        Xtr = [r[1] for r in train]; Xte = [r[1] for r in test]
-        s = logistic(Xtr, ytr, Xte)
-        ap_log = average_precision(sorted(range(len(yte)), key=lambda i: -s[i]), yte)
-        idx = list(range(len(train)))
-        random.Random(3).shuffle(idx)
-        sub = idx[:MAX_TRAIN]
-        trees = boost([Xtr[i] for i in sub], [ytr[i] for i in sub],
-                      n_est=60, lr=0.10, max_depth=5, min_samp=40, seed=5)
-        s = [sum(predict(t, x) for t in trees) for x in Xte]
-        ap_boost = average_precision(sorted(range(len(yte)), key=lambda i: -s[i]), yte)
-        if ap_boost >= 0.99:
-            verdict = "CIRCULAR/SATURATED - labels derive from these features"
-        elif ap_boost > 0.80:
-            verdict = f"headroom candidate (spread {ap_boost - prev:.3f})"
-        else:
-            verdict = "hard: reference levels weak"
-        md.append(f"| {name} | {len(yte)} | {prev:.3f} | {ap_rand:.4f} | {ap_log:.4f} | "
-                  f"{ap_boost:.4f} | {verdict} |")
-        print(name, "prev %.3f rand %.4f log %.4f boost %.4f  (%.0fs)"
-              % (prev, ap_rand, ap_log, ap_boost, time.perf_counter() - t0), flush=True)
+    # families are independent; the GIL means threads gain nothing, so use
+    # processes (user policy 2026-12-22: use up to ~50% of cores where it fits).
+    eligible = [li for li in range(len(LABELS))
+                if 0.005 < sum(r[2][li] for r in TEST) / len(TEST) < 0.5]
+    for li in range(len(LABELS)):
+        if li not in eligible:
+            prev = sum(r[2][li] for r in TEST) / len(TEST)
+            md.append(f"| {LABELS[li]} | {len(TEST)} | {prev:.3f} | skip (prevalence) | | | |")
+    nproc = max(1, min(len(eligible), multiprocessing.cpu_count() // 2))
+    print(f"families {len(eligible)} across {nproc} processes", flush=True)
+    with multiprocessing.Pool(nproc) as pool:
+        for name, nte, prev, ap_rand, ap_log, ap_boost in pool.map(_family, eligible):
+            if ap_boost >= 0.99:
+                verdict = "CIRCULAR/SATURATED - labels derive from these features"
+            elif ap_boost > 0.80:
+                verdict = f"headroom candidate (spread {ap_boost - prev:.3f})"
+            else:
+                verdict = "hard: reference levels weak"
+            md.append(f"| {name} | {nte} | {prev:.3f} | {ap_rand:.4f} | {ap_log:.4f} | "
+                      f"{ap_boost:.4f} | {verdict} |")
+            print(name, "prev %.3f rand %.4f log %.4f boost %.4f  (%.0fs)"
+                  % (prev, ap_rand, ap_log, ap_boost, time.perf_counter() - t0), flush=True)
     md.append(f"\nGenerated {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}, "
               f"{time.perf_counter()-t0:.0f}s. Slice md5-pinned in data/gaia_vari/MANIFEST.")
     OUTMD.parent.mkdir(parents=True, exist_ok=True)
