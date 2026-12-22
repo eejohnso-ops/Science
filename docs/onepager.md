@@ -1,0 +1,82 @@
+# Science on a leash: LLM artifacts improved by scored loops against sealed rulers
+
+*One-pager, 2026-12-22. Full record: `results/FINDINGS.md` (append-only). Repro pin: tag `publication-20261220` + pinned loop-kit tags `pin-sweep-a92fd61`, `pin-pipeline-880b99e`.*
+
+## The program
+
+Open-weight LLMs are placed in charge of improving a scoring artifact
+(`rank.py`) against a **verifier the model never sees the source of**,
+run by a persistent loop (`loop-kit/persist.py`): N branch
+conversations, each round writing code, each submission graded
+sandboxed (CPU/memory caps, import policy), scored continuously
+(average precision vs a prevalence floor), with branch control
+(reseed/fork/retire) driven by the score. Nothing about the task,
+verifier, or ceiling is told beyond the task statement and a disclosed
+reference level.
+
+**The ruler (sdssq, "program 2")**: real SDSS DR17 SpecPhotoAll
+photometry, **spectroscopic** QSO-vs-star labels — no planted signals.
+16,120 unique objects (7,257 QSO / 8,863 star), 50/50 hidden split
+(prevalence 0.4524), features = 20 floats (model + PSF ugriz mags and
+errors); positions and spectroscopic redshift never cross the
+contract. The series file is local-only; its md5 (which seeds the
+split) is public in the MANIFEST.
+
+## Method discipline (the actual contribution)
+
+- **Pre-register before first scored ask**: bar, anchors, and falsifiable
+  predictions (now P1–P42) written before the loop ever asks.
+- **Referee families held in reserve**: fresh split seeds written down
+  before each scored run and first-used only at closeout (20261221–23
+  capstone; 20270110–17 Night-16; 20270120–27 reserved for 16w). A
+  claimed gain must replicate on untouched splits, paired per seed.
+- **Corrections are append-only** (27 so far, including against the
+  record's own claims — e.g. correction 26: a "3090 arm" had silently
+  run on the program engine because a launch omitted `--url`;
+  correction 27: a "burned" family wasn't actually burned).
+- **Negative results are the default payload**: two nights of
+  hand-built synthetic rulers died the same way (the "oracle anchor"
+  was an estimator bound, not a Bayes bound); one aborted night burned
+  its whole 48-ask budget on a verifier-contract bug before the run was
+  killed (correction 25). All recorded as interruptions.
+
+## Headline result (2026-12-21)
+
+An **unreachable-bar** design — pass line set above every artifact
+known to exist at launch (0.9930 vs champion 0.989952 and a
+hand-boosted ceiling 0.9808) — ran 12 h / 546 scored asks / 92
+rounds. **No PASS**, and that was the point: the loop's graded best
+climbed to **0.991641 (+0.00169)** and the gain **replicated on 8/8
+reserved referee splits** (paired deltas +0.00129…+0.00172, mean
+**+0.001556**) — the first transferable improvement in the program.
+Mechanism forensics (diff before claiming): the model's champion
+(403 lines, 64% similar to the seed) built a **new feature family** —
+per-object PSF-vs-photo color-residual vectors across all five bands —
+a faithful extension of the disclosed recipe, not a re-tune.
+
+Caveat recorded: the improvement comes from the program-engine arm
+(qwen4exp-node0); a 3090 cold-arm replication (goal `sdssq-16w`, two
+pre-registered prediction blocks, family B reserved) is running and
+gets judged with the identical protocol.
+
+## Measured loop economics
+
+- Asks are cheap (9–60 s, prefix-cache reuse ~0.97–0.99); **grading
+  paces everything** (130–240 s single-threaded each). Under pipelining,
+  grade-parallel 3–4 already saturates a 6-branch round (an A/B probe
+  for gp9 bought 10–15%, not 2×).
+- Plateaus re-grade unchanged artifacts every round (95% of workspace
+  samples stable at one-minute cadence): md5-at-grade-time logging, then a
+  deterministic score cache, is the identified CPU win.
+- CPU budget honesty: the champion runs at 95% of the sandbox cap
+  (222–229 s of 240 s) — flagged, not celebrated.
+
+## What it means
+
+Small, boring, *verified* improvements are obtainable by looped LLM
+self-improvement on real-data tasks, and the binding constraint is not
+model cleverness but **ruler construction and referee hygiene**. The
+ceiling that matters is the Bayes/physics ceiling of the task; every
+failure in this record was the loop (or the author) confusing an
+estimator's reach for that ceiling — and only sealed, pre-registered,
+burn-on-use splits can tell the difference.
