@@ -74,7 +74,16 @@ A fresh ruler chosen by pre-run feasibility gates: Gaia DR3 `vari_summary`,
 ranking long-period variables one-vs-rest (50,000 sources, prevalence
 1.4%, 54 variability stats; md5-pinned ESAC harvest). Error anatomy
 before launch said the headroom was *findable structure*, not sdssq-style
-label noise. The bar (raw AP 0.9400) sat above every hand number measured
+label noise. **[Correction, same day: "the headroom was *findable
+structure*" was wrong. A pre-registered hand ceiling probe — two-stage
+boundary expert, interaction features, bagging, stacked — moved the
+ladder by at most +0.001 (threshold: +0.015). The anatomy correctly
+ruled out label noise but over-read that as climbability: the
+contaminants are feature-INDISTINGUISHABLE under the 54-stat contract,
+so Bayes sits at ~0.92-0.93 there. The author committed the program's
+founding error — estimator reach read as Bayes ceiling — on the
+optimistic side, caught for zero model tokens and zero referee
+families.]** The bar (raw AP 0.9400) sat above every hand number measured
 that day. Result: **first verifier PASS in the program** — champion raw
 AP 0.9451, found at ask 43, run exited at 503 asks.
 
