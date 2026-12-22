@@ -1,0 +1,52 @@
+
+=== q14-gaia-ceiling started 2026-12-22T21:58:49Z :: python3 -u scripts/q_gaia_ceiling.py
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 207, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 186, in main
+    rows = load()
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 58, in load
+    f + [f[fcols.index("mean_mag_g_fov")] - f[fcols.index("mean_mag_bp")],
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ValueError: 'mean_mag_g_fov' is not in list
+
+=== q14-gaia-ceiling started 2026-12-22T21:59:14Z :: python3 -u scripts/q_gaia_ceiling.py
+rows 50000 train 25094 test 24906 pos_te 351
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 203, in _run
+    name, ap, _ = fn()
+                  ~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 172, in m5
+    s = boost_scores([Xtr[i] for i in rest], [ytr[i] for i in rest],
+                     [Xtr[i] for i in fold], seed=seed + fi, n=40, depth=5)
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 67, in boost_scores
+    return [sum(QL.predict(t, x) for x in [xt]) for xt in Xte]
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 67, in <genexpr>
+    return [sum(QL.predict(t, x) for x in [xt]) for xt in Xte]
+                           ^
+NameError: name 't' is not defined
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ceiling.py", line 197, in main
+    out = pool.map(_run, [m1, m2, m3, m4, m5])
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+NameError: name 't' is not defined

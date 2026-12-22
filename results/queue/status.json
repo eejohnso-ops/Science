@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2787279,
- "updated": "2026-12-22T21:11:57Z",
+ "daemon_pid": 2851358,
+ "updated": "2026-12-22T22:21:44Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -178,6 +178,20 @@
    "log_handle_open": true,
    "last_line": "}",
    "updated": "2026-12-22T21:08:57Z"
+  },
+  "q14-gaia-ceiling": {
+   "id": "q14-gaia-ceiling",
+   "title": "hand ceiling probe: two-stage boundary expert / interactions / bagging vs ladder A on ladder split (headroom conversion test)",
+   "cmd": "python3 -u scripts/q_gaia_ceiling.py",
+   "state": "queued",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q14-gaia-ceiling.log",
+   "pid": null,
+   "started": null,
+   "ended": null,
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "re-queued: predict-loop closure bug fixed (2 sites), all 5 mechanisms smoke-passed",
+   "updated": "2026-12-22T22:19:04Z"
   }
  },
  "note": "chain complete"
