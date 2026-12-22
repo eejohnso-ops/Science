@@ -28,5 +28,10 @@
   "id": "q6-gaia-slice",
   "title": "harvest 80k labeled Gaia vari_summary slice (async TAP, md5-pinned)",
   "cmd": "python3 -u scripts/q_gaia_slice.py"
+ },
+ {
+  "id": "q7-gaia-ladder",
+  "title": "author ceiling ladder on gaia slice (random/logistic/boosted per label family; circularity test)",
+  "cmd": "python3 -u scripts/q_gaia_ladder.py"
  }
 ]

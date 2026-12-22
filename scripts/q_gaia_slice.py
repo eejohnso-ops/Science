@@ -99,7 +99,9 @@ def main():
     f = OUT / "slice80k.tsv"
     f.write_bytes(body)
     md5 = hashlib.md5(body).hexdigest()
-    n = body.count(b"\n")
+    n = body.decode("utf-8", "replace").count("\n")
+    n -= sum(1 for l in body.decode("utf-8", "replace").splitlines() if "\t" not in l)
+    n -= 1  # minus the column header line
     (OUT / "MANIFEST").write_text(
         f"slice80k.tsv  rows={n - 1}  md5={md5}\n"
         f"fetched {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} via ESAC async TAP\n"

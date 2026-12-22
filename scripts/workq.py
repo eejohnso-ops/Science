@@ -136,7 +136,12 @@ def run_daemon():
                 save_status({"daemon_pid": os.getpid(), "updated": utc(), "items": items,
                              "note": "chain complete" if done else "idle"})
                 if done:
-                    return
+                    idle_rounds = getattr(run_daemon, "_idle", 0) + 1
+                    run_daemon._idle = idle_rounds
+                    if idle_rounds >= 36:      # ~3 min grace for late enqueues
+                        return
+                else:
+                    run_daemon._idle = 0
         if running:                       # poll the live item
             pid = running["pid"]
             state = None

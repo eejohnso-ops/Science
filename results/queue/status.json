@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2047829,
- "updated": "2026-12-22T03:46:37Z",
+ "daemon_pid": 2071140,
+ "updated": "2026-12-22T04:12:15Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -71,15 +71,29 @@
    "id": "q6-gaia-slice",
    "title": "harvest 80k labeled Gaia vari_summary slice (async TAP, md5-pinned)",
    "cmd": "python3 -u scripts/q_gaia_slice.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q6-gaia-slice.log",
    "pid": 2047858,
    "started": "2026-12-22T03:46:27Z",
+   "ended": "2026-12-22T03:47:22Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/data/gaia_vari/slice80k.tsv: 50030 rows, md5 e2c5eda88c55ac584a65c2bffdd6caca",
+   "updated": "2026-12-22T03:47:17Z"
+  },
+  "q7-gaia-ladder": {
+   "id": "q7-gaia-ladder",
+   "title": "author ceiling ladder on gaia slice (random/logistic/boosted per label family; circularity test)",
+   "cmd": "python3 -u scripts/q_gaia_ladder.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q7-gaia-ladder.log",
+   "pid": 2073725,
+   "started": "2026-12-22T04:12:10Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "job: https://gea.esac.esa.int/tap-server/tap/async/458d6b8f-fdba-11f1-85cb-bc97e148b76b-O",
-   "updated": "2026-12-22T03:46:37Z"
+   "last_line": "slice rows=50001 features=54 label_cols=7",
+   "updated": "2026-12-22T04:12:15Z"
   }
  }
 }
