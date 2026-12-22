@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2071140,
- "updated": "2026-12-22T04:12:15Z",
+ "daemon_pid": 2089479,
+ "updated": "2026-12-22T04:33:48Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -85,15 +85,29 @@
    "id": "q7-gaia-ladder",
    "title": "author ceiling ladder on gaia slice (random/logistic/boosted per label family; circularity test)",
    "cmd": "python3 -u scripts/q_gaia_ladder.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q7-gaia-ladder.log",
    "pid": 2073725,
    "started": "2026-12-22T04:12:10Z",
+   "ended": "2026-12-22T04:23:51Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/gaia_vari/ladder.md",
+   "updated": "2026-12-22T04:23:46Z"
+  },
+  "q8-gaia-ladder-v2": {
+   "id": "q8-gaia-ladder-v2",
+   "title": "gaia ladder v2: boost fixed (logit gradient + SS gain bug) - the real feasibility verdict",
+   "cmd": "python3 -u scripts/q_gaia_ladder.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q8-gaia-ladder-v2.log",
+   "pid": 2089507,
+   "started": "2026-12-22T04:33:43Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
    "last_line": "slice rows=50001 features=54 label_cols=7",
-   "updated": "2026-12-22T04:12:15Z"
+   "updated": "2026-12-22T04:33:48Z"
   }
  }
 }

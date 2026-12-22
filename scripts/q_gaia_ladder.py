@@ -51,7 +51,9 @@ def build(X, y, rng, depth, max_depth, min_samp, thresholds):
     base = sum(y) / n if n else 0.0
     if depth >= max_depth or n < min_samp:
         return Node(base)
-    var = sum((v - base) ** 2 for v in y) * n
+    # ladder v1 bug #2: var was SS*n, which swamps the gain under the gentle
+    # y-p residuals (no split ever wins; trees were constants). SS is correct.
+    var = sum((v - base) ** 2 for v in y)
     best_gain, bf, bt = 0.0, -1, 0.0
     for j in range(len(X[0])):
         vals = sorted({x[j] for x in X})
@@ -92,10 +94,17 @@ def boost(Xtr, ytr, n_est, lr, max_depth, min_samp, seed):
     F = [0.0 for _ in ytr]
     trees = []
     for _ in range(n_est):
+        # v2 (ladder v1 post-mortem): recipe11's Newton residual (y-p)/p(1-p)
+        # diverges at low prevalence and made boosted-AP == prevalence for
+        # every Gaia family (sdssq only worked because prevalence was 0.45).
+        # Plain logit gradient y - p is the fix.
         p = [1.0 / (1.0 + math.exp(-x if -50 < x < 50 else (50 if x > 0 else -50)))
              for x in F]
-        resid = [(b - a) / max(a * (1 - a), 1e-6) for a, b in zip(p, ytr)]
-        t = build(Xtr, resid, rng, 0, max_depth, min_samp, (0.25, 0.5, 0.75))
+        resid = [b - a for a, b in zip(p, ytr)]
+        # v2 also widens split candidates: 3 quantiles (recipe11, fine for
+        # sdssq's tight features) starve Gaia's wide-spread statistics.
+        t = build(Xtr, resid, rng, 0, max_depth, min_samp,
+                  (0.1, 0.25, 0.5, 0.75, 0.9))
         trees.append(t)
         for q in range(len(F)):
             F[q] += lr * predict(t, Xtr[q])
@@ -182,7 +191,7 @@ def main():
     half = lambda sid: int(hashlib.md5(f"{sid}:{SPLIT_SEED}".encode()).hexdigest()[:8], 16) % 2
     train = [r for r in rows if half(r[0]) == 0]
     test = [r for r in rows if half(r[0]) == 1]
-    md = ["# Gaia vari_summary ladder (author slice, split seed %d)\n" % SPLIT_SEED,
+    md = ["# Gaia vari_summary ladder v2 (author slice, split seed %d; boost v2 = logit gradient)\n" % SPLIT_SEED,
           f"slice rows {len(rows)}; train {len(train)} / test {len(test)}; "
           f"features {len(rows[0][1])} (per-band stats + 2 color terms).\n",
           "| label family | n_test | prevalence | AP random | AP logistic | AP boosted | verdict |",

@@ -33,5 +33,10 @@
   "id": "q7-gaia-ladder",
   "title": "author ceiling ladder on gaia slice (random/logistic/boosted per label family; circularity test)",
   "cmd": "python3 -u scripts/q_gaia_ladder.py"
+ },
+ {
+  "id": "q8-gaia-ladder-v2",
+  "title": "gaia ladder v2: boost fixed (logit gradient + SS gain bug) - the real feasibility verdict",
+  "cmd": "python3 -u scripts/q_gaia_ladder.py"
  }
 ]
