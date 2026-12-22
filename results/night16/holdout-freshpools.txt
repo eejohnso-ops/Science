@@ -1,0 +1,15 @@
+family A referee seeds 20270110-17 (FIRST USE 2026-12-21T23:17-23:59Z, 2 workers, nice 19)
+paired re-grade through goals/sdssq-16/checks/verify.py clone (md5 8720b850), SEED_SPLIT swap only
+champ = b49 final, md5 8290667b4ba59b06bcbee5364e13f828, raw graded-split 0.991641
+embed = 59db4251c71cc8e311be3881bf426a59 (champion10/11)
+
+seed 20270110: champ 0.991676  embed 0.989952  delta +0.001724
+seed 20270111: champ 0.992732  embed 0.991294  delta +0.001438
+seed 20270112: champ 0.993220  embed 0.991739  delta +0.001481
+seed 20270113: champ 0.992455  embed 0.990858  delta +0.001597
+seed 20270114: champ 0.991825  embed 0.990128  delta +0.001697
+seed 20270115: champ 0.992650  embed 0.991011  delta +0.001638
+seed 20270116: champ 0.992562  embed 0.991270  delta +0.001293
+seed 20270117: champ 0.992904  embed 0.991322  delta +0.001582
+
+champ wins 8/8  mean champ 0.992503  mean embed 0.990947  mean delta +0.001556  min delta +0.001293

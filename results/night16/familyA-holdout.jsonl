@@ -1,0 +1,9 @@
+{"start_utc": "2026-12-21T23:17:07Z", "family": "A (20270110-17, FIRST USE)", "champion": {"raw": 0.9916409842388801, "md5": "8290667b4ba59b06bcbee5364e13f828", "path": "/home/eejohnso/Projects/Science/goals/sdssq-16/workspace/b49/rank.py", "ask_i": 541}, "embed": {"md5": "59db4251c71cc8e311be3881bf426a59", "path": "/home/eejohnso/Projects/Science/results/night10/armW_champion.py"}}
+{"seed": 20270110, "champ16w8096": 0.9916763850208313, "err_c": null, "embed_59db4251": 0.9899519378519182, "err_e": null, "delta": 0.001724447168913179}
+{"seed": 20270111, "champ16w8096": 0.992732335928216, "err_c": null, "embed_59db4251": 0.9912944078229531, "err_e": null, "delta": 0.0014379281052628867}
+{"seed": 20270112, "champ16w8096": 0.9932196329695225, "err_c": null, "embed_59db4251": 0.9917387525916131, "err_e": null, "delta": 0.0014808803779093882}
+{"seed": 20270113, "champ16w8096": 0.9924547739952468, "err_c": null, "embed_59db4251": 0.9908576657783796, "err_e": null, "delta": 0.0015971082168672046}
+{"seed": 20270114, "champ16w8096": 0.9918248782258938, "err_c": null, "embed_59db4251": 0.9901283418946037, "err_e": null, "delta": 0.0016965363312900772}
+{"seed": 20270115, "champ16w8096": 0.9926498789366289, "err_c": null, "embed_59db4251": 0.991011463271164, "err_e": null, "delta": 0.001638415665464965}
+{"seed": 20270116, "champ16w8096": 0.9925624384791576, "err_c": null, "embed_59db4251": 0.9912696065500789, "err_e": null, "delta": 0.0012928319290786972}
+{"seed": 20270117, "champ16w8096": 0.9929040076538891, "err_c": null, "embed_59db4251": 0.9913217984586145, "err_e": null, "delta": 0.0015822091952746309}

@@ -3296,3 +3296,62 @@ outputs of any grading already done.
   grades (close proxy here since the verifier re-runs each branch's
   current file every round, but a real cache design must log artifact
   md5 AT GRADE TIME and count actual repeats).
+
+## NIGHT 16 RESULTS (appended 2026-12-21 23:59 UTC, closeout late - see
+## correction 27): the 8096-arm overnight climb vs an unreachable bar
+
+ARM CAVEAT (correction 26): this goal ran on qwen4exp-node0 (engine
+8096), NOT the planned 3090 qwen4-35b-a3b arm. P33-P37 are judged
+HERE for the model that actually ran; the strict cold-arm reading
+travels with sdssq-16w (P38-P42).
+
+Run record: launched 04:32 UTC, b6/gp3/--pipeline, STOPPED AT WALL
+(rc=1, 16:33:39Z) - no PASS. 546 scored asks, 92 rounds, 123 zeros
+(23%; 62 fast-fails, 61 CPU-cap-kills; zero-rate is a live readout
+of exploration pressure: 33% early, 7% by rounds 20-30, back to ~23%
+mid-run while the model pushed heavier ensembles, 6% at plateau).
+Graded best normalized 0.9975 from ask ~420; never crossed.
+Throughput measured: mean ask_s 26.5, grade_s 174, ~46 asks/h.
+
+CHAMPION (fresh re-grade through the pinned clone, ties keep first):
+b49 final, md5 8290667b4ba59b06bcbee5364e13f828, raw **0.991641** on
+the graded split (+0.001689 over the 0.989952 embed). Note: b54's
+final file was CPU-cap-killed on the fresh re-grade - the arm was
+operating right at the 240 s physics edge.
+
+P33 **HIT** (bar not crossed: 0.991641 < 0.9930). P34 **HIT** (inside
+[0.9899, 0.9930)); its economics guess "what the night buys:
+0.000-0.001" UNDER-called it: +0.00169. P35 **MISS**: 546 < 700 -
+the 58/h throughput model was wrong again; pipelined grade-bound
+reality on 8096 is ~46/h at gp3 (hprobe-1: gp9 buys only 10-15%).
+P36 **HIT - THE HEADLINE**: reserved family A (20270110-17, first
+use, disclosure in results/night16/holdout-freshpools.txt): the
+champion beats champion10/11 on **8/8 seeds**, paired deltas
++0.00129 to +0.00172, mean **+0.001556** - a genuine, transferable
++0.0016-class improvement, not graded-split selection noise. The
+unreachable-bar design worked: no pass, but real discovery pressure
+bought real headroom.
+P37 **FLAGGED/FAILS**: champion cpu_margin 222-229 s of 240 = **95%**
+- far past the 80% flag and the thinnest margin in program history;
+a future physics change (CPU cap) must clear THIS artifact, not
+just the old 90 s lineage.
+
+MECHANISM (forensics, diff vs seed embed 59db4251): 252 -> 403
+lines, similarity 0.64; champion-only machinery builds per-object
+model-psf-vs-photo color-DIFFERENCE vectors (dm_psf = psf color
+vector minus spec color vector over all 5 bands) plus extra range
+loops - i.e. a NEW feature family (psf-color residual), not just
+retuning of the disclosed boost recipe. Not "invented from
+nothing": a faithful extension of the disclosed recipe's
+feature-vector pattern (rule: diff-before-claim, applied).
+
+Closeout-window interference (honest): family A re-grade ran
+23:17-23:59 UTC, 2 workers, nice 19, alongside the live 16w
+grade-bound run.
+
+Artifacts: results/night16/ = run.log, transcript.jsonl,
+run.done.txt, final_workspace/ (6 files), champion_b49_0p9916.py,
+b54_final_capkilled.py, champion_meta.json, familyA-holdout.jsonl,
+familyA_run.log, holdout-freshpools.txt.
+Family A is now BURNED. Family B (20270120-27) remains reserved
+until the 16w closeout.

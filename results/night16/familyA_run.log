@@ -1,0 +1,17 @@
+final round 92: 6 candidate files
+graded-split b49: raw=0.991641 md5=8290667b err=None
+graded-split b54: raw=None md5=535a6618 err=runtime: artifact process killed with no output - most likely it exceeded the 240 s CPU or 2 GiB memory limit; keep any neighbor / tree machinery cheap
+graded-split b55: raw=0.991603 md5=723abc33 err=None
+graded-split b56: raw=0.991603 md5=2245bbda err=None
+graded-split b57: raw=0.991603 md5=61f2d2fa err=None
+graded-split b58: raw=0.991603 md5=ebe0b8a8 err=None
+champion: {'raw': 0.9916409842388801, 'md5': '8290667b4ba59b06bcbee5364e13f828', 'path': '/home/eejohnso/Projects/Science/goals/sdssq-16/workspace/b49/rank.py', 'ask_i': 541}
+{'seed': 20270110, 'champ16w8096': 0.9916763850208313, 'err_c': None, 'embed_59db4251': 0.9899519378519182, 'err_e': None, 'delta': 0.001724447168913179}
+{'seed': 20270111, 'champ16w8096': 0.992732335928216, 'err_c': None, 'embed_59db4251': 0.9912944078229531, 'err_e': None, 'delta': 0.0014379281052628867}
+{'seed': 20270112, 'champ16w8096': 0.9932196329695225, 'err_c': None, 'embed_59db4251': 0.9917387525916131, 'err_e': None, 'delta': 0.0014808803779093882}
+{'seed': 20270113, 'champ16w8096': 0.9924547739952468, 'err_c': None, 'embed_59db4251': 0.9908576657783796, 'err_e': None, 'delta': 0.0015971082168672046}
+{'seed': 20270114, 'champ16w8096': 0.9918248782258938, 'err_c': None, 'embed_59db4251': 0.9901283418946037, 'err_e': None, 'delta': 0.0016965363312900772}
+{'seed': 20270115, 'champ16w8096': 0.9926498789366289, 'err_c': None, 'embed_59db4251': 0.991011463271164, 'err_e': None, 'delta': 0.001638415665464965}
+{'seed': 20270116, 'champ16w8096': 0.9925624384791576, 'err_c': None, 'embed_59db4251': 0.9912696065500789, 'err_e': None, 'delta': 0.0012928319290786972}
+{'seed': 20270117, 'champ16w8096': 0.9929040076538891, 'err_c': None, 'embed_59db4251': 0.9913217984586145, 'err_e': None, 'delta': 0.0015822091952746309}
+window: {'start_utc': '2026-12-21T23:17:07Z', 'end_utc': '2026-12-21T23:59:05Z'}
