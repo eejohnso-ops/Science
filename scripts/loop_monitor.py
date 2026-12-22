@@ -20,6 +20,12 @@ the sampler
     proxy in front of the engine and a multi-GPU engine both resolve); for an
     engine on another host it falls back to /metrics hardware.gpu_pcie_bottleneck.card.
 
+It also lists other CPU jobs: processes working inside this repo or ../loop-kit
+that are not a persist run, its graders, the queue daemon, a shell, or a coding
+agent. A script and its workers are one job, shown once it has used JOB_MIN_CPU_S
+of CPU (at once if scripts/workq.py started it). Jobs are live only, no history:
+the queue's status.json and logs are the record.
+
 Samples and the run registry persist under --state-dir, so a restart keeps
 history and finished runs stay listed (48 h). One page, refreshing every 5 s:
 a card per GPU (utilization, which engine and run task it), then a section per
@@ -57,8 +63,15 @@ ROW_RE = re.compile(r"^\s*(\d+) (PASS|fail) score (\S+) reuse (\S+) cache .*? in
                     r"(?: \[(b\d+)\])?\s*$")
 
 LOCK = threading.Lock()
-S = {"samples": [], "runs": {}, "engines": {}, "gpus": [], "pinned": [], "started": time.time()}
+S = {"samples": [], "runs": {}, "engines": {}, "gpus": [], "pinned": [], "started": time.time(),
+     "jobs": [], "jobs_err": None}
 QUEUE_FILE = pathlib.Path(__file__).resolve().parent.parent / "results" / "queue" / "status.json"
+_ROOT = pathlib.Path(__file__).resolve().parent.parent
+JOB_ROOTS = [str(_ROOT), str(_ROOT.parent / "loop-kit")]
+JOB_EVERY_S, JOB_RATE_S, JOB_MIN_CPU_S, JOB_STALL_S = 5, 30, 60, 300
+JOB_SKIP_COMM = {"bash", "sh", "dash", "zsh", "fish", "tmux", "screen", "ssh", "sudo", "claude",
+                 "opencode", "node", "bun", "vim", "nvim", "less", "tail", "watch", "top", "htop"}
+JOB_SKIP_SCRIPT = {"loop_monitor.py", "workq.py", "persist.py"}
 
 
 # ---------------------------------------------------------------- /proc helpers
@@ -215,6 +228,103 @@ def descendants(pid, children):
     return out
 
 
+def proc_argv(pid):
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            return f.read().decode("utf-8", "replace").split("\0")[:-1]
+    except OSError:
+        return []
+
+
+def job_script(argv):
+    """Basename of the script a command line runs, else the module, else the program."""
+    for k, a in enumerate(argv[1:], 1):
+        if a in ("-c", "-m"):
+            return f"{os.path.basename(argv[0])} {' '.join(argv[k:k + 2]) if a == '-m' else '-c'}"
+        if not a.startswith("-"):
+            return os.path.basename(a) if a.endswith((".py", ".sh")) else os.path.basename(argv[0])
+    return os.path.basename(argv[0]) if argv else "?"
+
+
+def cpu_seconds(pid):
+    """CPU used by pid plus its already-reaped children, so a pool's total never drops."""
+    try:
+        with open(f"/proc/{pid}/stat", "rb") as f:
+            st = f.read().decode("utf-8", "replace")
+        return sum(int(x) for x in st[st.rindex(")") + 2:].split()[11:15]) / CLK
+    except (OSError, ValueError, IndexError):
+        return 0.0
+
+
+def mem_bytes(pid):
+    """Proportional set size: forked workers share pages, so summing RSS overcounts."""
+    try:
+        with open(f"/proc/{pid}/smaps_rollup") as f:
+            return next((int(ln.split()[1]) * 1024 for ln in f if ln.startswith("Pss:")), 0)
+    except (OSError, ValueError):
+        return 0
+
+
+def find_jobs(table, children, hist, now):
+    """Non-loop work in JOB_ROOTS, one entry per topmost process. hist is the caller's
+    {key: [(t, cpu_s), ...]}, used for the current rate and the stall check."""
+    own, skip = {}, set()
+    for pid, (_pp, _start, comm) in table.items():
+        cwd = readlink(f"/proc/{pid}/cwd")
+        if not cwd or not any(cwd == r or cwd.startswith(r + "/") for r in JOB_ROOTS):
+            continue
+        argv = proc_argv(pid)
+        script = job_script(argv)
+        if script == "persist.py" and comm.startswith("python"):
+            skip |= {pid} | descendants(pid, children)   # graders belong to the run
+        elif script == "loop_monitor.py":
+            skip |= {pid} | descendants(pid, children)
+        elif argv and comm.split(":")[0] not in JOB_SKIP_COMM and script not in JOB_SKIP_SCRIPT:
+            own[pid] = (argv, script)
+    q, _ = read_json_cached(str(QUEUE_FILE))
+    items = (q.get("items") or {}) if isinstance(q, dict) else {}
+    queued = {it["pid"]: i for i, it in items.items() if it.get("state") == "running" and it.get("pid")}
+    jobs = []
+    for pid, (argv, script) in own.items():
+        if pid in skip:
+            continue
+        above, up = [], table[pid][0]
+        while up in table and up not in above:
+            above.append(up)
+            up = table[up][0]
+        if any(a in own for a in above):
+            continue   # a worker of a job already listed
+        item = next((queued[a] for a in [pid] + above if a in queued), None)
+        members = {pid} | (descendants(pid, children) - skip)
+        cpu, start = sum(cpu_seconds(m) for m in members), table[pid][1]
+        key = f"{pid}-{int(start)}"
+        h = hist.setdefault(key, [])
+        h.append((now, cpu))
+        while len(h) > 1 and h[1][0] <= now - JOB_STALL_S:
+            h.pop(0)       # keep one sample at or beyond the stall window
+        if item is None and cpu < JOB_MIN_CPU_S:
+            continue
+        ref = next((x for x in reversed(h) if x[0] <= now - JOB_RATE_S), h[0])
+        out = readlink(f"/proc/{pid}/fd/1")
+        log = out if out and out.startswith("/") and os.path.isfile(out) else None
+        try:
+            quiet = now - os.stat(log).st_mtime if log else None
+        except OSError:
+            quiet = None
+        jobs.append({
+            "key": key, "pid": pid, "name": item or script, "queued": item is not None,
+            "argv": " ".join(argv)[:300], "started": start, "procs": len(members),
+            "cpu_s": round(cpu, 1), "mem": sum(mem_bytes(m) for m in members),
+            "cores": max(0.0, (cpu - ref[1]) / (now - ref[0])) if now > ref[0] else None,
+            "log": log, "last_line": last_line(log)[:200] if log else None, "quiet_s": quiet,
+            "stalled": now - h[0][0] >= JOB_STALL_S and cpu - h[0][1] < 1
+            and (quiet is None or quiet >= JOB_STALL_S)})
+    for key in list(hist):
+        if hist[key][-1][0] < now:
+            del hist[key]
+    return sorted(jobs, key=lambda j: j["started"])
+
+
 def engine_gpus_local(url, table, children, tcp, apps):
     """GPU indices used by the process tree listening on the engine's port, or None."""
     if not is_local_host(urllib.parse.urlsplit(url).hostname or ""):
@@ -328,7 +438,8 @@ def last_line(path):
 def sampler(extra_engines, every, state_dir):
     samples_f = state_dir / "samples.jsonl"
     runs_f = state_dir / "runs.json"
-    last_nv = last_map = last_save = 0.0
+    last_nv = last_map = last_save = last_jobs = 0.0
+    job_hist = {}
     mapped = set()
     apps = {}
     while True:
@@ -389,6 +500,15 @@ def sampler(extra_engines, every, state_dir):
             else:
                 ph = "idle"
             rec["r"][r["key"]] = ph
+
+        if t - last_jobs >= JOB_EVERY_S:
+            last_jobs = t
+            try:
+                jobs, err = find_jobs(table, children, job_hist, t), None
+            except Exception as ex:   # an extra panel must never stop run sampling
+                jobs, err = [], f"{type(ex).__name__}: {ex}"[:200]
+            with LOCK:
+                S["jobs"], S["jobs_err"] = jobs, err
 
         with LOCK:
             live_keys = set()
@@ -583,6 +703,7 @@ def snapshot():
         engines = {u: dict(e, requests=dict(e.get("requests") or {})) for u, e in S["engines"].items()}
         gpus = list(S["gpus"])
         pinned = list(S["pinned"])
+        jobs, jobs_err = list(S["jobs"]), S["jobs_err"]
         started = S["started"]
     known = {r["goal_dir"] for r in runs}
     for g in pinned:
@@ -615,6 +736,7 @@ def snapshot():
                                                          sorted(gb.get(g["i"], {}).items())]))
     return {"now": now, "monitor_started": started, "gpus": out_gpus, "runs": views,
             "queue": q if isinstance(q, dict) else None,
+            "jobs": jobs, "jobs_err": jobs_err, "ncpu": os.cpu_count(), "load1": os.getloadavg()[0],
             "n_alive": sum(1 for v in views if v["alive"])}
 
 
@@ -675,6 +797,7 @@ button{background:var(--surface-1);color:var(--text-primary);border:1px solid va
 </div>
 <h2 class="sec">GPUs</h2><div class="gpus" id="gpus"></div>
 <h2 class="sec">Work queue</h2><div id="queue"></div>
+<h2 class="sec">CPU jobs</h2><div id="jobs"></div>
 <h2 class="sec">Runs</h2><div id="runs"></div>
 <details id="pastwrap"><summary id="pastsum">Finished runs</summary><div id="past"></div></details>
 <div class="tip" id="tip"></div>
@@ -739,17 +862,31 @@ function drawQueue(d){
  const live=run&&run.started?dur(d.now-new Date(run.started).getTime()/1000):null;
  const tiles=[['Chain',`${done} / ${items.length} done`,q.daemon_pid?`daemon pid ${q.daemon_pid}`:(q.note||'daemon not running')],
   ['Running',run?run.id:'–',run?`${dur(d.now-new Date(run.started).getTime()/1000)} so far · pid ${run.pid}`:(nxt?`next: ${nxt.id}`:'idle')],
-  ['Last word',run?(run.last_line||'…').slice(0,60):'–',run?fmtT(run.updated||run.started):'']];
+  ['Last word',run?(run.last_line||'…').slice(0,60):'–',run?fmtT(new Date(run.updated||run.started).getTime()/1000):'']];
  const pill=s=>({done:'ok',failed:'bad',interrupted:'bad',running:'',queued:''}[s]||'')==='ok'
   ?`<span class="pill" style="color:var(--good)">done</span>`
   :s==='failed'||s==='interrupted'?`<span class="pill" style="color:var(--critical)">${s}</span>`
   :s==='running'?`<span class="pill" style="color:var(--series-1)">running</span>`:`<span class="pill">${s}</span>`;
  box.innerHTML=`<div class="tiles">`+tiles.map(([a,b,c])=>`<div class="tile"><div class="k">${a}</div><div class="v" style="font-size:18px">${esc(b)}</div><div class="n">${esc(c)}</div></div>`).join('')+
   `</div><div class="tablewrap"><table><tr><th>item</th><th>title</th><th>state</th><th>started</th><th>ended</th><th>exit</th><th>last log line</th></tr>`+
-  items.map(x=>`<tr><td>${esc(x.id)}</td><td style="text-align:left">${esc(x.title)}</td><td>${pill(x.state)}</td>`+
+  [...items].reverse().map(x=>`<tr><td>${esc(x.id)}</td><td style="text-align:left">${esc(x.title)}</td><td>${pill(x.state)}</td>`+
    `<td>${fmtT(x.started?new Date(x.started).getTime()/1000:null)}</td><td>${fmtT(x.ended?new Date(x.ended).getTime()/1000:null)}</td>`+
    `<td class="${x.exit===0?'ok':x.exit!=null?'bad':''}">${x.exit??''}</td>`+
    `<td style="text-align:left;color:var(--text-secondary)">${esc((x.last_line||'').slice(0,110))}</td></tr>`).join('')+`</table></div>`}
+
+// ---- CPU jobs outside the loops
+function drawJobs(d){
+ const box=$('jobs'),J=d.jobs||[],live=d.runs.filter(r=>r.alive).map(r=>r.name);
+ const flag=(lv,t)=>`<div class="flag ${lv}"><b>${lv==='warning'?'▲ Warning:':'ℹ'}</b>${esc(t)}</div>`;
+ let h=d.jobs_err?flag('warning','CPU job scan failed: '+d.jobs_err):'';
+ for(const j of J)if(j.stalled)h+=flag('warning',`${j.name} (pid ${j.pid}): no CPU use${j.log?' and no new output':''} for 5 min. Stuck, or waiting on something such as a download.`);
+ const used=J.reduce((a,j)=>a+(j.cores||0),0);
+ if(live.length&&used>=1)h+=flag(d.load1>=0.75*d.ncpu?'warning':'info',`Sharing the CPU with ${live.join(', ')}: these jobs use ${used.toFixed(1)} of ${d.ncpu} cores (load ${d.load1.toFixed(1)}). Grading may slow down.`);
+ if(!J.length){box.innerHTML=h+'<div class="none">No other CPU jobs in Science or loop-kit. Ad hoc jobs appear after 1 min of CPU use.</div>';return}
+ box.innerHTML=h+`<div class="tablewrap"><table><tr><th>job</th><th>source</th><th>running</th><th>cores now</th><th>CPU used</th><th>memory</th><th>processes</th><th>last log line</th></tr>`+
+  J.map(j=>`<tr title="${esc(j.argv)}"><td>${esc(j.name)}</td><td>${j.queued?'queue':'ad hoc'}</td><td>${dur(d.now-j.started)}</td>`+
+   `<td>${j.cores==null?'–':j.cores.toFixed(1)}</td><td>${dur(j.cpu_s)}</td><td>${(j.mem/2**30).toFixed(1)} GiB</td><td>${j.procs}</td>`+
+   `<td style="text-align:left;color:var(--text-secondary)">${esc(j.log?(j.last_line||'').slice(0,110)||'(empty)':'output is not a file')}</td></tr>`).join('')+`</table></div>`}
 
 // ---- runs
 const PH={model:'waiting on the model',verifier:'running the verifier',yield:'yielding to other engine work',idle:'neither (persist overhead or stuck)'};
@@ -831,7 +968,7 @@ function updRun(k,r,now){
 let last=null;const keys={};let nk=0;
 function draw(d){if(!d)return;last=d;
  $('sub').textContent=`${d.n_alive} live run${d.n_alive===1?'':'s'} · finds persist.py processes every 2 s · monitoring since ${fmtT(d.monitor_started)} · updated ${fmtT(d.now)}`;
- drawGpus(d);
+ drawGpus(d);drawQueue(d);drawJobs(d);
  const live=d.runs.filter(r=>r.alive!==false),past=d.runs.filter(r=>r.alive===false);
  const want=new Set(d.runs.map(r=>r.key));
  for(const [rk,k] of Object.entries(keys))if(!want.has(rk)){$('run_'+k)?.remove();delete keys[rk]}
