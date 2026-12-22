@@ -1,3 +1,6 @@
 
 === q11-lpv-anatomy started 2026-12-22T13:55:04Z :: python3 -u scripts/q_gaia_anatomy.py
 rows 50001 train 25095 test 24906
+A_ladder AP 0.9212  (1982s)
+C_deep AP 0.9290  (1982s)
+wrote /home/eejohnso/Projects/Science/results/gaia_vari/anatomy_lpv.md

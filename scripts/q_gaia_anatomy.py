@@ -108,8 +108,14 @@ def main():
         else:
             fp += 1
             first_fp_rank.setdefault(fp, rank)
-    # FN = LPVs ranked worse than rank 400 (missed deep in the tail)
-    misses = [i for i in order if yte[i]][400:]
+    # misses = LPV test rows ranked WORSE than rank 400 (slice by rank, not by
+    # TP count - the q11 version sliced [tp_list][400:] which is vacuously empty
+    # whenever positives <= 400; q12 correction 2026-12-22)
+    tp_ranked = [i for i in order if yte[i]]
+    misses = []
+    for rank, i in enumerate(order, 1):
+        if yte[i] and rank > 400:
+            misses.append((rank, i))
     # FP = non-LPV ranked in top 400
     fakes = [i for i in order if not yte[i]][:400]
     prec400 = sum(1 for i in order[:400] if yte[i]) / 400
@@ -151,7 +157,8 @@ def main():
         d = nn_frac(rows[i][1], poolf)[:5]
         return sum(1 for x in d if x < med) / 5.0
 
-    miss_contra = sum(contrad(i, trA, med_pos) for i in misses[:300]) / max(1, len(misses[:300]))
+    miss_contra = sum(contrad(i, trA, med_pos) for _, i in misses[:300]) / max(1, len(misses[:300]))
+    miss_ranks = [r for r, _ in misses]
     fake_contra = sum(contrad(i, trB, med_neg) for i in fakes[:300]) / max(1, len(fakes[:300]))
 
     md = ["# Gaia LPV error anatomy (author side, ruler50k, split seed %d)\n" % SPLIT_SEED,
@@ -159,8 +166,10 @@ def main():
           f"model C = deep probe (150 trees d6, full train): AP {res['C_deep'][0]:.4f}.",
           f"\nprecision@400 = {prec400:.3f}; first FP at ranks "
           + ", ".join(str(first_fp_rank[k]) for k in (1, 5, 25, 100, 200) if k in first_fp_rank),
-          f"\nmissed LPVs (rank>400): {len(misses)}; "
-          f"top-400 FPs (non-LPV ranked high): {len(fakes)}",
+          f"\nmissed LPVs (rank>400): {len(misses)}"
+          + (f" (rank median {sorted(miss_ranks)[len(miss_ranks)//2]}, max {max(miss_ranks)})"
+             if miss_ranks else "")
+          + f"; top-400 FPs (non-LPV ranked high): {len(fakes)}",
           f"\ncontradiction score (fraction of 5 nearest OPPOSITE-label neighbors "
           f"closer than typical same-label NN; 0 = label-safe, 1 = label contradicted):",
           f"- missed LPVs vs train non-LPVs: mean {miss_contra:.3f}",

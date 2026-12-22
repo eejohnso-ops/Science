@@ -53,5 +53,10 @@
   "id": "q11-lpv-anatomy",
   "title": "LPV error anatomy + deep-probe ceiling on ruler50k: label-noise vs findable structure; bar-setting gate",
   "cmd": "python3 -u scripts/q_gaia_anatomy.py"
+ },
+ {
+  "id": "q12-lpv-anatomy-fix",
+  "title": "anatomy rerun with miss-side rank bug fixed (q11 sliced TP count not rank); fits recomputed, FP side expected identical",
+  "cmd": "python3 -u scripts/q_gaia_anatomy.py"
  }
 ]

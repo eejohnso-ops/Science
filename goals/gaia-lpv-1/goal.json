@@ -1,0 +1,20 @@
+{
+ "objective": "Write rank.py: rank Gaia DR3 sources by likelihood of being a long-period variable (one-vs-rest, average precision scored).",
+ "prompt_file": "seed.md",
+ "target_file": "rank.py",
+ "sampling": {"temperature": 1.0},
+ "budget": {
+   "wall_s": 43200,
+   "iterations": 1000,
+   "output_tokens": 6000000,
+   "context_tokens": 120000
+ },
+ "stop": {"plateau_after": 60, "min_iterations": 500},
+ "branch": {"reseed_after": 2, "nudge_after": 2, "diverse_retire": true,
+            "elite_reseed": true, "ticket_floor": 4},
+ "verifier": {
+   "cmd": ["python3", "/home/eejohnso/Projects/Science/goals/gaia-lpv-1/checks/verify.py"],
+   "timeout_s": 600
+ },
+ "model": "qwen4-35b-a3b"
+}

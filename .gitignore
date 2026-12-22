@@ -14,3 +14,6 @@ goals/*/best/
 goals/*/transcript*.jsonl
 __pycache__/
 goals/*/run*.log
+
+# sealed referee split seeds: NEVER commit; disclosure only at closeout
+secref/

@@ -3557,3 +3557,64 @@ Design template = goals/sdssq-16w: pinned-md5 split-mix, sandboxed artifact
 (240 s CPU cap - note: both sdssq champions live at that cap edge, the
 Gaia contract's cap must be declared and P-predictions framed around it),
 normalized SCORE, fresh referee families minted pre-launch (all old burned).
+
+## GAIA LPV ANATOMY VERDICT + BAR DECISION (appended 2026-12-22, q11/q12)
+q11 had a miss-side slice bug ([tps][400:] slices TP COUNT not RANK,
+vacuously empty when positives<=400; preserved in anatomy_lpv_q11missbug.md,
+superseded by q12 anatomy_lpv.md). q12 fits reproduce exactly (A 0.9212,
+C 0.9290).
+
+Verdict: MIXED anatomy - unlike sdssq:
+- missed LPVs (34 of ~352, rank>400, median rank 598): contradiction 0.800
+  -> buried in non-LPV feature space: label-noise-or-feature-insufficiency,
+  the sdssq closing pattern, but a MINORITY of the AP cost.
+- top-400 contaminants (83 FPs inside top 400; first FP rank 95):
+  contradiction 0.001 -> NOT LPV-lookalikes; separable structure.
+  The precision side dominates the residual and it is CLIMBABLE.
+- brute force on the same 54 stats buys only +0.008 (deep 150-tree probe
+  0.9290, which cannot fit the 240 s artifact cap anyway).
+The arc is OPEN: unlike sdssq's champion residual (label-noise-limited),
+here the dominant headroom is findable structure reachable with engineered
+features inside the cap. Bar 0.9400 confirmed: above every hand artifact
+(incl. the over-cap probe) and below the ~0.95 ceiling implied by cleaning
+FPs while ~10% of positives stay buried.
+
+## GAIA-LPV-1 PRE-REGISTRATION (committed BEFORE ask 1, 2026-12-22)
+Goal goals/gaia-lpv-1 (verify clone of sdssq-16w; contract: rank(train,
+test)->permutation, 54 stats given, in_vari_* never cross, pure-python
+sandbox, cap cpu_s=240 mem 32 GiB; floor=prevalence 0.0139; bar AP_PASS
+0.9400; REFERENCE_AP 0.1811 graded through the sandbox path; author split
+seed 20270129 public; ghost preamble row excluded (ladder numbers quote
+50001 incl. it, verifier pool is 50000 - honest small delta).
+ENGINE: qwen4-35b-a3b at 100.78.20.80:8105 (3090; explicit --url per
+correction 26). Branch mode 6, grade-parallel 3, pipeline ON, score-cache
+ON (declared: memoizes deterministic verdicts incl. cap-kills, never wall
+timeouts; changes grade-bound economics - see P43). wall 43200 s,
+iters<=1000, min_iterations 500, plateau_after 60.
+REFEREES: two fresh 8-seed families minted 2026-12-22, SEALED commitment
+(this upgrade: sha256 committed now, seeds disclosed+verified at closeout):
+sha256(secref/gaia_refseeds.json) =
+bd3755736bb26feabeed7796de4895b777a944cb09811839f28cd94872571934.
+All earlier families remain BURNED; families C/D first use at closeout only.
+
+P43 score-cache economics: with --score-cache ON, memoized rows are >=15%
+of all graded rows over the night (16w basis: 43% zeros, ~194 deterministic
+cap-kills re-graded, 97.8% md5-stable files); fresh-grade median grade_s
+drops >=25% below 16w's 228.7 s median ONLY among fresh grades - the
+WIN shows as more iterations per wall second, which it predicts as >=10%
+more asks than 16w's 537 at similar wall (engine unchanged: qwen4-35b).
+P44 cap pressure is worse on Gaia: >=25% of rows score zero (16w: 36%);
+the closeout CPU-margin sweep FLAGS the champion at >80% of 240 s CPU.
+P45 climb-pressure design holds: NO verifier pass - champion raw AP < 0.9400
+at wall stop (hand-max incl. over-cap probe 0.9290; sdssq bar never passed).
+P46 the champion BEATS the hand ladder under the cap: final champion raw
+AP > 0.9212 on the author split (sdssq precedent: champ exceeded hand
+ladder by +0.011 while the SAME-features brute force only bought +0.008).
+P47 transfer proof (family C, FIRST USE, paired seeds vs ladder-recipe A):
+champion beats A on >=7/8 seeds, mean delta >= +0.002 (sdssq: 16/16).
+P48 no author-split gaming: family-C mean AP within 0.004 of the author-
+split champion AP.
+P49 grade-bound persists: median grade_s > median ask_s across the night.
+P50 (EXPLORATORY, not headline): the final generation's top-3 artifacts
+show engineered cross-band terms (colors/ratios) in source text - the
+convergence question 16w raised.

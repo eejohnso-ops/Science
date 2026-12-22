@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2451517,
- "updated": "2026-12-22T13:55:19Z",
+ "daemon_pid": 2478331,
+ "updated": "2026-12-22T15:06:04Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -141,15 +141,30 @@
    "id": "q11-lpv-anatomy",
    "title": "LPV error anatomy + deep-probe ceiling on ruler50k: label-noise vs findable structure; bar-setting gate",
    "cmd": "python3 -u scripts/q_gaia_anatomy.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q11-lpv-anatomy.log",
    "pid": 2451546,
    "started": "2026-12-22T13:55:04Z",
-   "ended": null,
-   "exit": null,
+   "ended": "2026-12-22T14:28:10Z",
+   "exit": 0,
    "log_handle_open": true,
-   "last_line": "rows 50001 train 25095 test 24906",
-   "updated": "2026-12-22T13:55:19Z"
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/gaia_vari/anatomy_lpv.md",
+   "updated": "2026-12-22T14:28:05Z"
+  },
+  "q12-lpv-anatomy-fix": {
+   "id": "q12-lpv-anatomy-fix",
+   "title": "anatomy rerun with miss-side rank bug fixed (q11 sliced TP count not rank); fits recomputed, FP side expected identical",
+   "cmd": "python3 -u scripts/q_gaia_anatomy.py",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q12-lpv-anatomy-fix.log",
+   "pid": 2478364,
+   "started": "2026-12-22T14:32:53Z",
+   "ended": "2026-12-22T15:04:54Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/gaia_vari/anatomy_lpv.md",
+   "updated": "2026-12-22T15:04:49Z"
   }
- }
+ },
+ "note": "chain complete"
 }
