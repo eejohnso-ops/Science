@@ -3390,3 +3390,40 @@ daemon restart (settled honestly as failed, never silently re-run). Chain then
 advanced q1->q2. q1's compute itself completed; only its final report step
 crashed (empty-sample aggregation bug, fixed), and the report was regenerated
 from the run log at zero extra CPU.
+
+## WORK-QUEUE CHAIN CLOSE-OUT (appended 2026-12-22 03:55 UTC) - ruler hunt verdicts
+
+q1-error-anatomy: **label-noise verdict banked** (block above this one); exit
+"failed" reflects only the report-step bug. sdssq: CLOSED as headroom source.
+
+q2-loopkit-hygiene: the queue cmd was invalid (no pytest in system python;
+`bash -c ... | tail` masked it as exit 0 - lesson: probe exit codes through
+pipes). Rerun proper (python3 -m unittest): **78/79 green; the one ERROR is a
+test-source defect in the pinned suite itself** - test_persist.
+test_pipeline_same_rows_and_overlap crashes with TypeError (unescaped % in the
+test's own verifier template), not a persist runtime fault. loop-kit is pinned
+(880b99e) so it is NOT modified; recorded here for a future unpin decision.
+Hygiene gate: effectively passed for feature work.
+
+q3-probe-gaia: v1 inconclusive - probe protocol wrong, not the sky (GET sync
+without LANG; information_schema is not ADQL). v2 corrected (POST /sync
+REQUEST=doQuery LANG=ADQL; TAP_SCHEMA for discovery; retry on 503):
+**Gaia DR3 variability family is REAL and reachable** - vari_summary 11,754,237
+classified sources; per-class tables vari_rrlyrae, vari_cepheid,
+vari_long_period_variable, vari_eclipsing_binary, vari_short_timescale, ...
+**Blazhko specifically remains BLOCKED**: no external blazhko table,
+vari_rrlyrae carries no blazhko column, VizieR still 404 (day 3).
+=> top ruler candidate is now the Gaia vari family (real labels, millions of
+sources, stdlib TAP works from this host).
+
+q4-probe-mpc: MPCORB.DAT.gz (orbit catalog) fetches fine and JPL Horizons
+answers, but the OBSERVATION side of a linkage ruler is not public
+(MPO feed + obs files 404/auth-only). **Asteroid linkage ruler: not feasible
+via public endpoints** without an alert-broker pipeline (heavy); dropped.
+
+q5-probe-cmp: skipped by user decision (CMP/8096 arm closed - see block above).
+
+Probe lessons (watchdog-v3 family): read the error BODY (the lang=ADQL hint
+was served to us in a VOTable), test protocol failure before trusting a
+negative verdict, and never trust piped exit codes. scripts/q_probe_gaia.py
+updated to the working v2.

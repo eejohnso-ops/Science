@@ -1,50 +1,55 @@
 #!/usr/bin/env python3
-"""Q3 feasibility probe: Gaia variability with REAL labels via ESAC TAP.
+"""Q3 feasibility probe: Gaia variability with REAL labels via ESAC TAP. (v2)
 
-Candidate ruler for the next program arc: rank sources for a real label
-family (e.g. Blazhko RR Lyrae, long-period variables) where labels come
-from published classifications, NOT planted signals. ESAC TAP was
-reachable as of Night-14/15; CDS/VizieR was 404. This probe only answers:
-which TAP tables exist, are they populated, and how big is a realistic
-labeled slice. No ruler is built here; the ladder decision comes after.
+v1 lesson (recorded 2026-12-22): GET-with-query-string sync is flaky here and
+`information_schema` is not ADQL. Working form: POST to /sync with
+REQUEST=doQuery, LANG=ADQL, FORMAT=json; discovery via TAP_SCHEMA.tables;
+503s are transient load - retry. JSON payload = {"metadata": [...], "data":
+[[row cells]]}. v2 answered what v1 could not: the DR3 variability family
+exists (vari_summary = 11.75M classified sources; per-class tables
+vari_rrlyrae, vari_cepheid, vari_long_period_variable, ...); no external
+blazhko table, but the RR Lyrae family carries Blazhko flags worth checking.
 
-Exit 0 = probe completed (even if the verdict is negative); exit != 0 =
-probe itself failed.
+Exit 0 = probe completed (even if the verdict is negative); exit != 0 = probe
+itself failed.
 """
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 TAP = "https://gea.esac.esa.int/tap-server/tap"
 
 
-def get(url, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": "loop-kit ruler probe"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
-
-
-def sync(query):
-    q = urllib.parse.urlencode({"QUERY": query, "FORMAT": "json"})
-    return json.loads(get(f"{TAP}/sync?{q}", timeout=120))
+def sync(query, tries=3):
+    data = urllib.parse.urlencode(
+        {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": query}).encode()
+    req = urllib.request.Request(TAP + "/sync", data=data,
+                                 headers={"User-Agent": "loop-kit ruler probe"})
+    for a in range(tries):
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=150).read().decode())["data"]
+        except urllib.error.HTTPError as e:
+            if e.code == 503 and a < tries - 1:
+                time.sleep(15)
+                continue
+            return f"ERR {e.code}"
 
 
 def main():
-    print("TAP reachability:", get(TAP, 30)[:120].replace("\n", " ")[:120])
-    for pat in ("vari%class%", "blazhko%", "rr_lyrae%", "variable%"):
-        try:
-            s = sync("SELECT TOP 20 schema_name, table_name FROM information_schema.tables "
-                     f"WHERE LOWER(table_name) LIKE '%{pat}%'")
-            print(f"tables like {pat!r}:", [(r.get("schema_name"), r.get("table_name")) for r in s])
-        except Exception as e:
-            print(f"tables like {pat!r}: FAILED {e}")
-    # labelled-variability candidates, if present: sizes
-    for tbl in ("gaiadr3.vari_class_extended", "gaiadr3.vari_summary", "external.gaiaedr3_lrgv"):
-        try:
-            n = sync(f"SELECT COUNT(*) AS n FROM {tbl}")
-            print(tbl, "rows:", n[0].get("n") if n else None)
-        except Exception as e:
-            print(tbl, ": unavailable (", str(e)[:100], ")")
+    print("gaiadr3 vari tables:",
+          sync("SELECT table_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr3' "
+               "AND LOWER(table_name) LIKE '%vari%'"))
+    time.sleep(2)
+    print("external vari tables:",
+          sync("SELECT table_name FROM TAP_SCHEMA.tables WHERE LOWER(schema_name)='external' "
+               "AND LOWER(table_name) LIKE '%vari%'"))
+    time.sleep(2)
+    for t in ("gaiadr3.vari_summary", "gaiadr3.vari_rrlyrae",
+              "gaiadr3.vari_long_period_variable"):
+        print(t, "rows:", sync(f"SELECT COUNT(*) AS n FROM {t}"))
+        time.sleep(2)
 
 
 if __name__ == "__main__":
