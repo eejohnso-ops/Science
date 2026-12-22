@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2022126,
- "updated": "2026-12-22T03:28:50Z",
+ "daemon_pid": 2047829,
+ "updated": "2026-12-22T03:46:37Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -34,22 +34,29 @@
    "id": "q3-probe-gaia",
    "title": "ruler feasibility: Gaia real-label variability tables via ESAC TAP",
    "cmd": "python3 -u scripts/q_probe_gaia.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q3-probe-gaia.log",
    "pid": 2022332,
    "started": "2026-12-22T03:28:45Z",
-   "ended": null,
-   "exit": null,
+   "ended": "2026-12-22T03:29:35Z",
+   "exit": 0,
    "log_handle_open": true,
-   "last_line": "=== q3-probe-gaia started 2026-12-22T03:28:45Z :: python3 -u scripts/q_probe_gaia.py",
-   "updated": "2026-12-22T03:28:50Z"
+   "last_line": "external.gaiaedr3_lrgv : unavailable ( HTTP Error 503: 503 )",
+   "updated": "2026-12-22T03:29:30Z"
   },
   "q4-probe-mpc": {
    "id": "q4-probe-mpc",
    "title": "ruler feasibility: asteroid linkage (MPC/JPL endpoints)",
    "cmd": "python3 -u scripts/q_probe_mpc.py",
-   "state": "queued",
-   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q4-probe-mpc.log"
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q4-probe-mpc.log",
+   "pid": 2023136,
+   "started": "2026-12-22T03:29:35Z",
+   "ended": "2026-12-22T03:29:40Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "Astroquery static MPCORB mirror: HTTP 200, first bytes b'\\x1f\\x8b\\x08\\x08\\x8b\\x1e)k\\x02\\x03MPCORB.DAT\\x00\\xcc[\\xdbr\\xdb\\xc6\\xb2}\\xd7W\\xa0\\xea<l\\xab\\xcaA\\xe6~\\xd9OG\\xb1\\x95l\\xef\\xf8\\xa2r\\x9c\\xdb#DB\"\\xb",
+   "updated": "2026-12-22T03:29:35Z"
   },
   "q5-probe-cmp": {
    "id": "q5-probe-cmp",
@@ -59,6 +66,20 @@
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q5-probe-cmp.log",
    "ended": "2026-12-22T03:27:39Z",
    "last_line": "user decision 2026-12-22: leave 8096 alone (it already passes the persist contract; manual probe recorded). CMP scored arm CLOSED won't-do."
+  },
+  "q6-gaia-slice": {
+   "id": "q6-gaia-slice",
+   "title": "harvest 80k labeled Gaia vari_summary slice (async TAP, md5-pinned)",
+   "cmd": "python3 -u scripts/q_gaia_slice.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q6-gaia-slice.log",
+   "pid": 2047858,
+   "started": "2026-12-22T03:46:27Z",
+   "ended": null,
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "job: https://gea.esac.esa.int/tap-server/tap/async/458d6b8f-fdba-11f1-85cb-bc97e148b76b-O",
+   "updated": "2026-12-22T03:46:37Z"
   }
  }
 }

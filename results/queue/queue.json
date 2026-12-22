@@ -23,5 +23,10 @@
   "id": "q5-probe-cmp",
   "title": "CMP engine: persist-compatible arm? (read-only surface probe)",
   "cmd": "python3 -u scripts/q_probe_cmp.py"
+ },
+ {
+  "id": "q6-gaia-slice",
+  "title": "harvest 80k labeled Gaia vari_summary slice (async TAP, md5-pinned)",
+  "cmd": "python3 -u scripts/q_gaia_slice.py"
  }
 ]
