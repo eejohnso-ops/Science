@@ -3710,3 +3710,51 @@ referee grades ARE the fresh-split grades). NEXT scored run must mint E/F
 needed - nothing previously stated is contradicted): q11 anatomy miss-side
 bug already post-mortemed above (q12 supersedes); P45/P46 scope readings
 stated with their caveats rather than renumbered.
+
+## GAIA LPV CEILING PROBE VERDICT (appended 2026-12-22, q14) - NEGATIVE
+
+Decision rule fixed BEFORE the run (commit 3894789): a hand mechanism
+needed >= +0.015 over A to validate on probe seeds; < A+0.010 = the
+anatomy-implied ceiling was an estimator bound. Result: NEGATIVE branch.
+
+ladder split 20261222, 50000-row pool, test pos 351:
+  M1 A(ladder recipe, ghost-row-free) 0.9222 (sanity: q12 quoted 0.9212
+     with the ghost row - delta consistent, mechanism check green)
+  M2 two-stage boundary expert         0.9224  (+0.0002)
+  M3 interaction features              0.9171  (-0.005)
+  M4 bagged boosting                   0.9222  (+0.000)
+  M5 bagged + boundary expert          0.9231  (+0.0009)
+Best +0.0009. Threshold +0.015 not approached; probe seeds 20270220-23
+NOT consumed (never validated against). Ledger note: those seed numbers
+were written into a committed pre-registration, so they are PUBLIC and
+are dead for sealed-referee use forever; they remain fine as public
+hand-comparison holdouts.
+
+INTERPRETATION - the anatomy's inference was wrong, and the error names
+itself: q12 showed the FP-side residual is NOT label-contradicted
+(0.001) and I read "not label noise" as "findable structure". Five
+TARGETED mechanisms - two designed directly from the anatomy (boundary
+expert vs the 83 top-400 contaminants; interactions) - plus the earlier
+150-tree brute force (+0.008) all saturate at ~0.922-0.923. "Clean FP
+side" means the contaminants are feature-INDISTINGUISHABLE from LPVs
+within this 54-stat contract, which caps Bayes given the contract just
+as surely as label noise caps it. The program's founding failure mode -
+confusing an estimator's reach for the Bayes ceiling - caught the
+AUTHOR this time, on the optimistic side, in a pre-registered probe.
+The ~0.95 headroom does not exist under this ruler instance.
+
+CONSEQUENCES:
+- gaia-lpv-2 (parity-to-progress night) CANCELLED: there is no
+  certified headroom to convert; launching it would have been mining a
+  plateau. Night-1's champion family mean 0.9281 vs A mean 0.9296 now
+  reads as both sitting AT the plateau, not the loop failing to find a
+  gap that exists.
+- The gaia LPV ruler instance is CLOSED as a headroom source (same
+  disposition as sdssq, reached by a different, cheaper route: two
+  model-free probes instead of a 16-split champion anatomy).
+- What survives as real: the sealed-commitment referee protocol, the
+  score-cache economics (60.6% memo, 6/6 integrity), the parallel CPU
+  policy, and a SECOND calibration lesson for ruler choice: anatomy
+  must test FEATURE-SUFFICIENCY (can a hand mechanism move the residual
+  at all?), not just label-consistency, before a ruler gets a scored
+  night. Cost of this lesson: zero scored asks, zero referee families.
