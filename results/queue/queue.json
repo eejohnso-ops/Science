@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q1-error-anatomy",
+  "title": "sdssq champion error anatomy: headroom vs label noise (family A, 3 seeds)",
+  "cmd": "python3 -u scripts/q_error_anatomy.py"
+ },
+ {
+  "id": "q2-loopkit-hygiene",
+  "title": "loop-kit pinned suite green (79 tests) before feature work",
+  "cmd": "bash -c 'cd ~/Projects/loop-kit && python3 -m pytest -q 2>&1 | tail -3'"
+ },
+ {
+  "id": "q3-probe-gaia",
+  "title": "ruler feasibility: Gaia real-label variability tables via ESAC TAP",
+  "cmd": "python3 -u scripts/q_probe_gaia.py"
+ },
+ {
+  "id": "q4-probe-mpc",
+  "title": "ruler feasibility: asteroid linkage (MPC/JPL endpoints)",
+  "cmd": "python3 -u scripts/q_probe_mpc.py"
+ },
+ {
+  "id": "q5-probe-cmp",
+  "title": "CMP engine: persist-compatible arm? (read-only surface probe)",
+  "cmd": "python3 -u scripts/q_probe_cmp.py"
+ }
+]

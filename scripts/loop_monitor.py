@@ -58,6 +58,7 @@ ROW_RE = re.compile(r"^\s*(\d+) (PASS|fail) score (\S+) reuse (\S+) cache .*? in
 
 LOCK = threading.Lock()
 S = {"samples": [], "runs": {}, "engines": {}, "gpus": [], "pinned": [], "started": time.time()}
+QUEUE_FILE = pathlib.Path(__file__).resolve().parent.parent / "results" / "queue" / "status.json"
 
 
 # ---------------------------------------------------------------- /proc helpers
@@ -575,6 +576,7 @@ def run_view(r, samples, engines, now):
 
 def snapshot():
     now = time.time()
+    q, _ = read_json_cached(str(QUEUE_FILE)) if QUEUE_FILE.exists() else (None, None)
     with LOCK:
         samples = list(S["samples"])
         runs = [dict(v) for v in S["runs"].values()]
@@ -612,6 +614,7 @@ def snapshot():
         out_gpus.append(dict(g, tasked=tasked, minutes=[[b, sum(v) / len(v)] for b, v in
                                                          sorted(gb.get(g["i"], {}).items())]))
     return {"now": now, "monitor_started": started, "gpus": out_gpus, "runs": views,
+            "queue": q if isinstance(q, dict) else None,
             "n_alive": sum(1 for v in views if v["alive"])}
 
 
@@ -671,6 +674,7 @@ button{background:var(--surface-1);color:var(--text-primary);border:1px solid va
  <button id="theme" aria-label="Toggle light/dark">Theme</button>
 </div>
 <h2 class="sec">GPUs</h2><div class="gpus" id="gpus"></div>
+<h2 class="sec">Work queue</h2><div id="queue"></div>
 <h2 class="sec">Runs</h2><div id="runs"></div>
 <details id="pastwrap"><summary id="pastsum">Finished runs</summary><div id="past"></div></details>
 <div class="tip" id="tip"></div>
@@ -725,6 +729,27 @@ function drawGpus(d){
   el('polyline',{points:m.map(r=>`${f.X(r[0])},${f.Y(r[1])}`).join(' '),fill:'none',stroke:css('--series-1'),
    'stroke-width':2,'stroke-linejoin':'round'},svg);
   hover(svg,f,m.map(r=>r[0]),k=>`${fmtT(m[k][0])}<br>util <b>${m[k][1].toFixed(0)}%</b>`)}}
+
+// ---- work queue
+function drawQueue(d){
+ const q=d.queue, box=$('queue');
+ if(!q||!q.items){box.innerHTML='<div class="none">No work queue (scripts/workq.py --run starts one; status appears here).</div>';return}
+ const items=Object.values(q.items), done=items.filter(x=>x.state==='done').length;
+ const run=items.find(x=>x.state==='running'), nxt=items.find(x=>x.state==='queued');
+ const live=run&&run.started?dur(d.now-new Date(run.started).getTime()/1000):null;
+ const tiles=[['Chain',`${done} / ${items.length} done`,q.daemon_pid?`daemon pid ${q.daemon_pid}`:(q.note||'daemon not running')],
+  ['Running',run?run.id:'–',run?`${dur(d.now-new Date(run.started).getTime()/1000)} so far · pid ${run.pid}`:(nxt?`next: ${nxt.id}`:'idle')],
+  ['Last word',run?(run.last_line||'…').slice(0,60):'–',run?fmtT(run.updated||run.started):'']];
+ const pill=s=>({done:'ok',failed:'bad',interrupted:'bad',running:'',queued:''}[s]||'')==='ok'
+  ?`<span class="pill" style="color:var(--good)">done</span>`
+  :s==='failed'||s==='interrupted'?`<span class="pill" style="color:var(--critical)">${s}</span>`
+  :s==='running'?`<span class="pill" style="color:var(--series-1)">running</span>`:`<span class="pill">${s}</span>`;
+ box.innerHTML=`<div class="tiles">`+tiles.map(([a,b,c])=>`<div class="tile"><div class="k">${a}</div><div class="v" style="font-size:18px">${esc(b)}</div><div class="n">${esc(c)}</div></div>`).join('')+
+  `</div><div class="tablewrap"><table><tr><th>item</th><th>title</th><th>state</th><th>started</th><th>ended</th><th>exit</th><th>last log line</th></tr>`+
+  items.map(x=>`<tr><td>${esc(x.id)}</td><td style="text-align:left">${esc(x.title)}</td><td>${pill(x.state)}</td>`+
+   `<td>${fmtT(x.started?new Date(x.started).getTime()/1000:null)}</td><td>${fmtT(x.ended?new Date(x.ended).getTime()/1000:null)}</td>`+
+   `<td class="${x.exit===0?'ok':x.exit!=null?'bad':''}">${x.exit??''}</td>`+
+   `<td style="text-align:left;color:var(--text-secondary)">${esc((x.last_line||'').slice(0,110))}</td></tr>`).join('')+`</table></div>`}
 
 // ---- runs
 const PH={model:'waiting on the model',verifier:'running the verifier',yield:'yielding to other engine work',idle:'neither (persist overhead or stuck)'};
@@ -826,6 +851,7 @@ tick();setInterval(tick,5000);addEventListener('resize',()=>draw(last));
 
 
 def main():
+    global QUEUE_FILE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--goal", action="append", default=[],
                     help="also show this goal dir when no persist process runs it (repeatable)")
@@ -836,7 +862,10 @@ def main():
     ap.add_argument("--every", type=float, default=2.0, help="sample period, seconds")
     ap.add_argument("--state-dir", default="~/.cache/loop-monitor",
                     help="samples.jsonl + runs.json live here")
+    ap.add_argument("--queue-file", default=str(QUEUE_FILE),
+                    help="workq status.json to display (scripts/workq.py)")
     a = ap.parse_args()
+    QUEUE_FILE = pathlib.Path(a.queue_file)
     state_dir = pathlib.Path(a.state_dir).expanduser()
     state_dir.mkdir(parents=True, exist_ok=True)
     load_state(state_dir)
