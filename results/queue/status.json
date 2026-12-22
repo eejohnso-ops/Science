@@ -1,0 +1,64 @@
+{
+ "daemon_pid": 2022126,
+ "updated": "2026-12-22T03:28:50Z",
+ "items": {
+  "q1-error-anatomy": {
+   "id": "q1-error-anatomy",
+   "title": "sdssq champion error anatomy: headroom vs label noise (family A, 3 seeds)",
+   "cmd": "python3 -u scripts/q_error_anatomy.py",
+   "state": "failed",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q1-error-anatomy.log",
+   "pid": 1990075,
+   "started": "2026-12-22T02:55:29Z",
+   "ended": "2026-12-22T03:28:35Z",
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "statistics.StatisticsError: mean requires at least one data point",
+   "updated": "2026-12-22T03:28:30Z"
+  },
+  "q2-loopkit-hygiene": {
+   "id": "q2-loopkit-hygiene",
+   "title": "loop-kit pinned suite green (79 tests) before feature work",
+   "cmd": "bash -c 'cd ~/Projects/loop-kit && python3 -m pytest -q 2>&1 | tail -3'",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q2-loopkit-hygiene.log",
+   "pid": 2022196,
+   "started": "2026-12-22T03:28:40Z",
+   "ended": "2026-12-22T03:28:45Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "/usr/bin/python3: No module named pytest",
+   "updated": "2026-12-22T03:28:40Z"
+  },
+  "q3-probe-gaia": {
+   "id": "q3-probe-gaia",
+   "title": "ruler feasibility: Gaia real-label variability tables via ESAC TAP",
+   "cmd": "python3 -u scripts/q_probe_gaia.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q3-probe-gaia.log",
+   "pid": 2022332,
+   "started": "2026-12-22T03:28:45Z",
+   "ended": null,
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "=== q3-probe-gaia started 2026-12-22T03:28:45Z :: python3 -u scripts/q_probe_gaia.py",
+   "updated": "2026-12-22T03:28:50Z"
+  },
+  "q4-probe-mpc": {
+   "id": "q4-probe-mpc",
+   "title": "ruler feasibility: asteroid linkage (MPC/JPL endpoints)",
+   "cmd": "python3 -u scripts/q_probe_mpc.py",
+   "state": "queued",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q4-probe-mpc.log"
+  },
+  "q5-probe-cmp": {
+   "id": "q5-probe-cmp",
+   "title": "CMP engine: persist-compatible arm? (read-only surface probe)",
+   "cmd": "python3 -u scripts/q_probe_cmp.py",
+   "state": "skipped",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q5-probe-cmp.log",
+   "ended": "2026-12-22T03:27:39Z",
+   "last_line": "user decision 2026-12-22: leave 8096 alone (it already passes the persist contract; manual probe recorded). CMP scored arm CLOSED won't-do."
+  }
+ }
+}

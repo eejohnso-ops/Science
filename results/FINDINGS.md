@@ -3355,3 +3355,38 @@ b54_final_capkilled.py, champion_meta.json, familyA-holdout.jsonl,
 familyA_run.log, holdout-freshpools.txt.
 Family A is now BURNED. Family B (20270120-27) remains reserved
 until the 16w closeout.
+
+## RULER STATUS + ARM DECISIONS (appended 2026-12-22 03:29 UTC, workq q1 result)
+
+**sdssq error anatomy (q1, exploratory use of burned family A per correction 23):
+the champion's residual is LABEL-NOISE-LIMITED.** Champion 8290667b graded on
+family A seeds 20270111-13 (AP loss 0.0073/0.0068/0.0075); its worst-ranked
+"QSOs" sit deep in the stellar color locus (ug ~1.35 vs clean-QSO 0.27,
+clean-star 1.68), faint, 2x photometric error - spectro contamination
+candidates; its top-ranked "stars" carry large model-vs-psf color diffs that
+contradict their stellar labels. Both error populations overlap the clean
+opposite class, so further climbing here fits label noise, not signal. The
++0.0016 family-A win moved the champion INTO this noise floor: **sdssq is
+closed as a headroom source for this lineage.** Full table:
+results/night16/error_anatomy.md (+ error_anatomy.jsonl per-object rows).
+
+**CMP/8096 ARM: CLOSED, won't-do (user decision 2026-12-22).** Verified read-only:
+llm-serve-qwen4exp-cmp is a Strata 0.2.33 instance on 127.0.0.1:8096 that
+already satisfies the ENTIRE persist contract (/v1/chat/completions with
+timings.prompt_n/cache_n, /metrics with totals.reused + live.state, 262k ctx)
+- it IS the same server family as the 3090 arm, and it is also the live
+interactive/program engine. A scored arm on it would re-run the correction-26
+attribution problem (measuring the model that authors the record) and share
+an engine with interactive traffic (box-wide /metrics reuse-gate pollution).
+Decision: leave 8096 alone; the queue item q5-probe-cmp was marked skipped
+with this verdict. The qwen-swap shim on 11436 (Ollama gate -> on-demand
+strata :11435) is OFF the loop path; noted: its upstream is currently down
+(all routes HTTP 502, honest status codes).
+
+**workq bug #1 recorded (watchdog-v3 lesson repeated):** the daemon judged liveness
+via /proc/<pid> existence; a crashed-but-unreaped child is a zombie with a live
+/proc entry, so q1 showed "running" forever. Fixed: zombie-state check + reap on
+daemon restart (settled honestly as failed, never silently re-run). Chain then
+advanced q1->q2. q1's compute itself completed; only its final report step
+crashed (empty-sample aggregation bug, fixed), and the report was regenerated
+from the run log at zero extra CPU.

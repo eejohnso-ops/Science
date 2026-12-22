@@ -101,7 +101,8 @@ def main():
         print(f"seed {seed}: loss={loss:.4f}")
         for r in rows:
             print("  ", r)
-        for tag, ids in (("buried_qso", buried), ("hidden_star", hidden)):
+        for tag, ids in (("clean_qso", cleanq[:50]), ("clean_star", cleans[:50]),
+                         ("buried_qso", buried), ("hidden_star", hidden)):
             for i in ids:
                 out.append({"seed": seed, "kind": tag, "rank": pos_rank[i],
                             "loss_share": round((1 - contribs.get(i, 1.0)) / max(loss, 1e-9), 4)
@@ -112,6 +113,8 @@ def main():
     # aggregate summary across seeds
     def agg(kind, k):
         vals = [r[k] for r in out if r["kind"] == kind]
+        if not vals:
+            return "–"
         return round(statistics.mean(vals), 3), round(statistics.median(vals), 3)
 
     md = ["# sdssq champion error anatomy (family A: %s)\n" % ", ".join(map(str, SEEDS)),

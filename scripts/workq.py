@@ -102,7 +102,17 @@ def run_daemon():
         running = next((items[i] for i in order if items[i]["state"] == "running"), None)
         if running:                       # re-adopt after a daemon crash
             if running.get("pid") and os.path.exists(f"/proc/{running['pid']}"):
-                pass
+                try:  # zombie from a previous daemon generation: reap so it can be judged
+                    cpid, status = os.waitpid(running["pid"], os.WNOHANG)
+                except ChildProcessError:
+                    cpid = 0
+                if cpid and os.WIFEXITED(status):
+                    code = os.WEXITSTATUS(status)
+                    running.update(state="done" if code == 0 else "failed", exit=code,
+                                   ended=utc(), last_line=tail(running["log"]))
+                    print(f"{running['id']}: reaped from previous daemon - {running['state']} (exit {code})")
+                    running = None       # settled; let `if not running` advance the chain
+                # else: genuinely alive, keep the running state
             else:
                 running.update(state="interrupted", exit=None, ended=utc())
                 print(f"{running['id']}: was running but pid is gone - marked interrupted")
@@ -129,7 +139,15 @@ def run_daemon():
                     return
         if running:                       # poll the live item
             pid = running["pid"]
-            alive = os.path.exists(f"/proc/{pid}")
+            state = None
+            try:
+                for line in open(f"/proc/{pid}/status"):
+                    if line.startswith("State:"):
+                        state = line.split()[1]
+                        break
+            except OSError:
+                pass
+            alive = state is not None and state != "Z"   # zombie = dead but unreaped
             if alive:
                 running["last_line"] = tail(running["log"])
                 running["updated"] = utc()
