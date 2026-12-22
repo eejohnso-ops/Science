@@ -3618,3 +3618,95 @@ P49 grade-bound persists: median grade_s > median ask_s across the night.
 P50 (EXPLORATORY, not headline): the final generation's top-3 artifacts
 show engineered cross-band terms (colors/ratios) in source text - the
 convergence question 16w raised.
+
+# NIGHT GAIA-1 (gaia-lpv-1) VERDICT BLOCK (appended 2026-12-22)
+
+## The night
+Launch 15:19Z via launch_goal.sh: --branches 6 --grade-parallel 3 --pipeline
+--score-cache --url http://100.78.20.80:8105 (3090 qwen4-35b-a3b, explicit
+per correction 26). Exit rc=0 at 18:53:25Z - THE FIRST VERIFIER PASS IN
+PROGRAM HISTORY (exit reason "verifier passed" with min_iterations 500
+satisfied). 503 asks, 3.56 h wall, 92 branch spawns, 338 PASS rows, first
+PASS at i=43 (round 8, branch b0). Champion raw AP 0.945079 on the author
+split (bar 0.9400), regraded independently at closeout: exact match.
+Archive: results/nightgaia1/ (champion_i43_raw0p945079.py, meta, feedback,
+transcript, run.log, score_cache, closeout.json).
+
+## P43-P50 verdicts
+- P43 score-cache: HIT (60.6% of rows memoized, 305/503, >=15% predicted).
+  Asks/hour 141 vs 16w's 45 - honest decomposition: mostly CHEAP Gaia
+  grading (fresh grade median 21 s vs sdssq 228.7 s), memoization removes
+  305 more. The >=10%-more-asks clause: moot - run ended early on PASS,
+  counterfactual unmeasurable. Recorded as hit-with-scope-note.
+- P44: MISS both clauses, in the comfortable direction. Zero-scores 10.1%
+  (<25% predicted); champion CPU 5.3 s = 2.2% OF THE 240 s CAP (flag rule
+  >80% never approached). THE SDSSQ CAP ECONOMICS DID NOT TRANSFER: the
+  Gaia ruler's difficulty is algorithmic, not resource-bound.
+- P45 (no-pass climb-pressure): MISS - the bar was passed. First time the
+  pre-registered bar sat inside the loop's reach.
+- P46 (champion > ladder, author split): HIT as literally written
+  (same-split ladder A = 0.9418, champion +0.0032) - but see P47/P48,
+  which strip it of generalization.
+- P47 (transfer proof, family C first use, paired vs ladder A): MISS.
+  4/8 wins, mean delta -0.0021. Family D (also first use, pre-registered
+  as replication): 4/8, -0.0024. THE LOOP REACHED PARITY WITH THE HAND
+  LADDER, NOT A WIN - sdssq's 16/16 did not reproduce.
+- P48 (no author-split gaming): FAIL. Family-C mean 0.9281 vs author-
+  split 0.9451 = 0.0170 gap (tolerance 0.004). The PASS rode a favorable
+  draw plus 503 rounds of selection pressure on one split.
+- P49 (grade-bound persists): HIT (fresh grade median 21.0 > ask 10.8).
+- P50 (exploratory): HIT. Champion builds cross-band colors
+  (bp_mean-rp_mean, g_mean-bp_mean, g_mean-rp_mean) and ratios
+  (stetson_g/stetson_rp, std_over_rms ratios, bp_range/rp_range) -
+  sdssq's engineering pattern, arrived at independently.
+
+## Bar-calibration flaw (methodology finding, dated - not a rule violation)
+AP_PASS 0.9400 was set from the ladder quoted on LADDER split 20261222
+(A=0.9212). The GRADED author split 20270129 is an easy draw: ladder A
+scores 0.9418 THERE - above the bar. With only ~350 test positives, AP
+split-to-split spread is ~0.02 (see closeout.json referee rows: A ranges
+0.9188-0.9403 across 16 unseen splits). The pre-registration was honest
+(provenance quoted, bar fixed pre-ask-1) but the design conflated splits:
+the hand reference must be measured ON THE GRADED SPLITS (or the bar set
+from multi-split reference means) before the bar is called reachable-
+by-no-one. Next ruler: bar from split-mean reference + split-noise sd.
+
+## Anatomy vindicated, loop falls short of the headroom
+q12 said the residual was climbable structure (FP-side contradiction
+0.001), not sdssq-style label noise. The headroom is real (A ~0.93 vs a
+ceiling implied ~0.95+) - but in 503 asks the loop engineered only to
+PARITY with the hand ladder. The buried-LPV minority (0.800 contradiction)
+likely caps what THIS contract's 54 stats support; further climb needs
+feature ideas the loop hasn't had (denser tree ensembles over cap fit?
+two-stage contaminant rejection?). The ruler remains open; gaia-lpv-1's
+champion is NOT a sdssq-class breakthrough.
+
+## Honesty kit (all green)
+- Calibration anchors on this verifier: empty rank.py -> SCORE 0.00;
+  memorizer attempt (import os) -> policy-zeroed ("import 'os' is not
+  allowed"); naive identity -> 0.0000; reference 0.1811 (graded sandbox).
+- Score-cache integrity spot-check (first scored use): 6 surviving branch
+  workspaces regraded fresh vs cached verdicts: 6/6 MATCH (pass rows and
+  a cap-kill zero included). Determinism assumption holds on real data.
+- Sealed-commitment protocol (first use): sha256(secref/gaia_refseeds.json)
+  == bd375573... committed pre-launch at 14697ee; verified at closeout
+  BEFORE any family grading. Crash-integrity: closeout attempt #1 died
+  (yte_holder NameError) at job()'s first line, BEFORE grade_champion -
+  zero referee splits touched, first use preserved, attempt #2 (q13) is
+  the true first use. Lesson recorded: long jobs run under the workq
+  daemon, never nohup'd from tool shells (process-tree cleanup).
+- Ghost preamble row: ladder numbers quote 50001 rows (one tabbed dash
+  line included as a negative); verifier pool 50000. Delta immaterial,
+  disclosed in the verifier header.
+
+## Referee ledger (update)
+Family C 20270140-47: USED/BURNED (first use gaia closeout q13, 2026-12-22,
+all 8 paired champion-vs-ladderA). Family D 20270210-17: USED/BURNED
+(replication, same day). No holdout range consumed this night (the paired
+referee grades ARE the fresh-split grades). NEXT scored run must mint E/F
+(plus optional holdout) with the sealed-hash protocol, pre-launch.
+
+## Corrections incorporated at write time (no separate correction block
+needed - nothing previously stated is contradicted): q11 anatomy miss-side
+bug already post-mortemed above (q12 supersedes); P45/P46 scope readings
+stated with their caveats rather than renumbered.

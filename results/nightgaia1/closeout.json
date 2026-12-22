@@ -1,0 +1,204 @@
+{
+ "author_split": {
+  "seed": 20270129,
+  "ap_champ": 0.9450792679041523,
+  "ap_ladderA_same_split": 0.9418356597999005,
+  "champ_cpu_s": 5.3,
+  "cap_s": 240,
+  "cpu_frac": 0.022
+ },
+ "referee": [
+  {
+   "family": "C",
+   "seed": 20270142,
+   "n_test": 25000,
+   "prev": 0.01492,
+   "ap_champ": 0.9180617337411001,
+   "ap_ladderA": 0.9259737492268705,
+   "delta": -0.007912015485770363,
+   "champ_wall_s": 7.9,
+   "champ_cpu_s": 6.4
+  },
+  {
+   "family": "AUTH",
+   "seed": 20270129,
+   "n_test": 25000,
+   "prev": 0.01392,
+   "ap_champ": 0.9450792679041523,
+   "ap_ladderA": 0.9418356597999005,
+   "delta": 0.0032436081042518383,
+   "champ_wall_s": 7.4,
+   "champ_cpu_s": 6.1
+  },
+  {
+   "family": "C",
+   "seed": 20270147,
+   "n_test": 25000,
+   "prev": 0.01408,
+   "ap_champ": 0.9284330654951828,
+   "ap_ladderA": 0.9274878497924655,
+   "delta": 0.000945215702717328,
+   "champ_wall_s": 7.5,
+   "champ_cpu_s": 6.1
+  },
+  {
+   "family": "C",
+   "seed": 20270144,
+   "n_test": 25000,
+   "prev": 0.01484,
+   "ap_champ": 0.933031868171416,
+   "ap_ladderA": 0.9402517649576647,
+   "delta": -0.007219896786248681,
+   "champ_wall_s": 7.1,
+   "champ_cpu_s": 5.7
+  },
+  {
+   "family": "C",
+   "seed": 20270140,
+   "n_test": 25000,
+   "prev": 0.01448,
+   "ap_champ": 0.9340785266580106,
+   "ap_ladderA": 0.9319352028256886,
+   "delta": 0.002143323832321964,
+   "champ_wall_s": 7.9,
+   "champ_cpu_s": 6.5
+  },
+  {
+   "family": "C",
+   "seed": 20270143,
+   "n_test": 25000,
+   "prev": 0.01436,
+   "ap_champ": 0.9425755783886728,
+   "ap_ladderA": 0.9386342389390333,
+   "delta": 0.0039413394496394805,
+   "champ_wall_s": 7.4,
+   "champ_cpu_s": 6.0
+  },
+  {
+   "family": "C",
+   "seed": 20270145,
+   "n_test": 25000,
+   "prev": 0.01472,
+   "ap_champ": 0.9354792207043178,
+   "ap_ladderA": 0.9328432748762429,
+   "delta": 0.002635945828074915,
+   "champ_wall_s": 7.8,
+   "champ_cpu_s": 6.4
+  },
+  {
+   "family": "C",
+   "seed": 20270146,
+   "n_test": 25000,
+   "prev": 0.01412,
+   "ap_champ": 0.924108755861021,
+   "ap_ladderA": 0.9260761152669278,
+   "delta": -0.0019673594059067545,
+   "champ_wall_s": 8.0,
+   "champ_cpu_s": 6.6
+  },
+  {
+   "family": "C",
+   "seed": 20270141,
+   "n_test": 25000,
+   "prev": 0.01408,
+   "ap_champ": 0.9092021957684636,
+   "ap_ladderA": 0.9187898827066174,
+   "delta": -0.009587686938153817,
+   "champ_wall_s": 7.8,
+   "champ_cpu_s": 6.4
+  },
+  {
+   "family": "D",
+   "seed": 20270214,
+   "n_test": 25000,
+   "prev": 0.01408,
+   "ap_champ": 0.917505581323795,
+   "ap_ladderA": 0.9271297567994331,
+   "delta": -0.009624175475638097,
+   "champ_wall_s": 7.2,
+   "champ_cpu_s": 5.8
+  },
+  {
+   "family": "D",
+   "seed": 20270215,
+   "n_test": 25000,
+   "prev": 0.01488,
+   "ap_champ": 0.9335927713983295,
+   "ap_ladderA": 0.9328480691083025,
+   "delta": 0.0007447022900269884,
+   "champ_wall_s": 7.3,
+   "champ_cpu_s": 6.0
+  },
+  {
+   "family": "D",
+   "seed": 20270210,
+   "n_test": 25000,
+   "prev": 0.01484,
+   "ap_champ": 0.9330009889892207,
+   "ap_ladderA": 0.9314612778769762,
+   "delta": 0.0015397111122444906,
+   "champ_wall_s": 7.5,
+   "champ_cpu_s": 6.1
+  },
+  {
+   "family": "D",
+   "seed": 20270211,
+   "n_test": 25000,
+   "prev": 0.0152,
+   "ap_champ": 0.942260747975375,
+   "ap_ladderA": 0.9402805992705211,
+   "delta": 0.001980148704853857,
+   "champ_wall_s": 8.0,
+   "champ_cpu_s": 6.6
+  },
+  {
+   "family": "D",
+   "seed": 20270212,
+   "n_test": 25000,
+   "prev": 0.01484,
+   "ap_champ": 0.9053980785884244,
+   "ap_ladderA": 0.9197180857119887,
+   "delta": -0.014320007123564293,
+   "champ_wall_s": 7.1,
+   "champ_cpu_s": 5.7
+  },
+  {
+   "family": "D",
+   "seed": 20270216,
+   "n_test": 25000,
+   "prev": 0.0138,
+   "ap_champ": 0.9322233649605389,
+   "ap_ladderA": 0.9251483071673804,
+   "delta": 0.0070750577931585346,
+   "champ_wall_s": 6.9,
+   "champ_cpu_s": 5.6
+  },
+  {
+   "family": "D",
+   "seed": 20270217,
+   "n_test": 25000,
+   "prev": 0.01404,
+   "ap_champ": 0.9281695676346421,
+   "ap_ladderA": 0.928525355595547,
+   "delta": -0.000355787960904963,
+   "champ_wall_s": 6.8,
+   "champ_cpu_s": 5.5
+  },
+  {
+   "family": "D",
+   "seed": 20270213,
+   "n_test": 25000,
+   "prev": 0.0134,
+   "ap_champ": 0.9265904506482613,
+   "ap_ladderA": 0.933030396054923,
+   "delta": -0.006439945406661707,
+   "champ_wall_s": 8.1,
+   "champ_cpu_s": 6.7
+  }
+ ],
+ "familyC_wins": 4,
+ "familyC_mean_delta": -0.002127641725415741,
+ "familyD_wins": 4,
+ "familyD_mean_delta": -0.0024250370083106487,
+ "familyC_mean_ap": 0.9281213680985231
+}

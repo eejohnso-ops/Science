@@ -1,0 +1,37 @@
+
+=== q13-gaia-closeout started 2026-12-22T20:18:41Z :: python3 -u scripts/gaia_closeout.py
+seal verified: sha256 matches pre-registration commitment
+author split: champ AP 0.945079  wall 6.5s  cpu 5.3s (2.2% of cap)
+  [1/17 1567s] C 20270142: champ 0.9181 vs A 0.9260 delta -0.0079 cpu 6.4s
+  [2/17 1600s] AUTH 20270129: champ 0.9451 vs A 0.9418 delta +0.0032 cpu 6.1s
+  [3/17 1601s] C 20270147: champ 0.9284 vs A 0.9275 delta +0.0009 cpu 6.1s
+  [4/17 1611s] C 20270144: champ 0.9330 vs A 0.9403 delta -0.0072 cpu 5.7s
+  [5/17 1621s] C 20270140: champ 0.9341 vs A 0.9319 delta +0.0021 cpu 6.5s
+  [6/17 1624s] C 20270143: champ 0.9426 vs A 0.9386 delta +0.0039 cpu 6.0s
+  [7/17 1632s] C 20270145: champ 0.9355 vs A 0.9328 delta +0.0026 cpu 6.4s
+  [8/17 1634s] C 20270146: champ 0.9241 vs A 0.9261 delta -0.0020 cpu 6.6s
+  [9/17 1638s] C 20270141: champ 0.9092 vs A 0.9188 delta -0.0096 cpu 6.4s
+  [10/17 2960s] D 20270214: champ 0.9175 vs A 0.9271 delta -0.0096 cpu 5.8s
+  [11/17 2975s] D 20270215: champ 0.9336 vs A 0.9328 delta +0.0007 cpu 6.0s
+  [12/17 2975s] D 20270210: champ 0.9330 vs A 0.9315 delta +0.0015 cpu 6.1s
+  [13/17 2978s] D 20270211: champ 0.9423 vs A 0.9403 delta +0.0020 cpu 6.6s
+  [14/17 2983s] D 20270212: champ 0.9054 vs A 0.9197 delta -0.0143 cpu 5.7s
+  [15/17 3004s] D 20270216: champ 0.9322 vs A 0.9251 delta +0.0071 cpu 5.6s
+  [16/17 3011s] D 20270217: champ 0.9282 vs A 0.9285 delta -0.0004 cpu 5.5s
+  [17/17 3011s] D 20270213: champ 0.9266 vs A 0.9330 delta -0.0064 cpu 6.7s
+author split: ladder A AP 0.941836 (same-split P46 basis)
+{
+ "author_split": {
+  "seed": 20270129,
+  "ap_champ": 0.9450792679041523,
+  "ap_ladderA_same_split": 0.9418356597999005,
+  "champ_cpu_s": 5.3,
+  "cap_s": 240,
+  "cpu_frac": 0.022
+ },
+ "familyC_wins": 4,
+ "familyC_mean_delta": -0.002127641725415741,
+ "familyD_wins": 4,
+ "familyD_mean_delta": -0.0024250370083106487,
+ "familyC_mean_ap": 0.9281213680985231
+}

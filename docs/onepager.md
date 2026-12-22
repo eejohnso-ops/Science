@@ -28,7 +28,10 @@ split) is public in the MANIFEST.
   predictions (now P1–P42) written before the loop ever asks.
 - **Referee families held in reserve**: fresh split seeds written down
   before each scored run and first-used only at closeout (20261221–23
-  capstone; 20270110–17 Night-16; 20270120–27 Night-16w). A
+  capstone; 20270110–17 Night-16; 20270120–27 Night-16w; 20270140–47 +
+  20270210–17 Night-Gaia1, minted under a **sealed sha256 commitment
+  committed before ask 1** — the seeds themselves stay off-repo, the hash
+  proves they were fixed pre-launch, closeout verifies it). A
   claimed gain must replicate on untouched splits, paired per seed.
 - **Corrections are append-only** (27 so far, including against the
   record's own claims — e.g. correction 26: a "3090 arm" had silently
@@ -64,17 +67,45 @@ PSF-residual feature family as the winning arm: convergent discovery.
 The +0.0016-class gain replicated on **both** reserved referee families:
 16/16 seeds (8/8 on A, 8/8 on B).
 
+## Second ruler (Gaia LPV, night of 2026-12-22): first PASS, and the
+## referee immediately punctures its headline
+
+A fresh ruler chosen by pre-run feasibility gates: Gaia DR3 `vari_summary`,
+ranking long-period variables one-vs-rest (50,000 sources, prevalence
+1.4%, 54 variability stats; md5-pinned ESAC harvest). Error anatomy
+before launch said the headroom was *findable structure*, not sdssq-style
+label noise. The bar (raw AP 0.9400) sat above every hand number measured
+that day. Result: **first verifier PASS in the program** — champion raw
+AP 0.9451, found at ask 43, run exited at 503 asks.
+
+Then the sealed referee families spoke, paired per seed against the hand
+boost ladder on 16 unseen splits: **4/8 + 4/8 wins, mean −0.002. Parity,
+not breakthrough** — and the author-split gaming gap is 0.017 (P48 FAIL).
+Root cause recorded as a methodology finding: with ~350 positives, AP
+split-to-split noise is ~0.02, and the hand ladder itself scores 0.9418
+*on the graded split* — the bar was below what a hand model achieves on
+that draw. Pre-registration stayed honest (provenance quoted, bar fixed
+pre-ask-1); the calibration design, not the discipline, was wrong. Both
+arms of the loop economics changed on the new ruler too: champion CPU
+2.2% of the cap (sdssq's ran at ~100%), fresh grades 21 s, and the new
+opt-in **score cache** memoized 60.6% of verdicts (6/6 fresh-regrade
+integrity audit, cap-kills included). The loop found the sdssq
+engineering signature again — cross-band colors and ratios — without
+finding sdssq-sized headroom.
+
 ## Measured loop economics
 
 - Asks are cheap (9–60 s, prefix-cache reuse ~0.97–0.99); **grading
   paces everything** (130–240 s single-threaded each). Under pipelining,
   grade-parallel 3–4 already saturates a 6-branch round (an A/B probe
   for gp9 bought 10–15%, not 2×).
-- Plateaus re-grade unchanged artifacts every round (95% of workspace
-  samples stable at one-minute cadence): md5-at-grade-time logging, then a
-  deterministic score cache, is the identified CPU win.
-- CPU budget honesty: the champion runs at 95% of the sandbox cap
-  (222–229 s of 240 s) — flagged, not celebrated.
+- Plateaus re-grade unchanged artifacts (97.8% md5-stable at one-minute
+  cadence): implemented as opt-in `--score-cache` (pin-scorecache-ecb03a0),
+  first scored use night Gaia-1: 60.6% of verdicts memoized, integrity
+  audited 6/6 against fresh regrades.
+- CPU budget honesty: the sdssq champion runs at 95% of the sandbox cap
+  (222–229 s of 240 s) — flagged, not celebrated; the Gaia-1 champion uses
+  2.2% — the cap is a ruler property, and both extremes were pre-watched.
 
 ## What it means
 

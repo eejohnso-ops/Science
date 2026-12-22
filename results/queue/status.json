@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2478331,
- "updated": "2026-12-22T15:06:04Z",
+ "daemon_pid": 2787279,
+ "updated": "2026-12-22T21:11:57Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -164,6 +164,20 @@
    "log_handle_open": true,
    "last_line": "wrote /home/eejohnso/Projects/Science/results/gaia_vari/anatomy_lpv.md",
    "updated": "2026-12-22T15:04:49Z"
+  },
+  "q13-gaia-closeout": {
+   "id": "q13-gaia-closeout",
+   "title": "gaia-lpv-1 closeout: seal verify, champion regrade, ladder-A paired fits on 17 splits (C/D first use)",
+   "cmd": "python3 -u scripts/gaia_closeout.py",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q13-gaia-closeout.log",
+   "pid": 2787309,
+   "started": "2026-12-22T20:18:41Z",
+   "ended": "2026-12-22T21:09:02Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "}",
+   "updated": "2026-12-22T21:08:57Z"
   }
  },
  "note": "chain complete"

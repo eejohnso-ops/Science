@@ -1,0 +1,8 @@
+raw AP=0.945079  pass bar=0.9400  prevalence floor=0.0139  reference=0.1811
+single stat AP: mean^ 0.288  meanv 0.007  range^ 0.011  rangev 0.031  stetson^ 0.007  stetsonv 0.114  std_dev_over_rms_err^ 0.007  std_dev_over_rms_errv 0.075
+top-50 returned: 50 LPV / 0 not-LPV
+profiles [mean_g range_g stetson_g std_over_rms kurtosis]:
+  your first 10 correct: [    9.280     0.381    32.159    27.027    -0.126]
+  LPV mean:     [   11.303     0.432    34.635    30.577    -0.002]
+  not-LPV mean: [   17.145     0.297     7.652     8.718     0.504]
+SCORE: 1.0000

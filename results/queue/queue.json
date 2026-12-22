@@ -58,5 +58,10 @@
   "id": "q12-lpv-anatomy-fix",
   "title": "anatomy rerun with miss-side rank bug fixed (q11 sliced TP count not rank); fits recomputed, FP side expected identical",
   "cmd": "python3 -u scripts/q_gaia_anatomy.py"
+ },
+ {
+  "id": "q13-gaia-closeout",
+  "title": "gaia-lpv-1 closeout: seal verify, champion regrade, ladder-A paired fits on 17 splits (C/D first use)",
+  "cmd": "python3 -u scripts/gaia_closeout.py"
  }
 ]
