@@ -4332,3 +4332,27 @@ rungs on the feasibility ladder. Next scored run mints fresh families
 REFEREE LEDGER: I (8) + J (8) FIRST-USED 2026-12-23 -> **BURNED**;
 families A-J ALL burned. 32 family splits + 3 public author splits + 6
 calibration splits now graded on ruler80k.tsv.
+
+## NEXT-RULER RUNG - vari census + AGN candidate NO-GO (2026-12-23)
+
+Q29 census (results/xsurvey/vari_probe.md): MAST gaiadr3 mirror hosts
+dbo.vari_summary (11.75M rows, 12 in_vari_* class flags) join-eligible
+to PS1 via panstarrs1_best_neighbour: eclipsing_binary 1.23M, agn
+686k, rotation_modulation 318k, short_timescale 299k, rrlyrae 135k,
+cepheid 15k, ms_oscillator 54k, planetary_transit 214, microlensing
+363, compact_companion 6.3k. (SUM-over-flags ADQL 500s on the mirror -
+per-flag COUNTs work; in_vari_classification_result is not summable.)
+Q30 AGN x PS1 harvest: data/gaia_ps1/ruler80k_agn.tsv, 80000 rows
+40k/40k, md5 c43222c77b06b39e7eb163e902182229 (MANIFEST-pinned; same
+complete-contract eligibility rule; 47780 fetched kept 40000 nonagn -
+delivery density fine).
+LADDER VERDICT (q_xladder rules pre-committed BEFORE this harvest):
+boost-60 AP 0.9099 at prevalence 0.50 but **0.5650 at prevalence 0.10**
+-> BELOW the 0.60 floor = features-too-weak = **NO-GO**. Honest note:
+at prevalence 0.50 AGN looked band-worthy; the judging point (0.10) was
+fixed in advance precisely so this temptation cannot be taken - the rule
+stands, AGN does not advance. Ruler economics note for the record: the
+real AGN fraction of PS1 detections is <<0.10 anyway, so the 0.10 judge
+is the honest operating point.
+Next rung (pre-committed): eclipsing_binary x PS1 (1.23M join-
+eligible), harvest + same ladder, same rules.
