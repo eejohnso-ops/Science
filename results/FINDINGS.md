@@ -3799,3 +3799,27 @@ VERDICT: NO-GO for cross-survey rulers on ESAC anonymous TAP. Usable
 content here = single-instrument families (all gated) + the thin
 LAMOST-RV pairing. Ruler search moves on or the arc banks release v1;
 this closure cost: 2 queue items, zero scored asks, zero families.
+
+## MAST CROSS-SURVEY JOIN DECODED (appended 2026-12-23, q18 saga)
+The cross-survey pairing (label: Gaia LPV flag; features: PS1 mean-stack
+light statistics) is LIVE at MAST vo-tap after decoding four schema traps,
+each verified by direct probe (zero scored asks):
+1. panstarrs1_join's original_ext_source_id is NOT the Gaia key - and
+   clean_panstarrs1_oid is a tile-scoped 10-digit oid, not MAST's 64-bit
+   objid (that dead end consumed q18 v1-v3).
+2. panstarrs1_best_neighbour.source_id = Gaia id; LPV x bn = 953,201 pairs.
+3. xm_flag is a Gaia BITSTRING - filter "xm_flag = 0" matches NOTHING
+   (values 8/40/10/42...); never filter it with equality to 0.
+4. THE KEY: best_neighbour.original_ext_source_id IS the MAST ps1dr2
+   meanobjectview objid (direct hit at the Gaia position). The Gaia-side
+   xmatch tables' ext id IS the MAST feature-table primary key.
+Service quirks banked: ps1dr2 sync 400s when ADQL > ~5-8k chars (chunk
+objid IN-lists at <=200); gaiadr3 endpoint tolerates PHASE/MAXREC, ps1dr2
+does not need them; meanobjectview.rastack/decstack are -999 placeholders
+(positions must come from the Gaia side); FORMAT=TSV ignored (VOTable only);
+HTM/zone/position queries on meanobjectview are unindexed (504) - use keys.
+Pilot q18-v5 running: 10k LPV positives + 10k non-LPV negatives (from
+vari_summary.in_vari_long_period_variable=0) x 36 PS1 stack-stat features
+(mean/std/min/max/npt per g,r,i,z,y + detection counts). Ladder gate
+decides: 0.70-0.92 reference band = GO ruler; >=0.99 = optical-color
+saturation = dead; bar from split-mean + 2sd.

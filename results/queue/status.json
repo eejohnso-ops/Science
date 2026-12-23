@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3079889,
- "updated": "2026-12-23T04:14:55Z",
+ "daemon_pid": 3095053,
+ "updated": "2026-12-23T04:47:39Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -227,13 +227,13 @@
    "cmd": "python3 -u scripts/q_mast_pilot.py",
    "state": "running",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q18-mast-pilot.log",
-   "pid": 3079918,
-   "started": "2026-12-23T04:14:35Z",
+   "pid": 3097272,
+   "started": "2026-12-23T04:47:14Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "retry 0 HTTP Error 400: Bad Request",
-   "updated": "2026-12-23T04:14:55Z"
+   "last_line": "features 450/20000 (450 objects)",
+   "updated": "2026-12-23T04:47:39Z"
   }
  }
 }

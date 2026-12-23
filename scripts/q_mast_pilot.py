@@ -38,8 +38,9 @@ FEATCOLS = ("gmeanpsfmag gmeanpsfmagerr gmeanpsfmagstd gmeanpsfmagmin "
 
 
 def query(url, adql, tries=3):
+    # NOTE (2026-12-23): the ps1dr2 sync endpoint 400s if PHASE or MAXREC are
+    # posted; the gaiadr3 endpoint tolerates them. Send the minimum trio.
     data = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL",
-                                   "PHASE": "RUN", "MAXREC": "100000",
                                    "QUERY": adql}).encode()
     for k in range(tries):
         try:
@@ -71,17 +72,24 @@ def parse_vot(body):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    # 1) pairs: positives
-    q_pos = ("SELECT TOP 10000 j.source_id, j.clean_panstarrs1_oid "
+    # 1) pairs. VERIFIED 2026-12-23: panstarrs1_best_neighbour.original_ext_
+    # source_id IS the MAST ps1dr2 64-bit objid (direct lookup hit with
+    # positions on the Gaia side). (panstarrs1_join is a Gaia-side table with
+    # a tile-scoped oid - wrong table; xm_flag is a bitstring - never filter
+    # it with "= 0".)
+    q_pos = ("SELECT TOP 10000 b.source_id, b.original_ext_source_id "
              "FROM dbo.vari_long_period_variable v "
-             "JOIN dbo.panstarrs1_join j ON j.source_id = v.source_id "
-             "ORDER BY j.source_id")
+             "JOIN dbo.panstarrs1_best_neighbour b ON b.source_id = v.source_id "
+             "WHERE b.original_ext_source_id IS NOT NULL "
+             "ORDER BY b.source_id")
     _, pos = parse_vot(query(GAIA, q_pos))
     print("positives joined:", len(pos), flush=True)
-    q_neg = ("SELECT TOP 10000 j.source_id, j.clean_panstarrs1_oid "
+    q_neg = ("SELECT TOP 10000 b.source_id, b.original_ext_source_id "
              "FROM dbo.vari_summary s "
-             "JOIN dbo.panstarrs1_join j ON j.source_id = s.source_id "
-             "WHERE s.in_vari_long_period_variable = 0 ORDER BY j.source_id")
+             "JOIN dbo.panstarrs1_best_neighbour b ON b.source_id = s.source_id "
+             "WHERE s.in_vari_long_period_variable = 0 "
+             "AND b.original_ext_source_id IS NOT NULL "
+             "ORDER BY b.source_id")
     _, neg = parse_vot(query(GAIA, q_neg))
     print("negatives joined:", len(neg), flush=True)
     if len(pos) < 100 or len(neg) < 100:
@@ -90,14 +98,16 @@ def main():
     # 2) features (chunked IN lists)
     oids = sorted({int(o) for _, o in pos + neg})
     feats = {}
-    for c in range(0, len(oids), 400):
-        chunk = ",".join(str(o) for o in oids[c:c + 400])
+    # MAST ps1dr2 400s when the ADQL string exceeds ~5-8k chars: keep chunks
+    # at 150 objids (verified 2026-12-23: 200 ok, 400 fails).
+    for c in range(0, len(oids), 150):
+        chunk = ",".join(str(o) for o in oids[c:c + 150])
         q = (f"SELECT objid, {', '.join(FEATCOLS)} FROM dbo.meanobjectview "
              f"WHERE objid IN ({chunk})")
         _, rows = parse_vot(query(PS1, q))
         for r in rows:
             feats[int(r[0])] = r[1:]
-        print(f"  features {min(c+400, len(oids))}/{len(oids)} "
+        print(f"  features {min(c+150, len(oids))}/{len(oids)} "
               f"({len(feats)} objects)", flush=True)
         time.sleep(2)
 

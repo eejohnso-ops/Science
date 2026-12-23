@@ -2,3 +2,81 @@
 === q18-mast-pilot started 2026-12-23T04:14:35Z :: python3 -u scripts/q_mast_pilot.py
   retry 0 HTTP Error 400: Bad Request
   retry 1 HTTP Error 400: Bad Request
+  retry 2 HTTP Error 400: Bad Request
+query failed: SELECT TOP 10000 j.source_id, j.clean_panstarrs1_oid FROM dbo.vari_long_period_variable v JOIN dbo.panstarrs1_join j ON j.source_id = v.source_id ORDER BY j.sou
+
+=== q18-mast-pilot started 2026-12-23T04:23:13Z :: python3 -u scripts/q_mast_pilot.py
+positives joined: 0
+negatives joined: 0
+join delivery too thin - NO-GO pilot
+
+=== q18-mast-pilot started 2026-12-23T04:24:18Z :: python3 -u scripts/q_mast_pilot.py
+positives joined: 10000
+negatives joined: 10000
+  features 400/20000 (0 objects)
+  features 800/20000 (0 objects)
+  features 1200/20000 (0 objects)
+  features 1600/20000 (0 objects)
+  features 2000/20000 (0 objects)
+  features 2400/20000 (0 objects)
+  features 2800/20000 (0 objects)
+  features 3200/20000 (0 objects)
+  features 3600/20000 (0 objects)
+  features 4000/20000 (0 objects)
+  features 4400/20000 (0 objects)
+  features 4800/20000 (0 objects)
+  features 5200/20000 (0 objects)
+  features 5600/20000 (0 objects)
+  features 6000/20000 (0 objects)
+  features 6400/20000 (0 objects)
+  features 6800/20000 (0 objects)
+  features 7200/20000 (0 objects)
+  features 7600/20000 (0 objects)
+  features 8000/20000 (0 objects)
+  features 8400/20000 (0 objects)
+  features 8800/20000 (0 objects)
+  features 9200/20000 (0 objects)
+  features 9600/20000 (0 objects)
+  features 10000/20000 (0 objects)
+  features 10400/20000 (0 objects)
+  features 10800/20000 (0 objects)
+  features 11200/20000 (0 objects)
+  features 11600/20000 (0 objects)
+  features 12000/20000 (0 objects)
+  features 12400/20000 (0 objects)
+  features 12800/20000 (0 objects)
+  features 13200/20000 (0 objects)
+  features 13600/20000 (0 objects)
+  features 14000/20000 (0 objects)
+  features 14400/20000 (0 objects)
+  features 14800/20000 (0 objects)
+  features 15200/20000 (0 objects)
+  features 15600/20000 (0 objects)
+  features 16000/20000 (0 objects)
+  features 16400/20000 (0 objects)
+  features 16800/20000 (0 objects)
+  features 17200/20000 (0 objects)
+  features 17600/20000 (0 objects)
+  features 18000/20000 (0 objects)
+  features 18400/20000 (0 objects)
+  features 18800/20000 (0 objects)
+  features 19200/20000 (0 objects)
+  features 19600/20000 (0 objects)
+  features 20000/20000 (0 objects)
+wrote /home/eejohnso/Projects/Science/data/gaia_ps1/pilot40k.tsv: 0 rows, 0 positives, md5 5fabd2d81953b081027c787f17d4559c
+
+=== q18-mast-pilot started 2026-12-23T04:43:19Z :: python3 -u scripts/q_mast_pilot.py
+positives joined: 10000
+negatives joined: 10000
+  retry 0 HTTP Error 400: Bad Request
+  retry 1 HTTP Error 400: Bad Request
+  retry 2 HTTP Error 400: Bad Request
+query failed: SELECT objid, gmeanpsfmag, gmeanpsfmagerr, gmeanpsfmagstd, gmeanpsfmagmin, gmeanpsfmagmax, gmeanpsfmagnpt, rmeanpsfmag, rmeanpsfmagerr, rmeanpsfmagstd, rmeanpsf
+
+=== q18-mast-pilot started 2026-12-23T04:47:14Z :: python3 -u scripts/q_mast_pilot.py
+positives joined: 10000
+negatives joined: 10000
+  features 150/20000 (150 objects)
+  features 300/20000 (300 objects)
+  features 450/20000 (450 objects)
+  features 600/20000 (600 objects)
