@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3072700,
- "updated": "2026-12-23T04:04:06Z",
+ "daemon_pid": 3079889,
+ "updated": "2026-12-23T04:14:55Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -220,7 +220,20 @@
    "log_handle_open": true,
    "last_line": "job ERROR",
    "updated": "2026-12-23T04:01:06Z"
+  },
+  "q18-mast-pilot": {
+   "id": "q18-mast-pilot",
+   "title": "MAST pilot: 10k+10k Gaia LPV x PS1 mean-stack stats (cross-survey ruler candidate, ladder band decides)",
+   "cmd": "python3 -u scripts/q_mast_pilot.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q18-mast-pilot.log",
+   "pid": 3079918,
+   "started": "2026-12-23T04:14:35Z",
+   "ended": null,
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "retry 0 HTTP Error 400: Bad Request",
+   "updated": "2026-12-23T04:14:55Z"
   }
- },
- "note": "chain complete"
+ }
 }

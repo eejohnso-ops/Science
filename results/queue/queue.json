@@ -78,5 +78,10 @@
   "id": "q16-posjoin-test",
   "title": "restricted positional join LPV x SDSS13 COUNT (last untested door on this mirror)",
   "cmd": "python3 -u scripts/q_posjoin_test.py"
+ },
+ {
+  "id": "q18-mast-pilot",
+  "title": "MAST pilot: 10k+10k Gaia LPV x PS1 mean-stack stats (cross-survey ruler candidate, ladder band decides)",
+  "cmd": "python3 -u scripts/q_mast_pilot.py"
  }
 ]
