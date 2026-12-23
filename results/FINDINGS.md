@@ -4191,3 +4191,56 @@ converted the cap-edge finding into a fixed protocol (declare caps from
 measured demand, regrade the author split in-cap before any claim). The
 mechanics lesson is bigger than the science lesson this time: prompt-cache
 reuse 0.9998 is not efficiency, it is the loop talking to itself.
+
+## PRE-REGISTRATION - GAIA-PS1-3 (2026-12-23, written BEFORE first scored ask)
+
+Night 3, cross-survey ruler - ACCUMULATION DESIGN (new, declared here):
+the workspace is SEEDED with the night-1 champion - results/nightgaia_
+ps1/champion_i32_raw0p989178.py, md5 50f5158cf369cc27e7c1462420577cd0,
+now at goals/gaia-ps1-3/workspace/rank.py. It is program-published work
+(in this repo since closeout), chosen on split 20270301 which is now a
+public holdout; the sealed families I,J below have never seen it. This
+answers night-2's finding directly (empty workspace = engine spends the
+night re-deriving what it already built); the scientific question:
+starting from the measured best artifact, can the engine cross 0.9894
+inside the 400 s cap?
+Ruler UNCHANGED: ruler80k.tsv md5 2350061a77a6e34abfb330f4482ae200.
+Bar UNCHANGED: AP_PASS 0.9894. Cap UNCHANGED: 400 s (declare-caps-from-
+measured-demand protocol; seeded artifact's demand is 288-355 s, inside).
+Splits: author seed 20270303 PUBLIC (fresh); 20270301/20270302 remain
+public holdouts. Referee families I,J minted NOW before ask 1: sha256
+bc6311d54c99e50c5f9e06e81c075580117e1c5427f4c9ffe22f7aa7b0d59166
+(secref/gaia_ps1_refseeds3.json, chmod 600, gitignored); FIRST USE AT
+CLOSEOUT ONLY, hash re-verified before any grade. Families A-H BURNED.
+MECHANICS FIXES (both declared pre-ask; loop-kit pins untouched):
+(a) context_tokens 160000 (240k produced the night-2 mega-conversation;
+    night 1 at 120k had zero None asks);
+(b) EXTERNAL None-storm watchdog scripts/none_watchdog.py: polls the
+    run log every 60 s; THRESHOLD 15 CONSECUTIVE trailing score-None
+    asks => kill persist (launcher records run.done). Threshold fixed
+    NOW. If it fires, the night is over as-is and closeout proceeds on
+    the existing best - pre-announced, not moving goalposts.
+Engine: 3090 qwen4-35b-a3b via --url http://100.78.20.80:8105 (idle
+verified pre-launch); --score-cache ON; sampling/branching/stop per
+goal.json; nice -n 19.
+PRE-LAUNCH ANCHORS green on author split 20270303: empty 0.00; random
+0.0000; memorizer policy-0; pinned reference raw AP 0.517957.
+STARTING LINE (measured, pre-flight, in-cap at 400 s): seeded champion
+raw AP **0.989367** on 20270303 - **0.000033 below the bar**, inside
+split noise of it. The night begins at the gate.
+PREDICTIONS (falsifiable; scored asks counted from ask 1):
+  P63 storm containment: the None-watchdog NEVER fires this night (no
+      >= 15 consecutive score-None asks at 160k ceiling + seeded
+      workspace).
+  P64 champion hits raw AP >= 0.9894 (PASS) on the author split by
+      ask 60.
+  P65 cap admission: night-3 champion completes IN-CAP (400 s) on
+      >= 15 of 16 family I+J splits at closeout.
+  P66 replication: paired vs logistic reference on 8 family-I splits:
+      champion mean > reference mean AND wins >= 6/8, all in-cap.
+  P67 gaming gap: |author-split champion AP - family-I mean AP| <= 0.005.
+  P68 ceiling sanity: final champion AP <= 0.995; if exceeded, LEAK
+      AUDIT before any celebration.
+CLOSEOUT (unchanged protocol): seal hash verify; author in-cap regrade
+first (cap-admission); families I+J paired vs logistic+boost60; P63-P68
+judged; append-only verdict; I/J burned.
