@@ -59,32 +59,50 @@ def fetch_pairs(label, cap):
     return pairs
 
 
-def fetch_features(oids):
+CACHE = OUT / ".featcache.tsv"
+
+
+def load_cache():
     feats = {}
-    oids = sorted(set(oids))
-    for c in range(0, len(oids), 150):
-        chunk = ",".join(str(o) for o in oids[c:c + 150])
-        q = (f"SELECT objid, {', '.join(RULER_FEATS)} FROM dbo.meanobjectview "
-             f"WHERE objid IN ({chunk})")
-        _, rows = Q.parse_vot(Q.query(Q.PS1, q))
-        for r in rows:
-            feats[int(r[0])] = r[1:]
-        if c % 3000 == 0 or c + 150 >= len(oids):
-            print(f"  features {min(c+150, len(oids))}/{len(oids)} "
-                  f"({len(feats)})", flush=True)
-        time.sleep(1.5)
+    if CACHE.exists():
+        for l in CACHE.read_text().splitlines():
+            p = l.split("\t")
+            if len(p) == 1 + len(RULER_FEATS):
+                feats[int(p[0])] = p[1:]
+    return feats
+
+
+def fetch_features(oids, feats):
+    # resume cache (2026-12-23): a mid-run death no longer costs the whole
+    # ~2 h fetch; every chunk is appended as soon as it lands.
+    todo = [o for o in sorted(set(oids)) if o not in feats]
+    with CACHE.open("a") as cf:
+        for c in range(0, len(todo), 150):
+            chunk = ",".join(str(o) for o in todo[c:c + 150])
+            q = (f"SELECT objid, {', '.join(RULER_FEATS)} "
+                 f"FROM dbo.meanobjectview WHERE objid IN ({chunk})")
+            _, rows = Q.parse_vot(Q.query(Q.PS1, q))
+            for r in rows:
+                feats[int(r[0])] = r[1:]
+                cf.write("\t".join([r[0]] + r[1:]) + "\n")
+            cf.flush()
+            if c % 3000 == 0 or c + 150 >= len(todo):
+                print(f"  features {min(c+150, len(todo))}/{len(todo)} "
+                      f"(cache {len(feats)})", flush=True)
+            time.sleep(1.5)
     return feats
 
 
 def complete(vals):
-    return all(v not in Q.NANISH_SET for v in vals)
+    return all(v not in NANISH_SET for v in vals)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     header = ["source_id", "label", "psstak_oid"] + RULER_FEATS
-    rows, npos, nneg = [], 0, 0
-    stats = {}
+    rows, stats = [], {}
+    feats = load_cache()
+    print(f"feature cache: {len(feats)} objects", flush=True)
     for label, want, cap in (("lpv", NPOS, FETCH_CAP_POS),
                              ("nonlpv", NNEG, FETCH_CAP_NEG)):
         pairs = fetch_pairs("lpv" if label == "lpv" else "nonlpv", cap)
@@ -93,7 +111,7 @@ def main():
         while got < want and i < len(pairs):
             batch = pairs[i:i + 3000]
             i += 3000
-            feats = fetch_features([o for _, o in batch])
+            fetch_features([o for _, o in batch], feats)
             for sid, oid in batch:
                 v = feats.get(oid)
                 tried += 1
@@ -107,12 +125,16 @@ def main():
         stats[label] = (tried, got)
         print(f"label {label}: kept {got} complete of {tried} fetched",
               flush=True)
+    npos = sum(1 for r in rows if r[1] == "1")
+    if npos < 5000 or len(rows) - npos < 5000:
+        raise SystemExit(f"slice too thin to be a ruler: {npos} pos / "
+                         f"{len(rows) - npos} neg - inspect delivery stats")
     sl = OUT / "ruler80k.tsv"
     sl.write_text("\n".join(["\t".join(header)] +
                             ["\t".join(r) for r in rows]) + "\n")
     md5 = hashlib.md5(sl.read_bytes()).hexdigest()
     (OUT / "MANIFEST").write_text(
-        f"ruler80k.tsv rows={len(rows)} pos={npos} neg={nneg} md5={md5}\n"
+        f"ruler80k.tsv rows={len(rows)} pos={npos} neg={len(rows)-npos} md5={md5}\n"
         f"stats {stats}\n"
         f"built {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} via "
         f"MAST vo-tap; pair query per label TOP-page source_id>last; "

@@ -5,3 +5,47 @@
   retry 1 HTTP Error 400: Bad Request
   retry 2 HTTP Error 400: Bad Request
 query failed: SELECT TOP -563355333909687696 b.source_id, b.original_ext_source_id FROM dbo.vari_long_period_variable v JOIN dbo.panstarrs1_best_neighbour b ON b.source_id = 
+
+=== q21-ruler-harvest started 2026-12-23T05:22:41Z :: python3 -u scripts/q_gaia_ps1_ruler.py
+  pairs lpv: 10000 (last sid 563355333909837696)
+  pairs lpv: 20000 (last sid 1827432030955981696)
+  pairs lpv: 30000 (last sid 1979538061533939072)
+  pairs lpv: 40000 (last sid 2020189033624372864)
+  pairs lpv: 50000 (last sid 2028046693505534976)
+  pairs lpv: 60000 (last sid 2046034875514354304)
+  pairs lpv: 70000 (last sid 2063776728268082560)
+  pairs lpv: 80000 (last sid 2166611031467128960)
+  pairs lpv: 90000 (last sid 2199312809373226752)
+  pairs lpv: 100000 (last sid 3358704561946173440)
+  pairs lpv: 110000 (last sid 4047853092833105024)
+  pairs lpv: 120000 (last sid 4050415088036759936)
+  pairs lpv: 130000 (last sid 4052504954678674560)
+  pairs lpv: 140000 (last sid 4055314099479648128)
+  pairs lpv: 150000 (last sid 4055991059389992704)
+  features 150/3000 (150)
+  features 3000/3000 (3000)
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ps1_ruler.py", line 126, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ps1_ruler.py", line 100, in main
+    if v is None or not complete(v):
+                        ~~~~~~~~^^^
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ps1_ruler.py", line 80, in complete
+    return all(v not in Q.NANISH_SET for v in vals)
+  File "/home/eejohnso/Projects/Science/scripts/q_gaia_ps1_ruler.py", line 80, in <genexpr>
+    return all(v not in Q.NANISH_SET for v in vals)
+                        ^^^^^^^^^^^^
+AttributeError: module 'q_mast_pilot' has no attribute 'NANISH_SET'
+
+=== q21-ruler-harvest started 2026-12-23T08:26:44Z :: python3 -u scripts/q_gaia_ps1_ruler.py
+feature cache: 0 objects
+  pairs lpv: 10000 (last sid 563355333909837696)
+  pairs lpv: 20000 (last sid 1827432030955981696)
+  pairs lpv: 30000 (last sid 1979538061533939072)
+  pairs lpv: 40000 (last sid 2020189033624372864)
+  pairs lpv: 50000 (last sid 2028046693505534976)
+  pairs lpv: 60000 (last sid 2046034875514354304)
+  pairs lpv: 70000 (last sid 2063776728268082560)
+  pairs lpv: 80000 (last sid 2166611031467128960)
+  pairs lpv: 90000 (last sid 2199312809373226752)

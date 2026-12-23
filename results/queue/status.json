@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3105922,
- "updated": "2026-12-23T05:10:37Z",
+ "daemon_pid": 3202795,
+ "updated": "2026-12-23T08:27:09Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -253,16 +253,15 @@
    "id": "q21-ruler-harvest",
    "title": "full gaia-ps1 ruler slice: 40k+40k COMPLETE 5-band rows (eligibility=contract-satisfiable, kills detectability shortcut)",
    "cmd": "python3 -u scripts/q_gaia_ps1_ruler.py",
-   "state": "queued",
+   "state": "running",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q21-ruler-harvest.log",
-   "pid": null,
-   "started": null,
+   "pid": 3202826,
+   "started": "2026-12-23T08:26:44Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "re-queued v2: TOP page-size bug (count not source_id); placeholder rastack/decstack cols dropped from contract",
-   "updated": "2026-12-23T05:08:27Z"
+   "last_line": "pairs lpv: 90000 (last sid 2199312809373226752)",
+   "updated": "2026-12-23T08:27:09Z"
   }
- },
- "note": "chain complete"
+ }
 }
