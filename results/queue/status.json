@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3095053,
- "updated": "2026-12-23T04:47:39Z",
+ "daemon_pid": 3105922,
+ "updated": "2026-12-23T05:05:52Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -225,15 +225,30 @@
    "id": "q18-mast-pilot",
    "title": "MAST pilot: 10k+10k Gaia LPV x PS1 mean-stack stats (cross-survey ruler candidate, ladder band decides)",
    "cmd": "python3 -u scripts/q_mast_pilot.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q18-mast-pilot.log",
    "pid": 3097272,
    "started": "2026-12-23T04:47:14Z",
-   "ended": null,
-   "exit": null,
+   "ended": "2026-12-23T04:55:34Z",
+   "exit": 0,
    "log_handle_open": true,
-   "last_line": "features 450/20000 (450 objects)",
-   "updated": "2026-12-23T04:47:39Z"
+   "last_line": "wrote /home/eejohnso/Projects/Science/data/gaia_ps1/pilot40k.tsv: 19999 rows, 9999 positives, md5 1e93fc056cbed0f3faef56df045638c4",
+   "updated": "2026-12-23T04:55:29Z"
+  },
+  "q20-xladder": {
+   "id": "q20-xladder",
+   "title": "MAST pilot ladder gate (boost-gain fixed, prevalence-0.1 mix fixed)",
+   "cmd": "python3 -u scripts/q_xladder.py --skip-cols 0,1,2,35,36",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q20-xladder.log",
+   "pid": 3105950,
+   "started": "2026-12-23T05:03:22Z",
+   "ended": "2026-12-23T05:05:37Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/xsurvey/xladder.md",
+   "updated": "2026-12-23T05:05:32Z"
   }
- }
+ },
+ "note": "chain complete"
 }

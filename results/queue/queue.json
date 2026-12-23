@@ -83,5 +83,10 @@
   "id": "q18-mast-pilot",
   "title": "MAST pilot: 10k+10k Gaia LPV x PS1 mean-stack stats (cross-survey ruler candidate, ladder band decides)",
   "cmd": "python3 -u scripts/q_mast_pilot.py"
+ },
+ {
+  "id": "q20-xladder",
+  "title": "MAST pilot ladder gate (boost-gain fixed, prevalence-0.1 mix fixed)",
+  "cmd": "python3 -u scripts/q_xladder.py --skip-cols 0,1,2,35,36"
  }
 ]

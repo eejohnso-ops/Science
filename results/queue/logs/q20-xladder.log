@@ -1,0 +1,8 @@
+
+=== q20-xladder started 2026-12-23T05:03:22Z :: python3 -u scripts/q_xladder.py --skip-cols 0,1,2,35,36
+/home/eejohnso/Projects/Science/data/gaia_ps1/pilot40k.tsv: 19999 rows, 9999 positives (prevalence 0.5000), 32 feature cols
+logistic: AP 0.9893 at prevalence 0.507; AP 0.9314 at prevalence 0.100
+boost 60-tree: AP 0.9881 at prevalence 0.507; AP 0.9328 at prevalence 0.100
+
+VERDICT: ABOVE band: high but not saturated - treat as GO with saturation risk flagged; feature-sufficiency probe before scoring 
+wrote /home/eejohnso/Projects/Science/results/xsurvey/xladder.md
