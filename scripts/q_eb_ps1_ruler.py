@@ -2,8 +2,9 @@
 """Q31: full-ruler harvest for the EB x PS1 candidate (2026-12-23).
 
 Next-ruler rung after gaia-ps1 CLOSED (Q29 census, results/xsurvey/
-vari_probe.md): label = dbo.vari_summary.in_vari_eclipsing_binary = 1 (Gaia
-AGN-variability, 686k join-eligible) vs in_vari_eclipsing_binary = 0. Same decoded
+vari_probe.md): label = dbo.vari_summary.in_vari_eclipsing_binary = 1
+(Gaia eclipsing-binary variability, 1.23M join-eligible) vs
+in_vari_eclipsing_binary = 0. Same decoded
 route as q_gaia_ps1_ruler.py (clone-diff): TOP-page source_id pairs x
 panstarrs1_best_neighbour, features from meanobjectview objid
 IN-chunks of 150, complete-32-feature eligibility decided by loader.
