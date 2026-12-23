@@ -1,0 +1,39 @@
+
+=== q23-barcal started 2026-12-23T12:04:44Z :: python3 -u scripts/q_ps1_barcal.py
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/eejohnso/Projects/Science/scripts/q_ps1_barcal.py", line 37, in one
+    train, test, y = g.load_split(seed=seed)
+                     ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eejohnso/Projects/Science/goals/gaia-ps1-1/checks/verify.py", line 124, in load_split
+    return _split_for(seed)
+  File "/home/eejohnso/Projects/Science/goals/gaia-ps1-1/checks/verify.py", line 132, in _split_for
+    pool = load_pool()
+  File "/home/eejohnso/Projects/Science/goals/gaia-ps1-1/checks/verify.py", line 101, in load_pool
+    for line in f:
+                ^
+ValueError: I/O operation on closed file.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/eejohnso/Projects/Science/scripts/q_ps1_barcal.py", line 92, in <module>
+    main()
+    ~~~~^^
+  File "/home/eejohnso/Projects/Science/scripts/q_ps1_barcal.py", line 65, in main
+    res = pool.map(one, SEEDS)
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: I/O operation on closed file.
+
+=== q23-barcal started 2026-12-23T12:05:29Z :: python3 -u scripts/q_ps1_barcal.py

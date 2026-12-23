@@ -93,5 +93,15 @@
   "id": "q21-ruler-harvest",
   "title": "full gaia-ps1 ruler slice: 40k+40k COMPLETE 5-band rows (eligibility=contract-satisfiable, kills detectability shortcut)",
   "cmd": "python3 -u scripts/q_gaia_ps1_ruler.py"
+ },
+ {
+  "id": "q22-ruler-ladder",
+  "title": "ruler-scale ladder gate on ruler80k.tsv (all cols complete by construction; expect 0.86-0.92 band)",
+  "cmd": "python3 -u scripts/q_xladder.py --tsv data/gaia_ps1/ruler80k.tsv --require-complete --skip-cols 0,1,2"
+ },
+ {
+  "id": "q23-barcal",
+  "title": "gaia-ps1-1 graded-split bar calibration (6 public seeds, cap-fitting recipes, parallel)",
+  "cmd": "python3 -u scripts/q_ps1_barcal.py"
  }
 ]

@@ -1,0 +1,8 @@
+
+=== q22-ruler-ladder started 2026-12-23T11:53:29Z :: python3 -u scripts/q_xladder.py --tsv data/gaia_ps1/ruler80k.tsv --require-complete --skip-cols 0,1,2
+data/gaia_ps1/ruler80k.tsv: 73040 rows, 33040 positives (prevalence 0.4524), 32 feature cols
+logistic: AP 0.9828 at prevalence 0.453; AP 0.9091 at prevalence 0.100
+boost 60-tree: AP 0.9822 at prevalence 0.453; AP 0.9054 at prevalence 0.100
+
+VERDICT: GO band: learnable, not saturated 
+wrote /home/eejohnso/Projects/Science/results/xsurvey/xladder_complete.md

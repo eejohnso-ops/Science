@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3202795,
- "updated": "2026-12-23T08:27:09Z",
+ "daemon_pid": 3314559,
+ "updated": "2026-12-23T12:05:49Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -253,15 +253,43 @@
    "id": "q21-ruler-harvest",
    "title": "full gaia-ps1 ruler slice: 40k+40k COMPLETE 5-band rows (eligibility=contract-satisfiable, kills detectability shortcut)",
    "cmd": "python3 -u scripts/q_gaia_ps1_ruler.py",
-   "state": "running",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q21-ruler-harvest.log",
    "pid": 3202826,
    "started": "2026-12-23T08:26:44Z",
+   "ended": "2026-12-23T09:16:21Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/data/gaia_ps1/ruler80k.tsv: 73040 rows md5 2350061a77a6e34abfb330f4482ae200",
+   "updated": "2026-12-23T09:16:16Z"
+  },
+  "q22-ruler-ladder": {
+   "id": "q22-ruler-ladder",
+   "title": "ruler-scale ladder gate on ruler80k.tsv (all cols complete by construction; expect 0.86-0.92 band)",
+   "cmd": "python3 -u scripts/q_xladder.py --tsv data/gaia_ps1/ruler80k.tsv --require-complete --skip-cols 0,1,2",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q22-ruler-ladder.log",
+   "pid": 3305890,
+   "started": "2026-12-23T11:53:29Z",
+   "ended": "2026-12-23T12:00:39Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/xsurvey/xladder_complete.md",
+   "updated": "2026-12-23T12:00:34Z"
+  },
+  "q23-barcal": {
+   "id": "q23-barcal",
+   "title": "gaia-ps1-1 graded-split bar calibration (6 public seeds, cap-fitting recipes, parallel)",
+   "cmd": "python3 -u scripts/q_ps1_barcal.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q23-barcal.log",
+   "pid": 3315394,
+   "started": "2026-12-23T12:05:29Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "pairs lpv: 90000 (last sid 2199312809373226752)",
-   "updated": "2026-12-23T08:27:09Z"
+   "last_line": "=== q23-barcal started 2026-12-23T12:05:29Z :: python3 -u scripts/q_ps1_barcal.py",
+   "updated": "2026-12-23T12:05:49Z"
   }
  }
 }
