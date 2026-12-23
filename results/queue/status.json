@@ -1,6 +1,6 @@
 {
- "daemon_pid": 2851358,
- "updated": "2026-12-22T22:21:44Z",
+ "daemon_pid": 3066643,
+ "updated": "2026-12-23T03:49:39Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -183,16 +183,43 @@
    "id": "q14-gaia-ceiling",
    "title": "hand ceiling probe: two-stage boundary expert / interactions / bagging vs ladder A on ladder split (headroom conversion test)",
    "cmd": "python3 -u scripts/q_gaia_ceiling.py",
-   "state": "queued",
+   "state": "done",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q14-gaia-ceiling.log",
-   "pid": null,
-   "started": null,
+   "pid": 2866943,
+   "started": "2026-12-22T22:23:32Z",
+   "ended": "2026-12-22T23:09:44Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "M5_bagged_two_stage: AP 0.9231  (2768s)",
+   "updated": "2026-12-22T23:09:39Z"
+  },
+  "q15-xsurvey-probe": {
+   "id": "q15-xsurvey-probe",
+   "title": "cross-survey ruler feasibility: hosted external catalogs, asteroseismology/APOGEE/WISE join cardinalities (zero scored asks)",
+   "cmd": "python3 -u scripts/q_xsurvey_probe.py",
+   "state": "done",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q15-xsurvey-probe.log",
+   "pid": 3051528,
+   "started": "2026-12-23T03:20:15Z",
+   "ended": "2026-12-23T03:32:01Z",
+   "exit": 0,
+   "log_handle_open": true,
+   "last_line": "wrote /home/eejohnso/Projects/Science/results/xsurvey/probe.md",
+   "updated": "2026-12-23T03:31:56Z"
+  },
+  "q16-posjoin-test": {
+   "id": "q16-posjoin-test",
+   "title": "restricted positional join LPV x SDSS13 COUNT (last untested door on this mirror)",
+   "cmd": "python3 -u scripts/q_posjoin_test.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q16-posjoin-test.log",
+   "pid": 3066671,
+   "started": "2026-12-23T03:49:24Z",
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "re-queued: predict-loop closure bug fixed (2 sites), all 5 mechanisms smoke-passed",
-   "updated": "2026-12-22T22:19:04Z"
+   "last_line": "job: https://gea.esac.esa.int/tap-server/tap/async/d8ad30ce-fe83-11f1-b5bd-bc97e148b76b-O",
+   "updated": "2026-12-23T03:49:39Z"
   }
- },
- "note": "chain complete"
+ }
 }

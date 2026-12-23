@@ -1,0 +1,22 @@
+
+=== q15-xsurvey-probe started 2026-12-23T03:20:15Z :: python3 -u scripts/q_xsurvey_probe.py
+A) external schema inventory
+B) label-side counts
+  retry 0 HTTP Error 400: 400
+  retry 1 HTTP Error 400: 400
+  retry 2 HTTP Error 400: 400
+  retry 3 HTTP Error 400: 400
+  retry 0 HTTP Error 400: 400
+  retry 1 HTTP Error 400: 400
+  retry 2 HTTP Error 400: 400
+  retry 3 HTTP Error 400: 400
+  retry 0 HTTP Error 400: 400
+  retry 1 HTTP Error 400: 400
+  retry 2 HTTP Error 400: 400
+  retry 3 HTTP Error 400: 400
+  retry 0 HTTP Error 400: 400
+  retry 1 HTTP Error 400: 400
+  retry 2 HTTP Error 400: 400
+  retry 3 HTTP Error 400: 400
+C) join cardinalities
+wrote /home/eejohnso/Projects/Science/results/xsurvey/probe.md

@@ -68,5 +68,15 @@
   "id": "q14-gaia-ceiling",
   "title": "hand ceiling probe: two-stage boundary expert / interactions / bagging vs ladder A on ladder split (headroom conversion test)",
   "cmd": "python3 -u scripts/q_gaia_ceiling.py"
+ },
+ {
+  "id": "q15-xsurvey-probe",
+  "title": "cross-survey ruler feasibility: hosted external catalogs, asteroseismology/APOGEE/WISE join cardinalities (zero scored asks)",
+  "cmd": "python3 -u scripts/q_xsurvey_probe.py"
+ },
+ {
+  "id": "q16-posjoin-test",
+  "title": "restricted positional join LPV x SDSS13 COUNT (last untested door on this mirror)",
+  "cmd": "python3 -u scripts/q_posjoin_test.py"
  }
 ]

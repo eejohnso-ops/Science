@@ -50,3 +50,11 @@ Traceback (most recent call last):
   File "/usr/lib/python3.13/multiprocessing/pool.py", line 774, in get
     raise self._value
 NameError: name 't' is not defined
+
+=== q14-gaia-ceiling started 2026-12-22T22:23:32Z :: python3 -u scripts/q_gaia_ceiling.py
+rows 50000 train 25094 test 24906 pos_te 351
+M1_A: AP 0.9222  (2768s)
+M2_two_stage: AP 0.9224  (2768s)
+M3_interactions: AP 0.9171  (2768s)
+M4_bagged: AP 0.9222  (2768s)
+M5_bagged_two_stage: AP 0.9231  (2768s)

@@ -3758,3 +3758,32 @@ CONSEQUENCES:
   must test FEATURE-SUFFICIENCY (can a hand mechanism move the residual
   at all?), not just label-consistency, before a ruler gets a scored
   night. Cost of this lesson: zero scored asks, zero referee families.
+
+## CROSS-SURVEY RULER FEASIBILITY - MIRROR AUDIT (appended 2026-12-23, q15/q16)
+Death-pattern rule set from the two closed rulers: the next ruler needs
+label and features from DIFFERENT instruments, join cardinality >= 20k,
+and the label must not be derived from the feature table's pipeline.
+Probed on the proven ESAC TAP (zero scored asks):
+
+- Hosted external catalogs (24): apassdr9, catwise2020, galex_ais,
+  lamost_dr9_lrs/mrs, ravedr5_*/ravedr6, skymapperdr1/2_master,
+  sdssdr13_photoprimary, tmass_xsc, gaiadr2 astrophysical params, eso
+  survey, gcns/spurious (QC), xgboost curiosities.
+- JOIN-KEY reality (checked by direct probe, TAP_SCHEMA metadata is
+  partial on this mirror): only LAMOST carries a Gaia key (gp_id).
+  ravedr6/ravedr5_dr5/tmass_xsc/apassdr9/galex_ais/sdssdr13 have NO
+  source_id column.
+- gaiadr3.vari_long_period_variable: 1,720,588 rows (dedicated LPV table
+  beyond the ruler's vari_summary flags). LPV x LAMOST-MRS join:
+  133,134 - but the mirror's LAMOST table is metadata + RADIAL VELOCITIES
+  only (rv_b/r/br/lasp + errors/flags/moon): no stellar parameters.
+  Asteroseismology tables: absent from this mirror (probed several names).
+- Candidate status going into q16 (restricted positional-join COUNT,
+  ra 20-60 dec -20..0): if LPV x SDSS13 >= 20k, harvest SDSS ugriz psf
+  mags/errors + probpsf/type as features under the Gaia LPV label -
+  cross-instrument by the letter of the rule; saturation risk (AGB
+  colors are easy in optical broadbands) goes to the ladder gate BEFORE
+  any scored night, exactly the protocol that just paid for itself.
+- If the positional door fails: this mirror offers only the thin
+  LAMOST-RV pairing; decision then = look beyond ESAC (MAST/ZTF, VizieR)
+  or bank release v1 as the arc's capstone and run no more Gaia nights.
