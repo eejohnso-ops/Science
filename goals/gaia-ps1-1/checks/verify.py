@@ -23,8 +23,11 @@ Cloned from goals/gaia-lpv-1/checks/verify.py with the data layer swapped:
             (~36.5k rows offered; subsample as you like), test = [featlist]
             (~36.5k); must return a permutation of range(len(test)),
             most-LPV-like first. Pure-python allow-list sandbox.
-  cpu cap   240 s (continuity with sdssq/gaia-lpv-1; cap economics are a
-            ruler property - declare measured fit walls).
+  cpu cap   300 s (declared 2026-12-23: the q23 measured hand boost60 fit
+            runs 259-267 s pure-python; keeping the 240 s continuity cap
+            would leave NO cap-fitting reference, which makes bar
+            calibration undefined - gaia-lpv-1 lesson applied. Cap
+            economics are a ruler property; declared in the pre-reg.)
   split     md5-mixed seeded shuffle (standing mechanism). Author split
             seed 20270301 PUBLIC; referee families E,F minted 2026-12-23
             SEALED: sha256 bbbc8d24... committed pre-launch (FINDINGS),
@@ -53,12 +56,19 @@ ALLOWED = sandbox.DEFAULT_ALLOW
 LABEL = "label"
 SEED_SPLIT = 20270301   # author split (public); referee families E,F sealed
 
-AP_PASS = 0.0000        # NIGHT BAR - filled by q23 calibration (reference
-                        # mean + 2*sd on graded split, cap-fitting recipes)
-                        # before launch; verifier refuses to run while it
-                        # is still 0 (see main()).
-REFERENCE_AP = None     # set at calibration time: author-split reference
-
+AP_PASS = 0.9894        # NIGHT BAR (set 2026-12-23, pre-launch): graded-
+                        # split calibration q23 on 6 public seeds with cap-
+                        # fitting hand recipes: logistic mean 0.9858
+                        # sd 0.0018 (2 s); boost60 mean 0.9841 sd 0.0008
+                        # (~265 s at the 300 s cap). BAR = best mean +
+                        # 2*spread. Split noise is TINY here (36,520 test
+                        # rows, ~16.5k positives) vs gaia-lpv-1's +-0.02 -
+                        # the +2sd rule yields a tight, honest bar.
+REFERENCE_AP = 0.5180   # reference/reference_ps1.py (max-band stdev sort)
+                        # on the graded author split, measured 2026-12-23
+                        # after the pool-order fix (identity artifact then
+                        # scored 0.0000; random 0.0057; memorizer policy-
+                        # zeroed)
 _split_cache = None
 
 
@@ -98,6 +108,7 @@ def load_pool():
         head = f.readline().rstrip("\n").split("\t")
         for h in names:
             fi.append(head.index(h))
+        li = head.index(LABEL)
         for line in f:
             p = line.rstrip("\n").split("\t")
             if len(p) != len(head):
@@ -112,8 +123,13 @@ def load_pool():
                 feat.append(float(v))
             if bad:
                 continue
-            pool.append((feat, int(p[head.index(LABEL)])))
-    return pool
+            pool.append((p[0], feat, int(p[li])))
+    # ORDER DISCIPLINE (2026-12-23, honesty anchor caught it red-handed):
+    # the harvest wrote positives first; an identity-sort artifact scored
+    # 1.0 on the label-ordered test indices. Pool order MUST be content-
+    # derived and label-independent: sort by source_id.
+    pool.sort(key=lambda t: int(t[0]))
+    return [[feat, lab] for _, feat, lab in pool]
 
 
 def load_split(seed=None):
@@ -155,49 +171,119 @@ def average_precision(order, y):
 
 
 def run_artifact(rank_path, train, test):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("rank_mod", rank_path)
-    mod = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(mod)
-    except Exception as e:
-        return None, f"import error: {e}"
-    if not hasattr(mod, "rank"):
-        return None, "no rank(train, test) function defined"
-    try:
-        order = mod.rank([list(t) for t in train], [list(t) for t in test])
-    except Exception as e:
-        return None, f"runtime error: {e}"
-    return order, None
+    run = sandbox.run_artifact(rank_path, "rank", args=[train, test],
+                               allow=ALLOWED, cpu_s=300, mem_mb=32768)
+    if run.ok:
+        return run.result, None
+    if run.timed_out:
+        return None, ("runtime: wall timeout - the 300 s CPU limit plus slack "
+                      "ran out; ~36k training rows x 32 features is expensive "
+                      "in pure python - subsample or go linear")
+    reason = "runtime: " + (run.error or f"child exit {run.returncode}")
+    if run.returncode is not None and run.returncode < 0:
+        reason = ("runtime: artifact process killed with no output - most likely "
+                  "it exceeded the 300 s CPU or 32 GiB memory limit; a deep "
+                  "tree ensemble will not fit - keep models cheap")
+    return None, reason
 
 
 def contract_ok(order, n):
-    return (isinstance(order, (list, tuple)) and len(order) == n
+    return (isinstance(order, list) and len(order) == n
+            and all(isinstance(x, int) for x in order)
             and sorted(order) == list(range(n)))
 
 
+# ---------------------------------------------------------------- feedback
+
+F_G = feature_names()
+IDX = {name: F_G.index(name) for name in
+       ("gmeanpsfmag", "gmeanpsfmagstd", "ymeanpsfmag", "ymeanpsfmagstd",
+        "imeanpsfmagstd")}
+
+
+def _stats(feats):
+    return [feats[IDX["gmeanpsfmag"]], feats[IDX["gmeanpsfmagstd"]],
+            feats[IDX["ymeanpsfmag"]], feats[IDX["ymeanpsfmagstd"]],
+            feats[IDX["imeanpsfmagstd"]]]
+
+
+def _profile(rows):
+    n = len(rows)
+    cols = [sum(_stats(r)[j] for r in rows) / n for j in range(5)]
+    return "[" + " ".join(f"{c:9.3f}" for c in cols) + "]"
+
+
+def structural_feedback(order, test, y_test, ap, floor):
+    lines = [f"raw AP={ap:.6f}  pass bar={AP_PASS:.4f}  "
+             f"prevalence floor={floor:.4f}"]
+    if REFERENCE_AP:
+        lines[-1] += f"  reference={REFERENCE_AP:.4f}"
+    base = []
+    for name in ("gmeanpsfmag", "gmeanpsfmagstd", "ymeanpsfmag",
+                 "ymeanpsfmagstd", "imeanpsfmagstd"):
+        j = IDX[name]
+        vals = [t[j] for t in test]
+        for direction, sym in ((1, "^"), (-1, "v")):
+            base.append(
+                f"{name.replace('meanpsfmag', ':')}{sym} "
+                f"{average_precision(sorted(range(len(test)), key=lambda i: direction * vals[i]), y_test):.3f}")
+    lines.append("single stat AP: " + "  ".join(base))
+    top = order[:50]
+    tp = sum(1 for i in top if y_test[i] == 1)
+    lines.append(f"top-50 returned: {tp} LPV / {50 - tp} not-LPV")
+    pos = [test[i] for i in range(len(test)) if y_test[i] == 1]
+    neg = [test[i] for i in range(len(test)) if y_test[i] == 0]
+    lines.append("profiles [g_mean g_std y_mean y_std i_std]:")
+    fp = [test[i] for i in top if y_test[i] == 0]
+    tpr = [test[i] for i in top if y_test[i] == 1]
+    if fp:
+        lines.append(f"  your first 10 FALSE:   {_profile(fp[:10])}")
+    if tpr:
+        lines.append(f"  your first 10 correct: {_profile(tpr[:10])}")
+    lines.append(f"  LPV mean:     {_profile(pos)}")
+    lines.append(f"  not-LPV mean: {_profile(neg)}")
+    return lines
+
+
+# ---------------------------------------------------------------- main
+
 def main():
-    if AP_PASS <= 0:
-        raise SystemExit("AP_PASS unset (0) - bar calibration missing; "
-                         "verifier refuses to grade")
-    rank_path = sys.argv[1] if len(sys.argv) > 1 else "rank.py"
-    train, test, y = load_split()
-    order, err = run_artifact(rank_path, train, test)
+    rank = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("rank.py")
+    if not rank.exists():
+        print("contract: rank.py missing - reply with exactly one fenced "
+              "block containing the whole file")
+        print("SCORE: 0.00")
+        return 1
+    src = rank.read_text(encoding="utf-8", errors="replace")
+    try:
+        bad = sandbox.check_imports(src, ALLOWED)
+    except SyntaxError as e:
+        print(f"syntax: {e.msg} (line {e.lineno})")
+        print("SCORE: 0.00")
+        return 1
+    if bad:
+        print(f"policy: disallowed import(s): {', '.join(bad)}")
+        print("SCORE: 0.00")
+        return 1
+    train, test, y_test = load_split()
+    order, err = run_artifact(str(rank), train, test)
     if err:
-        print(f"FAIL {err}")
+        print(err)
+        print("SCORE: 0.00")
         return 1
     if not contract_ok(order, len(test)):
-        print("FAIL contract: rank() must return a permutation of "
-              f"range({len(test)})")
+        print("contract: rank() must return a list of ints - a permutation "
+              f"of range({len(test)})")
+        print("SCORE: 0.00")
         return 1
-    ap = average_precision(order, y)
-    lines = [f"ap {ap:.6f}", f"bar {AP_PASS:.4f}",
-             "PASS" if ap >= AP_PASS else "MISS"]
-    if REFERENCE_AP is not None:
-        lines[-1] += f"  reference={REFERENCE_AP:.4f}"
-    print("  ".join(lines))
-    return 0 if ap >= AP_PASS else 1
+    floor = sum(y_test) / len(y_test)
+    ap = average_precision(order, y_test)
+    for line in structural_feedback(order, test, y_test, ap, floor):
+        print(line)
+    score = max(0.0, min(1.0, (ap - floor) / (AP_PASS - floor)))
+    print(f"SCORE: {score:.4f}")
+    return 0 if ap + 1e-9 >= AP_PASS else 1
 
 
 if __name__ == "__main__":
-    sandbox.run_guarded(main, ALLOWED, wall_s=240, cpu_s=240, mem_mb=4096)
+    sys.exit(main())

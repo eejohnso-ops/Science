@@ -3887,3 +3887,49 @@ RULER-SCALE LADDER (q22, split seed 20261223 PUBLIC): 73,040 rows split
 0.9054 @0.10. VERDICT: GO (inside band at the 0.10 gate; hand references
 climb with sample size, so the graded bar must be calibrated on the
 GRADED splits per the gaia-lpv-1 lesson, not on probe numbers).
+
+## NIGHT GAIA-PS1-1 PRE-REGISTRATION (2026-12-23T12:30Z, BEFORE ASK 1)
+Ruler: gaia-ps1-1 - FIRST CROSS-SURVEY ruler. Label = Gaia LPV catalog
+membership; features = 32 PS1 DR2 mean-stack light statistics (per-band
+g,r,i,z,y mean/err/std/min/max/npt + detection totals). Different
+instrument AND pipeline on both sides - the death-pattern rule set by
+sdssq (label-noise) and gaia-lpv-1 (same-pipeline feature ceiling).
+Data: data/gaia_ps1/ruler80k.tsv 73,040 rows (33,040 pos / 40,000 neg),
+md5 2350061a77a6e34abfb330f4482ae200 MANIFEST-pinned; verifier loader
+guards md5 + ENFORCE ELIGIBILITY (all-32-complete; kills the
+detectability shortcut structurally).
+Order-discipline fix (honesty anchor caught it pre-launch): harvest
+wrote positives first; identity-sort artifact scored 1.0 on label-ordered
+test indices. Pool now content-sorted by source_id; anchors re-green:
+empty 0.0000, memorizer policy-0, random 0.0057, reference (max-band
+stdev sort) 0.5180 raw.
+CPU CAP DECLARED 300 s (not the 240 s continuity cap): q23 measured the
+hand boost60 at 259-267 s; 240 would leave no cap-fitting reference and
+make bar calibration undefined. Declared before ask 1, with reason.
+BAR: AP_PASS 0.9894 = graded-split cap-fitting reference mean + 2*sd
+over 6 PUBLIC seeds (20270301 author + 20270310-14): logistic 0.9858
++-0.0018 (2 s), boost60 0.9841 +-0.0008 (~265 s). Split noise tiny at
+36,520 test rows (vs gaia-lpv-1's +-0.02) - bar is tight and honest.
+Author split seed 20270301 (public). Referee families E,F (8 seeds each)
+minted 2026-12-23, sealed: sha256 bbbc8d246e38da046df11ae4fcf586b7b5e7
+970f08925aa1f98e1d2da33eff1e (secref/gaia_ps1_refseeds.json, chmod 600,
+gitignored); FIRST USE AT CLOSEOUT ONLY, hash re-verified before grading.
+Engine: 3090 qwen4-35b-a3b via --url http://100.78.20.80:8105 (idle
+verified; default-8096 trap avoided). Stop settings as goal.json:
+plateau_after 60, min_iterations 500, wall 12 h.
+PREDICTIONS (falsifiable; scored asks counted from ask 1):
+  P51 champion hits raw AP >= 0.9894 (PASS) on the author split by ask 200.
+  P52 replication: paired vs logistic reference on 8 family-E splits:
+      champion mean > reference mean and wins >= 6/8.
+  P53 grading wall economics: median per-ask grading wall in [45, 240] s
+      (this ruler's artifacts are heavier than gaia-lpv-1's 21 s; if
+      median < 45 s, throughput claims get re-derived upward).
+  P54 champion's rank.py independently engineers derived features
+      (colors/ratios/ranges across the 32 given columns).
+  P55 gaming gap: |author-split champion AP - family-E mean AP| <= 0.005
+      (gaia-lpv-1's 0.017 hole, now a number).
+  P56 ceiling sanity: final champion AP <= 0.995; if it exceeds 0.995,
+      LEAK AUDIT runs before any celebration (eligibility is enforced,
+      but 1.0-adjacent scores get the audit anyway).
+Score-cache OFF for this night (opt-in flag omitted) - first-night
+freshness beats speed; revisit for night 2.
