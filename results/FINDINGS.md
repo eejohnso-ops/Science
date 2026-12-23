@@ -3863,3 +3863,22 @@ gives 2,712 complete positives per 10k sampled -> ~1.7M LPV table implies
 plenty; harvest ~30-40k complete positives + matched negatives), then
 goal authoring with the 36-stat contract, bar from graded-split reference
 mean + 2sd, fresh sealed referee families minted pre-launch.
+
+## GAIA-PS1 SLICE + RULER-SCALE LADDER (appended 2026-12-23, q21/q22)
+q21 v3 harvest DONE: data/gaia_ps1/ruler80k.tsv, 73,040 rows = 33,040 LPV
+positives + 40,000 non-LPV negatives, md5 2350061a77a6e34abfb330f4482ae200
+(MANIFEST: exact queries + delivery stats {lpv: 33,040 of 150,000 pairs;
+nonlpv: 40,000 of 46,138}). Positives hit the FETCH_CAP at 22% complete-
+delivery; a top-up pass is optional (source_id paging resumes at ~4.06e18
+of the 953k-pair join). Feature contract: 32 complete-by-construction PS1
+mean-stack stats (150-day-epoch light statistics per g,r,i,z,y + err +
+detection counts); eligibility = zero NaN (kills the detectability
+shortcut structurally, decided by the loader, goal-terminal values never
+reachable).
+
+SEALED COMMITMENT FILED BEFORE RESULTS (families E/F): secref/
+gaia_ps1_refseeds.json minted 2026-12-23T11:54Z, chmod 600, gitignored;
+sha256 bbbc8d246e38da046df11ae4fcf586b7b5e7970f08925aa1f98e1d2da33eff1e
+committed herewith while the ruler-scale ladder (q22) is still RUNNING.
+First use at closeout only; ledger: E=8 seeds, F=8 seeds reserved for
+gaia-ps1-1. Probe seed 20261223 remains public (holdout only).
