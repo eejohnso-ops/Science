@@ -85,9 +85,17 @@ def main():
                          "(default source_id,label,oid)")
     ap.add_argument("--seed", type=int, default=20261223,
                     help="split seed (PUBLIC probe seed - never usable sealed)")
+    ap.add_argument("--require-complete", action="store_true",
+                    help="keep only rows with NO NaN in any feature (kills "
+                         "the PS1 detectability shortcut channel: missing "
+                         "bands alone predict LPV at AP ~0.99)")
     a = ap.parse_args()
     skip = [int(v) for v in a.skip_cols.split(",")]
     names, X, y = load(a.tsv, skip)
+    if a.require_complete:
+        keep = [q for q, x in enumerate(X) if not any(math.isnan(v) for v in x)]
+        X = [X[q] for q in keep]
+        y = [y[q] for q in keep]
     n, pos = len(X), sum(y)
     print(f"{a.tsv}: {n} rows, {pos} positives "
           f"(prevalence {pos/n:.4f}), {len(names)} feature cols")
@@ -104,29 +112,34 @@ def main():
            f"features {len(Xtr[0])} (after indicators)"]
     t0 = time.perf_counter()
     lg = QL.logistic(Xtr, ytr, Xte)
-    order = sorted(range(len(Xte)), key=lambda i: -lg[i])
-    ap_lg = QL.average_precision(order, yte)
-    out.append(f"logistic reference: AP {ap_lg:.4f} (prevalence {sum(yte)/len(yte):.3f})")
-    print(out[-1], flush=True)
     s = fit_scores(Xtr, ytr, Xte)
-    order = sorted(range(len(Xte)), key=lambda i: -s[i])
-    ap_full = QL.average_precision(order, yte)
-    out.append(f"boost 60-tree: AP {ap_full:.4f} at prevalence {sum(yte)/len(yte):.3f}")
-    print(out[-1], flush=True)
-    # prevalence-0.10 view: keep all test positives, downsample test negatives
-    # (same model scores - prevalence changes only the test mix)
+    full = list(range(len(Xte)))
+    # prevalence-0.10 mix: keep all test NEGATIVES, downsample positives
+    # (model scores fixed; prevalence changes only the test mix)
     P = [i for i in range(len(yte)) if yte[i]]
     N = [i for i in range(len(yte)) if not yte[i]]
-    k = min(len(N), 9 * max(1, len(P)))
-    sub = P + rng.sample(N, k)
-    ysub = [yte[i] for i in sub]
-    order = sorted(sub, key=lambda i: -s[i])
-    ap_p10 = QL.average_precision(order, ysub)
-    out.append(f"boost same model, prevalence {sum(ysub)/len(ysub):.3f} "
-               f"test mix: AP {ap_p10:.4f}")
+    mix10 = rng.sample(P, min(len(P), len(N) // 9)) + N
+
+    def ap_on(sc, mix):
+        # average_precision wants LOCAL indices into the subset label list
+        return QL.average_precision(
+            sorted(range(len(mix)), key=lambda q: -sc[mix[q]]),
+            [yte[i] for i in mix])
+
+    out.append(f"logistic: AP {ap_on(lg, full):.4f} at prevalence "
+               f"{sum(yte)/len(yte):.3f}; AP {ap_on(lg, mix10):.4f} at "
+               f"prevalence {sum(yte[i] for i in mix10)/len(mix10):.3f}")
     print(out[-1], flush=True)
-    # gates (fixed above, evaluated on the 0.10-prevalence number)
-    if max(ap_full, ap_p10) >= 0.99:
+    out.append(f"boost 60-tree: AP {ap_on(s, full):.4f} at prevalence "
+               f"{sum(yte)/len(yte):.3f}; AP {ap_on(s, mix10):.4f} at "
+               f"prevalence {sum(yte[i] for i in mix10)/len(mix10):.3f}")
+    print(out[-1], flush=True)
+    ap_lg10 = ap_on(lg, mix10)
+    ap_p10 = max(ap_on(s, mix10), ap_lg10)  # gates judged on the BEST
+                                           # hand-reference (headroom logic)
+    ap_hi = max(ap_on(lg, full), ap_on(s, full), ap_lg10, ap_on(s, mix10))
+    # gates (fixed before the run): judged on the best hand reference AP
+    if ap_hi >= 0.99:
         verdict = "SATURATION-DEAD (feature instrument leaks the label)"
     elif 0.70 <= ap_p10 <= 0.92:
         verdict = "GO band: learnable, not saturated"
@@ -140,7 +153,8 @@ def main():
     out.append(f"({time.perf_counter()-t0:.0f}s; zero scored asks; "
                "split seed is PUBLIC - sealed families come only with a "
                "pre-registered goal)")
-    dest = ROOT / "results" / "xsurvey" / "xladder.md"
+    dest = ROOT / "results" / "xsurvey" / (
+        "xladder_complete.md" if a.require_complete else "xladder.md")
     dest.write_text("\n".join(out) + "\n")
     print(out[-2], "\nwrote", dest)
 

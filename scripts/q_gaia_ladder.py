@@ -55,9 +55,14 @@ def build(X, y, rng, depth, max_depth, min_samp, thresholds):
     base = sum(y) / n if n else 0.0
     if depth >= max_depth or n < min_samp:
         return Node(base)
-    # ladder v1 bug #2: var was SS*n, which swamps the gain under the gentle
-    # y-p residuals (no split ever wins; trees were constants). SS is correct.
-    var = sum((v - base) ** 2 for v in y)
+    # FIXED 2026-12-23 (found on the balanced MAST pilot, prevalence 0.5):
+    # gain must subtract (sum y)**2/n, not SS=var. The old form left
+    # gain = -(unexplained SS) + S^2/n, so at prevalence ~0.5 (S~0) NO split
+    # ever beat 0 and every boosted tree was a constant (score flat at
+    # -0.51, AP 0.49). At Gaia's 0.014 prevalence S is large and every
+    # passing split was chosen identically (both forms differ only by a
+    # per-node constant), so archived ladder results are unaffected.
+    var = sum(y) * sum(y) / n if n else 0.0
     best_gain, bf, bt = 0.0, -1, 0.0
     for j in range(len(X[0])):
         vals = sorted({x[j] for x in X})

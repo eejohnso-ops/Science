@@ -3823,3 +3823,43 @@ vari_summary.in_vari_long_period_variable=0) x 36 PS1 stack-stat features
 (mean/std/min/max/npt per g,r,i,z,y + detection counts). Ladder gate
 decides: 0.70-0.92 reference band = GO ruler; >=0.99 = optical-color
 saturation = dead; bar from split-mean + 2sd.
+
+## MAST PILOT VERDICT + LADDER GAIN BUG (appended 2026-12-23, q18/q19/q20)
+Pilot harvested (q18 v5): 19,999 sources (9,999 LPV / 9,999 non-LPV),
+36 PS1 mean-stack feature cols, 100% objid coverage, md5 1e93fc05...,
+data/gaia_ps1/pilot40k.tsv (local-only, MANIFEST has the exact queries).
+
+BUG FOUND IN THE LADDER MACHINERY (q_gaia_ladder.build): split gain
+subtracted SS=var instead of (sum y)^2/n. At prevalence ~0.5 (balanced
+pilot) S~0 so NO split ever beat zero: every boost tree was a constant
+(all scores -0.51, "AP 0.49"). At Gaia's 0.014 prevalence S is large and
+both forms select IDENTICAL splits (they differ by a per-node constant),
+so every archived ladder/boost number stands; the bug only ever hid at
+balanced prevalence. Fix is in place with a comment; lesson banked:
+probe machinery on a NEW data shape (here: balanced sampling) before
+trusting it, the same invariance-check the referee protocol taught.
+
+SHORTCUT CHANNEL (the big one): PS1 mean-stack MISSINGNESS predicts the
+Gaia LPV label at AP 0.93-0.996 per single indicator column - the PS1
+pipeline fails to measure bands precisely on bright red blended AGB
+stars. Not circular with Gaia's variability pipeline, but it saturates
+any ruler that lets the model see "band missing". Design response: the
+candidate ruler's graded population = sources with COMPLETE 5-band
+stats (contract satisfiable by construction).
+
+LADDER GATE (pre-fixed: 0.70-0.92 GO, >=0.99 dead, <0.60 thin) on the
+complete-stats subset (11,486 rows, 2,712 pos, prevalence 0.236; split
+seed 20261223 = PUBLIC, sealed families untouched):
+  logistic AP 0.9480 @0.24 / 0.8915 @0.10
+  boost60  AP 0.9353 @0.24 / 0.8591 @0.10
+VERDICT: GO band - learnable, not saturated. First cross-survey ruler
+candidate that survives the pre-flight protocol (headroom between hand
+reference ~0.86-0.89 and the ~0.99 ceiling implied by complete features).
+Full-sample (shortcut-included) ladder runs under q20 for the record:
+it is expected to sit >=0.99 and documents WHY eligibility must gate on
+completeness.
+NEXT (if it holds up): full ruler harvest (complete-stats LPVs: pilot
+gives 2,712 complete positives per 10k sampled -> ~1.7M LPV table implies
+plenty; harvest ~30-40k complete positives + matched negatives), then
+goal authoring with the 36-stat contract, bar from graded-split reference
+mean + 2sd, fresh sealed referee families minted pre-launch.
