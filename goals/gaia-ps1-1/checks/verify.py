@@ -266,7 +266,10 @@ def main():
         print("SCORE: 0.00")
         return 1
     train, test, y_test = load_split()
-    order, err = run_artifact(str(rank), train, test)
+    # FIX 2026-12-23 (night restart, after 5 dead asks): sandbox.run_artifact
+    # runs its child in an EMPTY temp cwd - the artifact path MUST be
+    # absolute or the child FileNotFoundError's every time.
+    order, err = run_artifact(str(rank.resolve()), train, test)
     if err:
         print(err)
         print("SCORE: 0.00")

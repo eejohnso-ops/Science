@@ -3933,3 +3933,21 @@ PREDICTIONS (falsifiable; scored asks counted from ask 1):
       but 1.0-adjacent scores get the audit anyway).
 Score-cache OFF for this night (opt-in flag omitted) - first-night
 freshness beats speed; revisit for night 2.
+
+## CORRECTION - GAIA-PS1-1 FIRST LAUNCH INVALID (2026-12-23, quoted original above)
+"BAR: AP_PASS 0.9894 ... Engine: 3090 ... PREDICTIONS ... P51 champion
+hits raw AP >= 0.9894 (PASS) on the author split by ask 200."
+The 12:30Z launch graded asks 1-5 with a BROKEN verifier: my clone passed
+a RELATIVE rank.py path to sandbox.run_artifact, which execs the child in
+an empty temp cwd - every artifact died FileNotFoundError and scored
+0.00. (The proven gaia-lpv-1 verifier passes rank.resolve(); the clone
+dropped it.) Detected ~20 min in via manual grading of the workspace
+artifact. Action: run killed (asks 1-5 voided: five model generations
+consumed on plumbing, ZERO useful signal to the loop, zero graded
+improvements claimed), verifier fixed (absolute path), re-tested: the
+last first-launch artifact grades honestly at raw AP 0.9837 (bar 0.9894,
+SCORE 0.9894 normalized) - near-miss, real signal. Night restarted from
+ask 1 under the SAME pre-registration (sealed sha256 unchanged; P51 ask
+counters restart with the run; the 5 voided asks are charged to the
+harness, not the model). Lesson banked: clone a verifier by DIFF, not by
+memory - the resolve() line was the one I dropped.
