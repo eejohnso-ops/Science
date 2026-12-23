@@ -24,6 +24,9 @@ import q_mast_pilot as Q
 OUT = ROOT / "data" / "gaia_ps1"
 NPOS = NNEG = 40000
 NANISH_SET = {"", "-999", "-999.0", "NULL", "null", "NaN"}
+# meanobjectview rastack/decstack are -999 placeholders (positions live on
+# the Gaia side) - a completeness filter over them would keep zero rows.
+RULER_FEATS = [c for c in Q.FEATCOLS if c not in ("rastack", "decstack")]
 FETCH_CAP_POS = 150000   # stop pairing early if delivery is this dense
 FETCH_CAP_NEG = 250000
 
@@ -38,7 +41,10 @@ def fetch_pairs(label, cap):
             "JOIN dbo.panstarrs1_best_neighbour b ON b.source_id = s.source_id")
     pairs, last = [], 0
     while len(pairs) < cap:
-        top = min(10000, cap - last)
+        # BUG FIX 2026-12-23: page size must bound on COUNT fetched, not on
+        # the last source_id (cap - source_id went hugely negative ->
+        # "TOP -5.6e17" 400).
+        top = min(10000, cap - len(pairs))
         q = (f"SELECT TOP {top} b.source_id, b.original_ext_source_id "
              f"FROM {tbl} {join} WHERE {where} "
              f"AND b.original_ext_source_id IS NOT NULL "
@@ -58,7 +64,7 @@ def fetch_features(oids):
     oids = sorted(set(oids))
     for c in range(0, len(oids), 150):
         chunk = ",".join(str(o) for o in oids[c:c + 150])
-        q = (f"SELECT objid, {', '.join(Q.FEATCOLS)} FROM dbo.meanobjectview "
+        q = (f"SELECT objid, {', '.join(RULER_FEATS)} FROM dbo.meanobjectview "
              f"WHERE objid IN ({chunk})")
         _, rows = Q.parse_vot(Q.query(Q.PS1, q))
         for r in rows:
@@ -76,7 +82,7 @@ def complete(vals):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    header = ["source_id", "label", "psstak_oid"] + Q.FEATCOLS
+    header = ["source_id", "label", "psstak_oid"] + RULER_FEATS
     rows, npos, nneg = [], 0, 0
     stats = {}
     for label, want, cap in (("lpv", NPOS, FETCH_CAP_POS),

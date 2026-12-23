@@ -2,3 +2,6 @@
 === q21-ruler-harvest started 2026-12-23T05:06:27Z :: python3 -u scripts/q_gaia_ps1_ruler.py
   pairs lpv: 10000 (last sid 563355333909837696)
   retry 0 HTTP Error 400: Bad Request
+  retry 1 HTTP Error 400: Bad Request
+  retry 2 HTTP Error 400: Bad Request
+query failed: SELECT TOP -563355333909687696 b.source_id, b.original_ext_source_id FROM dbo.vari_long_period_variable v JOIN dbo.panstarrs1_best_neighbour b ON b.source_id = 

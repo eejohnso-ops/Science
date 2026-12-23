@@ -1,6 +1,6 @@
 {
  "daemon_pid": 3105922,
- "updated": "2026-12-23T05:06:32Z",
+ "updated": "2026-12-23T05:10:37Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -253,15 +253,16 @@
    "id": "q21-ruler-harvest",
    "title": "full gaia-ps1 ruler slice: 40k+40k COMPLETE 5-band rows (eligibility=contract-satisfiable, kills detectability shortcut)",
    "cmd": "python3 -u scripts/q_gaia_ps1_ruler.py",
-   "state": "running",
+   "state": "queued",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q21-ruler-harvest.log",
-   "pid": 3107998,
-   "started": "2026-12-23T05:06:27Z",
+   "pid": null,
+   "started": null,
    "ended": null,
    "exit": null,
    "log_handle_open": true,
-   "last_line": "retry 0 HTTP Error 400: Bad Request",
-   "updated": "2026-12-23T05:06:32Z"
+   "last_line": "re-queued v2: TOP page-size bug (count not source_id); placeholder rastack/decstack cols dropped from contract",
+   "updated": "2026-12-23T05:08:27Z"
   }
- }
+ },
+ "note": "chain complete"
 }
