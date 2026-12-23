@@ -3882,3 +3882,8 @@ sha256 bbbc8d246e38da046df11ae4fcf586b7b5e7970f08925aa1f98e1d2da33eff1e
 committed herewith while the ruler-scale ladder (q22) is still RUNNING.
 First use at closeout only; ledger: E=8 seeds, F=8 seeds reserved for
 gaia-ps1-1. Probe seed 20261223 remains public (holdout only).
+RULER-SCALE LADDER (q22, split seed 20261223 PUBLIC): 73,040 rows split
+50/50; logistic 0.9828 @0.45 / 0.9091 @0.10; boost60 0.9822 @0.45 /
+0.9054 @0.10. VERDICT: GO (inside band at the 0.10 gate; hand references
+climb with sample size, so the graded bar must be calibrated on the
+GRADED splits per the gaia-lpv-1 lesson, not on probe numbers).
