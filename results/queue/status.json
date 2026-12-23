@@ -1,6 +1,6 @@
 {
  "daemon_pid": 3105922,
- "updated": "2026-12-23T05:05:52Z",
+ "updated": "2026-12-23T05:06:32Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -248,7 +248,20 @@
    "log_handle_open": true,
    "last_line": "wrote /home/eejohnso/Projects/Science/results/xsurvey/xladder.md",
    "updated": "2026-12-23T05:05:32Z"
+  },
+  "q21-ruler-harvest": {
+   "id": "q21-ruler-harvest",
+   "title": "full gaia-ps1 ruler slice: 40k+40k COMPLETE 5-band rows (eligibility=contract-satisfiable, kills detectability shortcut)",
+   "cmd": "python3 -u scripts/q_gaia_ps1_ruler.py",
+   "state": "running",
+   "log": "/home/eejohnso/Projects/Science/results/queue/logs/q21-ruler-harvest.log",
+   "pid": 3107998,
+   "started": "2026-12-23T05:06:27Z",
+   "ended": null,
+   "exit": null,
+   "log_handle_open": true,
+   "last_line": "retry 0 HTTP Error 400: Bad Request",
+   "updated": "2026-12-23T05:06:32Z"
   }
- },
- "note": "chain complete"
+ }
 }

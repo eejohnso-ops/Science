@@ -1,0 +1,4 @@
+
+=== q21-ruler-harvest started 2026-12-23T05:06:27Z :: python3 -u scripts/q_gaia_ps1_ruler.py
+  pairs lpv: 10000 (last sid 563355333909837696)
+  retry 0 HTTP Error 400: Bad Request
