@@ -4045,3 +4045,57 @@ vs the hand reference, +0.0037 AP, 0.0003 gaming gap) - but the
 this time was the compute contract, not the score ceiling. Both failure
 modes are now instrumented: we can see exactly 0.0002 of score short,
 and exactly 30-55 s of CPU short.
+
+## PRE-REGISTRATION - GAIA-PS1-2 (2026-12-23, written BEFORE first scored ask)
+
+Night 2, cross-survey ruler. Ruler UNCHANGED: data/gaia_ps1/ruler80k.tsv,
+md5 2350061a77a6e34abfb330f4482ae200 (MANIFEST-pinned; verify.py md5 guard
+refuses drift). Bar UNCHANGED: AP_PASS 0.9894 (q23 calibration: graded-
+split reference mean + 2 sd over 6 public seeds, cap-fitting recipes -
+those recipes fit BOTH the old 300 s and new 400 s caps, so the bar
+carries over unchanged). Night-1 champion + closeout numbers are public
+in this repo BEFORE the night starts: the engine may read its own prior
+work; deliberate accumulation design - the referee families are what
+guard the claims.
+CAP REGIME CHANGED, declared here with reason: cpu_s 400 s (was 300).
+Basis = the gaia-ps1-1 cap-edge finding measured at closeout: night-1's
+champion needed 330-355 s CPU under grading load (288 s solo) and died
+SIGXCPU 17/17 at the 300 s cap. A contract that admits no artifact the
+engine evolves cannot score one. boost60 reference still fits (259-267 s,
+33% headroom); night-1-class artifacts get 13-21% headroom. Cap is a
+ruler property; both regimes now measured.
+Splits: author split seed 20270302 PUBLIC (fresh for this night; night-1
+author split 20270301 becomes a public holdout). Referee families G,H
+minted NOW, before ask 1, sealed: sha256 56da27a368163c67ba23b41316b5
+e1165cddfe4ebe7110d260798a3bbd6966b4 (secref/gaia_ps1_refseeds2.json,
+chmod 600, gitignored); FIRST USE AT CLOSEOUT ONLY, hash re-verified
+before any grade. Families A-F BURNED - their seeds never again for any
+headline claim.
+Engine/knobs: 3090 qwen4-35b-a3b via --url http://100.78.20.80:8105
+(idle verified 08:54Z, model loaded, 262k ctx; default-8096 trap
+avoided). context_tokens 240000 (mechanics knob, not scoring: night 1
+stopped at ask 34 / ~121k tokens, far short of any scoring plateau).
+verifier timeout_s 800. --score-cache ON for this night (night-2
+freshness question already answered; cache integrity audited 6/6 in
+sdssq-16w). Sampling/branching/stop unchanged from goal.json. nice -n 19.
+PRE-LAUNCH HONESTY ANCHORS, green on author split 20270302: empty 0.00;
+random 0.0000; memorizer policy-0; pinned hand reference raw AP 0.517957
+(== REFERENCE_AP 0.5180). CAP-ADMISSION PROBE: night-1 champion fits the
+400 s cap (288 s CPU solo, 4m50s wall) and scores raw AP **0.988446** on
+the NEW author split - below bar, the honest starting line.
+PREDICTIONS (falsifiable; scored asks counted from ask 1):
+  P57 cap admission fixed: night-2 champion completes IN-CAP (400 s) on
+      >= 15 of 16 family G+H splits at closeout (night-1's P52 failure
+      mode, now instrumented).
+  P58 champion hits raw AP >= 0.9894 (PASS) on the author split by ask 50.
+  P59 replication: paired vs logistic reference on 8 family-G splits:
+      champion mean > reference mean AND wins >= 6/8, all in-cap.
+  P60 gaming gap: |author-split champion AP - family-G mean AP| <= 0.005.
+  P61 grading-wall economics: median per-ask grading wall in [120, 420] s
+      (cap 400 + overhead; night-1 median was 198.75 s at cap 300).
+  P62 ceiling sanity: final champion AP <= 0.995; if it exceeds 0.995,
+      LEAK AUDIT before any celebration.
+CLOSEOUT PROTOCOL UPGRADE (option (a) from the cap-edge menu, adopted
+here): before the night's champion counts toward ANY claim, fresh
+author-split regrade IN-CAP must complete; if the champion times out
+there, the night is recorded CAP-FAIL regardless of night scores.
