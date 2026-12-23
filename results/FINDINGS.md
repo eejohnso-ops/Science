@@ -4244,3 +4244,9 @@ PREDICTIONS (falsifiable; scored asks counted from ask 1):
 CLOSEOUT (unchanged protocol): seal hash verify; author in-cap regrade
 first (cap-admission); families I+J paired vs logistic+boost60; P63-P68
 judged; append-only verdict; I/J burned.
+
+## CORRECTION - GAIA-PS1-3 pre-reg anchor number (2026-12-23, quoted original above)
+"PRE-LAUNCH ANCHORS green on author split 20270303: ... pinned reference
+raw AP 0.517957." Wrong split's number (night-2's value, copied). The
+reference anchor actually measured on 20270303 is raw AP **0.519532**
+(REFERENCE_AP constant 0.5180). Anchor still green; nothing else changes.
