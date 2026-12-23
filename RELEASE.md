@@ -41,8 +41,14 @@ record is `results/FINDINGS.md`.
    author-vs-family gaming gap 0.00028 (program best) - but died SIGXCPU
    17/17 at the 300 s contract cap: the **cap-edge finding** (a night
    score whose in-cap validity is a ~5 s margin of load luck; true
-   artifact demand measured 330-355 s). Night 2 (gaia-ps1-2) pre-registered
-   the same night with a 400 s cap and the fresh-sealed-family protocol.
+   artifact demand measured 330-355 s). Nights 2-3 (same ruler, cap 400 s, fresh sealed families G/H then
+    I/J, one seeded-workspace accumulation attempt) went DOWNWARD -
+    0.985922, then 0.983875 - each ended by an engine repetition
+    pathology (no-artifact storm; identical-replay plateau; the seed
+    itself was overwritten at ask 1). Arc CLOSED for this engine at
+    3/3 bar refusals: honest frontier estimate ~0.989 vs the 0.9894
+    bar, the engine's best artifact the only thing ever measured above
+    the hand reference (+0.0037, paired 16/16).
 4. **Method contributions:** sealed-commitment referee protocol
    (sha256 before ask 1, verified at closeout — survives crash-
    integrity: seeds ungraded iff grading never started); score-cache
