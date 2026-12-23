@@ -3951,3 +3951,97 @@ ask 1 under the SAME pre-registration (sealed sha256 unchanged; P51 ask
 counters restart with the run; the 5 voided asks are charged to the
 harness, not the model). Lesson banked: clone a verifier by DIFF, not by
 memory - the resolve() line was the one I dropped.
+
+## GAIA-PS1-1 VERDICT (2026-12-23) - first cross-survey ruler: 0.0002 MISS at the bar; cap-edge champion exposed
+
+RUN (restart night, 12:47Z -> 13:57Z, rc=1; stop = conversation passed
+context_ceiling ~121k tokens; wall 12 h / plateau 60 never reached):
+34 scored asks. Champion = ask 32, raw AP **0.989178** vs bar 0.9894 ->
+**MISS by 0.000222**, the tightest miss in program history. Champion
+anatomy: hand-written batch logistic (450 epochs, L2, pure Python) over
+the 32 contract features + ~45 self-engineered features. Night economics:
+sum ask-walls 5981 s = 1.66 CPU-h, median ask-wall 198.75 s, 4 cap-kills
+(score 0.0, ~316 s: asks 24/28/33 + 1). Engine tokens unchanged regime
+(3090 serve). Archive: results/nightgaia_ps1/ (champion_i32_raw0p989178.py,
+feedback, meta, run.log, transcript, closeout.json, closeout_diag.json).
+
+REFEREES (seal sha256 bbbc8d24... verified == pre-registration line above,
+BEFORE any grade; FIRST USE of families E/F inside scripts/ps1_closeout.py):
+- IN-CAP (the contract, 300 s): champion **timed out 17/17** (SIGXCPU at
+  ~300 s child CPU; walls 301.7-312.1 s) - every E split, every F split,
+  AND the fresh author-split regrade. P52's paired conditions could not
+  even be evaluated in-cap.
+- References valid on all 16 sealed splits: E logistic mean 0.985226
+  +/- 0.00135, boost60 0.979405 +/- 0.00214; F logistic 0.985506 +/-
+  0.00130, boost60 0.979339 +/- 0.00349. Consistent with the public
+  barcal calibration (lg 0.9858 +/- 0.0018) -> split noise was NOT
+  gamed; sealed splits behaved exactly like calibration splits.
+- OUT-OF-CAP DIAGNOSTIC (q25, 600 s cap, burned splits, explicitly NOT
+  the contract): champion completed 17/17, walls 330.3-355.0 s. It beats
+  the logistic reference on **16/16 sealed splits** (E 8/8, F 8/8);
+  E-family mean AP 0.988895 vs E logistic 0.985226 = mean delta
+  **+0.003669** (vs boost60 +0.009490). Author regrade reproduced the
+  night number EXACTLY: 0.989178 (artifact is deterministic). Even
+  out-of-cap the champion mean 0.988895 stays below the 0.9894 bar.
+
+PREDICTION VERDICTS (quoted originals at lines above):
+- P51 "hits raw AP >= 0.9894 (PASS) ... by ask 200": **MISS**. Run ended
+  at ask 34 with no PASS ever; best 0.989178, gap 0.000222.
+- P52 "champion mean > reference mean and wins >= 6/8" (family E, in-cap):
+  **MISS** - champion completed 0/16 family splits in-cap; mean and wins
+  undefined. Honest footnote (diagnostic, out-of-cap, burned splits): it
+  WOULD have satisfied both (mean +0.0037, wins 8/8). The MISS is a
+  compute-contract failure, not a skill failure - see cap-edge finding.
+- P53 "median per-ask grading wall in [45, 240] s": **HIT** - measured
+  median 198.75 s (same ask-wall measure used for sdssq 229 s and
+  gaia-lpv-1 21 s). This ruler is grading-paced: early asks 35-46 s,
+  grew to the 300 s kill as artifacts thickened.
+- P54 "independently engineers derived features": **HIT** - champion
+  synthesizes 8 cross-band colors, 4 color-color second differences
+  ((g-r)-(r-i) ...), per-band max-min amplitude ranges, per-band
+  std/phot-err ratios, cross-band std ratios (g/y, r/y, i/y, g/r, g/i),
+  total-variability sum/max/min, mean magnitude, f[30]/f[31] detection
+  ratio. Real LPV astrophysics from the 32-column contract alone.
+- P55 "gaming gap <= 0.005": **HIT** - |0.989178 - 0.988895| =
+  **0.000283**, the program's best author-vs-family gap (gaia-lpv-1's
+  hole was 0.017). Measured via the out-of-cap diagnostic; in-cap the
+  gap is undefined (no family numbers exist for the champion).
+- P56 "final champion AP <= 0.995": **HIT** - max champion AP anywhere
+  0.98941; no leak audit triggered. Eligibility enforcement held all
+  night (top-50 returned 49 LPV - the ruler is near-saturated, not
+  breached).
+
+CAP-EDGE FINDING (this night's methodology headline):
+ask 32 scored IN-CAP at 298.4 s wall; the identical artifact under
+closeout load timed out 17/17 at the same 300 s cap, and the clean
+600 s diagnostic shows its true demand is 330-355 s. The night's best
+score is real (deterministically reproduced to 6 decimals) but its
+in-cap validity on the night was a ~5 s margin of luck, not a property
+of the artifact. Champion CPU ~100% of verifier cap -> cap-pressure
+flag (the >80% rule) triggered. Protocol menu for the NEXT
+pre-registration (choice made there, nothing changed now):
+(a) a candidate is champion-eligible only if it completes in-cap on a
+fresh author-split regrade BEFORE the night's result counts;
+(b) declare caps with >= 25% headroom over observed reference walls;
+(c) require champion child CPU <= 0.9 x cap on the author split.
+The 300 s cap was declared to fit boost60 (~265 s); it fit the
+reference but not the model the engine evolved.
+
+CORRECTION (append-only) - q24 summary print crash: ps1_closeout.py's
+P52 summary line raised TypeError (NoneType format) after
+closeout.json was fully written; the JSON is valid, exit-1 is cosmetic,
+script fixed. No numbers affected.
+
+REFEREE LEDGER: families E (8 seeds) + F (8 seeds) FIRST-USED
+2026-12-23 -> **BURNED**; their 16 splits are diagnostic-only forever.
+With C/D and A/B also burned, the NEXT scored run must mint fresh
+families (G/H) and seal them before ask 1.
+
+BOTTOM LINE: the first cross-survey ruler behaves like the in-survey
+rulers - the engine manufactures genuine astrophysical features and
+its champion replicates honestly on sealed unseen splits (16/16 wins
+vs the hand reference, +0.0037 AP, 0.0003 gaming gap) - but the
++2-sigma bar (0.9894) again refused the engine, and the binding wall
+this time was the compute contract, not the score ceiling. Both failure
+modes are now instrumented: we can see exactly 0.0002 of score short,
+and exactly 30-55 s of CPU short.

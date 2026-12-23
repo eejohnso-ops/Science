@@ -1,0 +1,39 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/gaia-ps1-1/goal.json --url http://100.78.20.80:8105
+goal: Write rank.py: rank Gaia LPV-catalog sources by likelihood of being a long-period variable using ONL
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/gaia-ps1-1/checks/verify.py
+   1 fail score 0.9894 reuse 0.9938 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 34.6s
+   2 fail score 0.991 reuse 0.9177 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 37.8s
+   3 fail score 0.9895 reuse 0.9505 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 38.7s
+   4 fail score 0.9882 reuse 0.9629 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 46.0s
+   5 fail score 0.9887 reuse 0.9668 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 40.9s
+   6 fail score 0.9891 reuse 0.9729 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 42.1s
+   7 fail score 0.9891 reuse 0.9799 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 45.3s
+   8 fail score 0.6162 reuse 0.983 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 47.5s
+   9 fail score 0.9891 reuse 0.9834 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 42.8s
+  10 fail score 0.9949 reuse 0.987 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 65.4s
+  11 fail score 0.9949 reuse 0.9883 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 63.3s
+  12 fail score 0.9978 reuse 0.9893 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 98.0s
+  13 fail score 0.9982 reuse 0.989 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 130.9s
+  14 fail score 0.9985 reuse 0.99 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 160.6s
+  15 fail score 0.9986 reuse 0.9908 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 192.2s
+  16 fail score 0.9991 reuse 0.9915 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 250.0s
+  17 fail score 0.0 reuse 0.9921 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 316.3s
+  18 fail score 0.9985 reuse 0.9985 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 137.4s
+  19 fail score 0.9987 reuse 0.9931 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 169.1s
+  20 fail score 0.9989 reuse 0.9935 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 209.7s
+  21 fail score 0.9992 reuse 0.9939 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 234.0s
+  22 fail score 0.9993 reuse 0.9942 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 263.6s
+  23 fail score 0.9994 reuse 0.9945 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 293.7s
+  24 fail score 0.0 reuse 0.9948 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 316.0s
+  25 fail score 0.9993 reuse 0.999 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 232.8s
+  26 fail score 0.9994 reuse 0.9953 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 264.6s
+  27 fail score 0.9995 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 298.1s
+  28 fail score 0.0 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 316.0s
+  29 fail score 0.9993 reuse 0.9992 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 205.3s
+  30 fail score 0.9994 reuse 0.996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 238.2s
+  31 fail score 0.9995 reuse 0.9961 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 266.8s
+  32 fail score 0.9996 reuse 0.9963 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 298.4s
+  33 fail score 0.0 reuse 0.9964 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 316.2s
+  34 fail score 0.9995 reuse 0.9993 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 268.9s
+stop: conversation ~120921 tokens past context_ceiling
+box totals over the run: prompt 1907059 reused 1895166 reuse 0.9938

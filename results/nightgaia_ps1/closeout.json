@@ -1,0 +1,176 @@
+{
+ "seal_sha": "bbbc8d246e38da046df11ae4fcf586b7b5e7970f08925aa1f98e1d2da33eff1e",
+ "wall_total_s": 702,
+ "results": [
+  {
+   "kind": "E",
+   "seed": 21459488,
+   "n_test": 36520,
+   "champ_wall": 301.7,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.986905,
+   "b60": 0.981345
+  },
+  {
+   "kind": "E",
+   "seed": 31664585,
+   "n_test": 36520,
+   "champ_wall": 312.1,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.9855,
+   "b60": 0.979526
+  },
+  {
+   "kind": "E",
+   "seed": 46964040,
+   "n_test": 36520,
+   "champ_wall": 301.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.984426,
+   "b60": 0.98055
+  },
+  {
+   "kind": "E",
+   "seed": 48665270,
+   "n_test": 36520,
+   "champ_wall": 303.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.98606,
+   "b60": 0.975126
+  },
+  {
+   "kind": "E",
+   "seed": 67126753,
+   "n_test": 36520,
+   "champ_wall": 306.9,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.984504,
+   "b60": 0.977004
+  },
+  {
+   "kind": "E",
+   "seed": 72944094,
+   "n_test": 36520,
+   "champ_wall": 308.9,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.98619,
+   "b60": 0.980955
+  },
+  {
+   "kind": "E",
+   "seed": 91468179,
+   "n_test": 36520,
+   "champ_wall": 310.0,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.98232,
+   "b60": 0.981662
+  },
+  {
+   "kind": "E",
+   "seed": 93827904,
+   "n_test": 36520,
+   "champ_wall": 301.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.985903,
+   "b60": 0.97907
+  },
+  {
+   "kind": "F",
+   "seed": 26934738,
+   "n_test": 36520,
+   "champ_wall": 302.7,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.985171,
+   "b60": 0.98232
+  },
+  {
+   "kind": "F",
+   "seed": 36459320,
+   "n_test": 36520,
+   "champ_wall": 301.7,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.987384,
+   "b60": 0.980377
+  },
+  {
+   "kind": "F",
+   "seed": 37521479,
+   "n_test": 36520,
+   "champ_wall": 301.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.986891,
+   "b60": 0.980997
+  },
+  {
+   "kind": "F",
+   "seed": 50355755,
+   "n_test": 36520,
+   "champ_wall": 305.9,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.985311,
+   "b60": 0.982512
+  },
+  {
+   "kind": "F",
+   "seed": 53128721,
+   "n_test": 36520,
+   "champ_wall": 304.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.984248,
+   "b60": 0.98038
+  },
+  {
+   "kind": "F",
+   "seed": 71240882,
+   "n_test": 36520,
+   "champ_wall": 307.9,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.983837,
+   "b60": 0.981254
+  },
+  {
+   "kind": "F",
+   "seed": 80944788,
+   "n_test": 36520,
+   "champ_wall": 311.0,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.986924,
+   "b60": 0.973121
+  },
+  {
+   "kind": "F",
+   "seed": 81136248,
+   "n_test": 36520,
+   "champ_wall": 301.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.984278,
+   "b60": 0.973747
+  },
+  {
+   "kind": "author",
+   "seed": 20270301,
+   "n_test": 36520,
+   "champ_wall": 301.8,
+   "champ": null,
+   "champ_err": "no result from child: CPU time limit reached (SIGXCPU/SIGXFSZ at ~300 s) (stderr='')",
+   "lg": 0.987138,
+   "b60": 0.981429
+  }
+ ]
+}
