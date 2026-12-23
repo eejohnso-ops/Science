@@ -30,7 +30,20 @@ record is `results/FINDINGS.md`.
    probe then showed the ruler's Bayes limit ~0.92–0.93 under the
    54-stat contract: no headroom to mine. Both the PASS and the
    failed headroom hypothesis are in the record, corrected the same day.
-3. **Method contributions:** sealed-commitment referee protocol
+3. **Gaia LPV x PS1 cross-survey ruler (gaia-ps1-1, 2026-12-23):** first
+   cross-survey ruler (Gaia LPV labels x PS1 mean-stack features, MAST
+   vo-tap join). Structural detectability-shortcut kill: eligibility =
+   complete 32-feature contract (PS1 missingness alone predicts LPV at
+   AP 0.93-0.996). Engine champion reached raw AP 0.989178 vs the +2-sigma
+   bar 0.9894 - a 0.000222 miss, program-tightest. At closeout (sealed
+   families E/F, sha256-verified before grading) the champion replicated
+   honestly OUT-OF-CAP - 16/16 wins vs the hand logistic, mean +0.0037,
+   author-vs-family gaming gap 0.00028 (program best) - but died SIGXCPU
+   17/17 at the 300 s contract cap: the **cap-edge finding** (a night
+   score whose in-cap validity is a ~5 s margin of load luck; true
+   artifact demand measured 330-355 s). Night 2 (gaia-ps1-2) pre-registered
+   the same night with a 400 s cap and the fresh-sealed-family protocol.
+4. **Method contributions:** sealed-commitment referee protocol
    (sha256 before ask 1, verified at closeout — survives crash-
    integrity: seeds ungraded iff grading never started); score-cache
    (opt-in memoization, 60.6% of a scored night's verdicts, integrity
@@ -49,7 +62,10 @@ record is `results/FINDINGS.md`.
    never seen.
 3. sdssq champions (`results/night16*/`, `night9*/`) regrade via their
    goal `checks/verify.py` (same pattern; split derives from file md5
-   XOR seed constants).
+   XOR seed constants). The cross-survey champion
+   (`results/nightgaia_ps1/champion_i32_raw0p989178.py`) regrades the
+   same way through `goals/gaia-ps1-1/checks/verify.py` - call
+   `load_split(seed=<your_secret>)` with any seed you invent.
 
 All harness invocations: `~/Projects/loop-kit/persist.py --goal
 goals/<name>/goal.json ... --url <engine>` (engine choice and every
