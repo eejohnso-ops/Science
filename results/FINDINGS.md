@@ -4356,3 +4356,25 @@ real AGN fraction of PS1 detections is <<0.10 anyway, so the 0.10 judge
 is the honest operating point.
 Next rung (pre-committed): eclipsing_binary x PS1 (1.23M join-
 eligible), harvest + same ladder, same rules.
+
+## EB x PS1 LADDER - GRAY ZONE, inspection rules pre-committed (2026-12-23)
+
+q31 harvest: ruler80k_eb.tsv 80000 rows 40k/40k md5
+c22d5575f081215e1b9434c7539ceb60 (MANIFEST-pinned; noneb delivery
+40000/47179). Ladder (same pre-committed rules): logistic 0.7737 /
+boost60 0.9072 at prevalence 0.50; **boost60 0.6167 at prevalence 0.10**
+-> GRAY ZONE 0.60-0.70: "inspect before deciding", not an auto-GO.
+Inspection = q_eb_probe.py (published seeds only; PUBLISHED 20270310-14;
+prevalence-0.10 mix mirrors the ladder; train cap 15k mirrors reference
+recipes). DECISION RULE, committed HERE before the probe runs: EB
+advances to a scored night iff a hand recipe beyond the bare cap-fitting
+reference - boost-300 depth-7, or boost60 on engineered features
+(amplitude ranges, std/err ratios, 5 colors) - reaches AP >= 0.70 at
+prevalence 0.10 on the published seeds (mean over seeds; any seed-level
+dips recorded). Rationale: a scored night is only meaningful if the
+fixed reference recipe leaves real headroom (>= ~0.08) that engine
+engineering (night-1 lesson: it does synthesize exactly these feature
+families) could occupy; if the ceiling of hand methods is ~0.65, the
+ruler is another near-ceiling ruler at low AP and gets NO-GO -> rung 3
+(rrlyrae, 135k) under the same ladder rules; if rung 3 also fails, the
+ruler hunt banks release v1 and rests - the census is not bottomless.
