@@ -4099,3 +4099,95 @@ CLOSEOUT PROTOCOL UPGRADE (option (a) from the cap-edge menu, adopted
 here): before the night's champion counts toward ANY claim, fresh
 author-split regrade IN-CAP must complete; if the champion times out
 there, the night is recorded CAP-FAIL regardless of night scores.
+
+## GAIA-PS1-2 VERDICT (2026-12-23) - failed night, mechanics storm exposed; FIRST fully in-cap replication on the cross-survey ruler
+
+RUN (08:44Z -> 15:13Z, rc=1; stop = context_ceiling 240k as pre-registered;
+59 scored asks): best = ask 56, raw AP **0.985922** (< bar 0.9894; no PASS
+ever). The night FAILED its own scientific bar twice over: it did not even
+match the night-1 champion, which scored 0.988446 on THIS author split in
+the pre-flight probe. The loop starts from an empty workspace - the
+pre-reg line "the engine may read its own prior work" was WRONG (the loop
+sees only its goal workspace, not the repo); night 2 restarted from zero
+on a fresh split and ended up 0.0025 below where night 1 had already
+arrived.
+
+SCORE-NONE STORM (mechanics headline): asks 6-55 = 50 consecutive asks
+(~14 s each) where the engine returned NO parseable artifact - verifier
+never ran, verdicts never entered the score cache (8 fresh / 1 memo all
+night). Prompt-cache reuse 0.9998: a degenerate loop, re-serving nearly
+the same conversation and re-collecting refusals. The branch config
+(reseed_after 2, nudge_after 2) never fired - it reacts to SCORED
+failures, and None-streaks are invisible to it. Night-3 mechanics menu
+(pre-register the choice): count parse-failures as branch/nudge events;
+context ceiling LOWER, not higher (240k made the mega-conversation;
+night 1 at 120k had zero None asks); optionally SEED the workspace with
+a prior-night champion (legitimate accumulation - it is program-published
+work - but it changes the starting line and must be pre-registered).
+
+REFEREES (seal sha256 56da27a3... verified == pre-registration BEFORE any
+grade; FIRST USE of families G/H; author regrade FIRST per cap-admission
+option (a) - CLOSED, and it passed):
+- CAP-ADMISSION: champion completed IN-CAP on **17/17** splits (walls
+  56.3-59.2 s at the 400 s cap - 7x headroom). The night-1 P52 failure
+  mode is fully instrumented and fixed. Author regrade reproduced the
+  night number EXACTLY: 0.985922 (determinism holds both nights).
+- Family G (8 splits): champion mean 0.986396 vs logistic mean 0.985093:
+  **8/8 wins**, mean d_lg +0.001303 (vs boost60 +0.006939).
+- Family H (8 splits, confirmation): champion mean 0.986224, 7/8 wins vs
+  logistic.
+- Split-noise note: on the AUTHOR split the 15k logistic reference scored
+  0.970589 - a full 0.014 below its family-split means. Reference recipes
+  have heavier split-to-split variance than the 6-seed barcal sd (0.0018)
+  suggested; the bar stays valid (mean + 2sd was calibrated generously)
+  but single-split reference deltas need the paired-split framing, always.
+
+PREDICTION VERDICTS (quoted originals at lines above):
+- P57 "champion completes IN-CAP (400 s) on >= 15 of 16 family splits":
+  **HIT** - 16/16 (+ author 17/17). Cap-edge fixed by declaring the cap
+  from measured artifact demand.
+- P58 "raw AP >= 0.9894 (PASS) by ask 50": **MISS** - no PASS all night;
+  best 0.985922.
+- P59 "champion mean > reference mean AND wins >= 6/8" (family G): **HIT**
+  - 8/8 wins, mean +0.001303. FIRST fully in-cap replication claim on this
+  ruler; the win margin is thin (+0.0013) but unanimous and paired.
+- P60 "gaming gap <= 0.005": **HIT** - |0.985922 - 0.986396| = 0.000474.
+- P61 "median per-ask grading wall in [120, 420] s": **MISS** - median
+  ask-wall 14.2 s (scored-ask median ~40 s). The assumption was backwards:
+  at cap 400 the engine went LIGHTER not heavier (champion ~57 s CPU),
+  because the None-storm asked nothing of the grader. Caps shape the
+  ceiling of artifact cost, not its floor.
+- P62 "final champion AP <= 0.995": **HIT** - max 0.986985.
+
+CROSS-NIGHT READ (ruler so far): two attempts, opposite failure modes.
+Night 1: heavy artifact (330-355 s demand), higher raw score (family-mean
+0.988895 out-of-cap, +0.0037 vs logistic), cap-invalid. Night 2: light
+artifact (57 s), fully in-cap and replicated (0.986396, +0.0013), lower
+score. The 0.9894 bar has now refused the engine from both directions;
+the honest program position is that a cap-valid claim sits near 0.986-
+0.989 and the last +0.0005..0.003 above the logistic reference is real
+but thin. Any night-3 claim must clear the bar with the artifact's true
+CPU demand INSIDE the cap - the two nights' artifacts now bracket the
+feasible zone (57-355 s demand, bar still +0.0005 above the best seen).
+
+CORRECTION (append-only) - completion watcher failure: the ps1-2 night
+watcher used require("fs") inside an automation Code action; Code Mode
+has no fs, so it errored every cycle and never fired (the night sat
+closed-out-less for ~70 min until the user noticed). Watchers must poll
+the workq/dashboard HTTP (/api/runs) - the pattern that worked for
+q24-q26. Logged as a harness bug, not a protocol failure: the run itself
+had the run.done marker all along.
+
+REFEREE LEDGER: families G (8 seeds) + H (8 seeds) FIRST-USED 2026-12-23
+-> **BURNED**. Families A-H are now ALL burned; any next scored run must
+mint I/J fresh (and any new ruler decision goes through the feature-
+sufficiency ladder first, as always).
+
+BOTTOM LINE: GAIA-PS1-2 is the program's least productive scored night -
+9 real verdicts, a 50-ask degenerate loop, and a final artifact 0.0025
+BELOW the previous night's champion on the same split - yet it produced
+the ruler's first cap-valid, sealed-family, 15/16-win replication and
+converted the cap-edge finding into a fixed protocol (declare caps from
+measured demand, regrade the author split in-cap before any claim). The
+mechanics lesson is bigger than the science lesson this time: prompt-cache
+reuse 0.9998 is not efficiency, it is the loop talking to itself.

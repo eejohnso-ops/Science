@@ -1,0 +1,8 @@
+raw AP=0.985922  pass bar=0.9894  prevalence floor=0.4514  reference=0.5180
+single stat AP: g:^ 0.349  g:v 0.710  g:std^ 0.359  g:stdv 0.581  y:^ 0.776  y:v 0.303  y:std^ 0.543  y:stdv 0.360  i:std^ 0.483  i:stdv 0.409
+top-50 returned: 50 LPV / 0 not-LPV
+profiles [g_mean g_std y_mean y_std i_std]:
+  your first 10 correct: [   21.061     0.368    12.383     0.420     0.514]
+  LPV mean:     [   19.761     0.114    14.399     0.047     0.054]
+  not-LPV mean: [   18.420     0.073    17.085     0.090     0.061]
+SCORE: 0.9935
