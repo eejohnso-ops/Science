@@ -1,0 +1,72 @@
+argv: /home/eejohnso/Projects/loop-kit/persist.py --goal goals/gaia-ps1-3/goal.json --url http://100.78.20.80:8105 --score-cache
+score cache: 0 verdicts loaded (score_cache.json)
+goal: Write rank.py: rank Gaia LPV-catalog sources by likelihood of being a long-period variable using ONL
+target rank.py  verifier python3 /home/eejohnso/Projects/Science/goals/gaia-ps1-3/checks/verify.py
+   1 fail score 0.9886 reuse 0.9938 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 34.3s
+   2 fail score 0.0 reuse 0.9177 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 421.6s
+   3 fail score 0.9897 reuse 0.99 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 35.7s
+   4 fail score 0.9897 reuse 0.967 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 37.4s
+   5 fail score 0.9896 reuse 0.974 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 40.7s
+   6 fail score 0.9896 reuse 0.9789 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 42.0s
+   7 fail score 0.9896 reuse 0.9823 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 40.1s
+   8 fail score 0.9896 reuse 0.9842 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+   9 fail score 0.9896 reuse 0.9857 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.0s
+  10 fail score 0.9896 reuse 0.987 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.0s
+  11 fail score 0.9896 reuse 0.988 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.0s
+  12 fail score 0.9896 reuse 0.9889 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.0s
+  13 fail score 0.9896 reuse 0.9897 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  14 fail score 0.9896 reuse 0.9904 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  15 fail score 0.9896 reuse 0.991 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  16 fail score 0.9896 reuse 0.9915 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  17 fail score 0.9896 reuse 0.992 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  18 fail score 0.9896 reuse 0.9924 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.1s
+  19 fail score 0.9896 reuse 0.9928 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.2s
+  20 fail score 0.9896 reuse 0.9931 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.2s
+  21 fail score 0.9896 reuse 0.9934 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  22 fail score 0.9896 reuse 0.9937 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.3s
+  23 fail score 0.9896 reuse 0.994 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.7s
+  24 fail score 0.9896 reuse 0.9942 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.7s
+  25 fail score 0.9896 reuse 0.9945 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.3s
+  26 fail score 0.9896 reuse 0.9947 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.8s
+  27 fail score 0.9896 reuse 0.9949 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.4s
+  28 fail score 0.9896 reuse 0.995 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.4s
+  29 fail score 0.9896 reuse 0.9952 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s
+  30 fail score 0.9896 reuse 0.9954 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.8s
+  31 fail score 0.9896 reuse 0.9955 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.4s
+  32 fail score 0.9896 reuse 0.9956 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s
+  33 fail score 0.9896 reuse 0.9958 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s
+  34 fail score 0.9896 reuse 0.9959 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.5s
+  35 fail score 0.9896 reuse 0.996 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s
+  36 fail score 0.9896 reuse 0.9961 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.9s
+  37 fail score 0.9896 reuse 0.9962 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 7.5s
+  38 fail score 0.9896 reuse 0.9963 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.0s
+  39 fail score 0.9896 reuse 0.9964 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.0s
+  40 fail score 0.9896 reuse 0.9965 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.0s
+  41 fail score 0.9896 reuse 0.9966 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.0s
+  42 fail score 0.9896 reuse 0.9967 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  43 fail score 0.9896 reuse 0.9968 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  44 fail score 0.9896 reuse 0.9968 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  45 fail score 0.9896 reuse 0.9969 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  46 fail score 0.9896 reuse 0.997 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  47 fail score 0.9896 reuse 0.997 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  48 fail score 0.9896 reuse 0.9971 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.1s
+  49 fail score 0.9896 reuse 0.9972 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  50 fail score 0.9896 reuse 0.9972 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  51 fail score 0.9896 reuse 0.9973 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  52 fail score 0.9896 reuse 0.9973 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  53 fail score 0.9896 reuse 0.9974 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  54 fail score 0.9896 reuse 0.9974 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.2s
+  55 fail score 0.9896 reuse 0.9975 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.3s
+  56 fail score 0.9896 reuse 0.9975 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.3s
+  57 fail score 0.9896 reuse 0.9976 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.3s
+  58 fail score 0.9896 reuse 0.9976 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.3s
+  59 fail score 0.9896 reuse 0.9976 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.3s
+  60 fail score 0.9896 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.4s
+  61 fail score 0.9896 reuse 0.9977 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.4s
+  62 fail score 0.9896 reuse 0.9978 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.4s
+  63 fail score 0.9896 reuse 0.9978 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.4s
+  64 fail score 0.9896 reuse 0.9978 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.5s
+  65 fail score 0.9896 reuse 0.9979 cache {'parked': 0, 'restored': 0, 'spilled': 0} in 8.5s
+stop: score stuck at 0.9896 for 60 iterations
+box totals over the run: prompt 5616358 reused 5593401 reuse 0.9959
+score cache: 7 fresh / 58 memo (verdicts file score_cache.json)

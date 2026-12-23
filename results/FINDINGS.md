@@ -4250,3 +4250,85 @@ judged; append-only verdict; I/J burned.
 raw AP 0.517957." Wrong split's number (night-2's value, copied). The
 reference anchor actually measured on 20270303 is raw AP **0.519532**
 (REFERENCE_AP constant 0.5180). Anchor still green; nothing else changes.
+
+## GAIA-PS1-3 VERDICT (2026-12-23) - accumulation design FAILED; engine cannot rebuild its own best work; three-night arc converges DOWNWARD
+
+RUN (16:38Z -> 16:56Z, rc=1; 65 asks in 18 MINUTES; stop = plateau_after
+60): only 4 real verdicts; asks 5-65 = 61 IDENTICAL cache-replayed
+verdicts (score 0.9896 normalized, ~7 s each). Best = ask 3, raw AP
+**0.983875**. The None-watchdog never fired (P63 formally HIT) because
+the pathology had MODE-SHIFTED: night 2's degenerate loop answered with
+nothing, night 3's re-sent the same artifact - the plateau stop caught it.
+
+SEEDED-WORKSPACE FAILURE (the night's design headline, correction to the
+pre-reg's premise): the workspace was seeded with the night-1 champion
+(probed at 0.989367 on this split - the night "starting at the gate"),
+but persist's ask 1 REPLACES rank.py with the engine's first reply. The
+engine immediately wrote worse code (0.9886 normalized raw ~0.9836) and
+never recovered; ask 2 died at the 400 s cap (score 0.0), ask 3 produced
+the eventual champion (0.983875). Workspace seeding INFORMS the
+conversation (the model saw the seed) but does not PRESERVE the artifact.
+Accumulation needs harness-side preservation (pinned file the loop must
+beat, not merely imitate) - a loop-kit behavior, and loop-kit is pinned.
+Recorded as a design error, not a run failure: the experiment measured
+exactly what it cost - 0.0055 raw AP.
+
+REFEREES (seal bc6311d5... verified == pre-registration BEFORE grading;
+FIRST USE of I/J; author in-cap regrade FIRST - CLOSED and PASSED):
+- Cap-admission: 17/17 in-cap, walls 29.2-31.9 s (light artifact).
+- Family I: champion mean 0.983985, **1/8 wins vs logistic** (median
+  pair-delta -0.0010). Family J: mean 0.984128, 2/8 wins (median
+  -0.0013). The night-3 champion is BELOW the hand logistic on ~13/16
+  honest splits. P66's "wins >= 6/8": **MISS** decisively.
+- New referee lesson: the fixed-recipe 15k logistic COLLAPSED on 2 of 32
+  family splits graded across this arc (0.6166, 0.9551) - unlucky
+  subsamples break its fixed hyperparameters. Mean deltas including those
+  splits are garbage (I mean d_lg +0.0446 is an artifact of 0.6166);
+  closeout summaries must report MEDIAN pair-deltas and raw win counts,
+  and bar calibration (6 public seeds, all sane) should add a reference-
+  sanity check (reference AP < 0.9 on any calibration split => recipe
+  unstable at that cap, recalibrate). Night-2's +0.0013/8-of-8 claim
+  stays valid (no collapse among its 8 G-splits).
+- Gaming gap: |0.983875 - 0.983985| = 0.000109 - technically P67 HIT,
+  vacuously so: the gap is small because the champion is UNIFORMLY
+  mediocre (all 17 splits within [0.9835, 0.9849]), not because the
+  author split was honest-and-fair. Numbers that pass for the wrong
+  reason still get the annotation.
+
+PREDICTION VERDICTS:
+  P63 storm containment (watchdog never fires): **HIT** - but the
+      pathology moved (identical-replay, not None); plateau_after 60 is
+      the backstop that actually worked.
+  P64 PASS by ask 60: **MISS** - max raw 0.983875; the night never even
+      matched its own seeded starting line (0.989367).
+  P65 in-cap completion >= 15/16: **HIT** - 16/16 (29-32 s).
+  P66 family-I replication (mean > ref, wins >= 6/8): **MISS** - 1/8
+      wins, median delta -0.0010.
+  P67 gaming gap <= 0.005: **HIT (vacuous)** - 0.000109, see annotation.
+  P68 ceiling <= 0.995: **HIT** - max 0.984902.
+
+THE THREE-NIGHT ARC (this engine, this ruler - short nights were the
+theme): 34 asks/1.2 h (ceiling stop), 59/6.5 h (None-storm), 65/18 min
+(replay-storm). Best raw per night: 0.989178 -> 0.985922 -> 0.983875 -
+MONOTONIC DOWNWARD, including the night that started from the best
+artifact as a gift. Engine-side repetition collapse, not data or bar
+design, is the binding constraint; score-cache made the degenerate tails
+nearly free (night 3 burned minutes of real compute - the loss is
+signal, not cpu). Bar 0.9894 refused 3/3 from three directions (heavy
+cap-edge artifact, light rebuild, seeded regression).
+
+RULER DISPOSITION: **gaia-ps1 arc CLOSED for this engine.** The
+engineering result stands: hand logistic on the full contract sits
+~0.985 (barcal + 30 sealed splits); the only engine artifact ever shown
+ABOVE it is night-1's, +0.0037 (out-of-cap, 16/16 paired wins) but
+0.0002 UNDER the pre-registered bar. That is an honest frontier
+estimate, not a failure of the bar. Continuing would require changing
+the engine or its sampling (a legitimate pre-registered variable we have
+never touched: temperature 1.0 throughout) on a ruler whose remaining
+headroom we now estimate at <= 0.004 - poor value against a fresh ruler
+rungs on the feasibility ladder. Next scored run mints fresh families
+(K/L; A-J all burned).
+
+REFEREE LEDGER: I (8) + J (8) FIRST-USED 2026-12-23 -> **BURNED**;
+families A-J ALL burned. 32 family splits + 3 public author splits + 6
+calibration splits now graded on ruler80k.tsv.
