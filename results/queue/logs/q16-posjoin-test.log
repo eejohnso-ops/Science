@@ -1,3 +1,14 @@
 
 === q16-posjoin-test started 2026-12-23T03:49:24Z :: python3 -u scripts/q_posjoin_test.py
 job: https://gea.esac.esa.int/tap-server/tap/async/d8ad30ce-fe83-11f1-b5bd-bc97e148b76b-O
+state: ERROR
+<?xml version="1.0" encoding="UTF-8"?>
+<uws:job version="1.0"  xmlns:uws="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:esatapplus="http://esa.int/xml/EsaTapPlus" xsi:schemaLocation="http://www.ivoa.net/xml/UWS/v1.0 http://www.ivoa.net/xml/UWS/v1.0 http://esa.int/x
+job ERROR
+
+=== q16-posjoin-test started 2026-12-23T04:00:46Z :: python3 -u scripts/q_posjoin_test.py
+job: https://gea.esac.esa.int/tap-server/tap/async/6ee50d21-fe85-11f1-b5bd-bc97e148b76b-O
+state: ERROR
+<?xml version="1.0" encoding="UTF-8"?>
+<uws:job version="1.0"  xmlns:uws="http://www.ivoa.net/xml/UWS/v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:esatapplus="http://esa.int/xml/EsaTapPlus" xsi:schemaLocation="http://www.ivoa.net/xml/UWS/v1.0 http://www.ivoa.net/xml/UWS/v1.0 http://esa.int/x
+job ERROR

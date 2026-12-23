@@ -1,6 +1,6 @@
 {
- "daemon_pid": 3066643,
- "updated": "2026-12-23T03:49:39Z",
+ "daemon_pid": 3072700,
+ "updated": "2026-12-23T04:04:06Z",
  "items": {
   "q1-error-anatomy": {
    "id": "q1-error-anatomy",
@@ -211,15 +211,16 @@
    "id": "q16-posjoin-test",
    "title": "restricted positional join LPV x SDSS13 COUNT (last untested door on this mirror)",
    "cmd": "python3 -u scripts/q_posjoin_test.py",
-   "state": "running",
+   "state": "failed",
    "log": "/home/eejohnso/Projects/Science/results/queue/logs/q16-posjoin-test.log",
-   "pid": 3066671,
-   "started": "2026-12-23T03:49:24Z",
-   "ended": null,
-   "exit": null,
+   "pid": 3072728,
+   "started": "2026-12-23T04:00:46Z",
+   "ended": "2026-12-23T04:01:11Z",
+   "exit": 1,
    "log_handle_open": true,
-   "last_line": "job: https://gea.esac.esa.int/tap-server/tap/async/d8ad30ce-fe83-11f1-b5bd-bc97e148b76b-O",
-   "updated": "2026-12-23T03:49:39Z"
+   "last_line": "job ERROR",
+   "updated": "2026-12-23T04:01:06Z"
   }
- }
+ },
+ "note": "chain complete"
 }

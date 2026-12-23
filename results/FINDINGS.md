@@ -3787,3 +3787,15 @@ Probed on the proven ESAC TAP (zero scored asks):
 - If the positional door fails: this mirror offers only the thin
   LAMOST-RV pairing; decision then = look beyond ESAC (MAST/ZTF, VizieR)
   or bank release v1 as the arc's capstone and run no more Gaia nights.
+
+## ESAC MIRROR: POSITIONAL DOOR CLOSED (appended 2026-12-23, q16 v1/v2)
+q16 v1 failed for a real data reason (LPV table has NO ra/dec - key+flags
+only; fixed to route positions via gaia_source). q16 v2 (three-table
+COUNT join) got server ERROR at the CONTAINS clause (Position 249) -
+query-shape rejection at the anonymous tier, message truncated by the
+service. Client-side alternative is arithmetic-dead: any box large
+enough for >=20k LPVs puts >4M SDSS rows behind the 50k anonymous cap.
+VERDICT: NO-GO for cross-survey rulers on ESAC anonymous TAP. Usable
+content here = single-instrument families (all gated) + the thin
+LAMOST-RV pairing. Ruler search moves on or the arc banks release v1;
+this closure cost: 2 queue items, zero scored asks, zero families.

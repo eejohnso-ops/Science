@@ -23,9 +23,12 @@ import q_gaia_slice
 
 ADQL_COUNT = (
     "SELECT COUNT(*) AS n FROM gaiadr3.vari_long_period_variable v "
+    "JOIN gaiadr3.gaia_source g ON g.source_id = v.source_id "
     "JOIN external.sdssdr13_photoprimary e "
-    "ON 1=CONTAINS(POINT('ICRS', v.ra, v.dec), POINT('ICRS', e.ra, e.dec)) "
-    "WHERE v.ra BETWEEN 20 AND 60 AND v.dec BETWEEN -20 AND 0"
+    "ON 1=CONTAINS(POINT('ICRS', g.ra, g.dec), POINT('ICRS', e.ra, e.dec)) "
+    "WHERE g.ra BETWEEN 20 AND 60 AND g.dec BETWEEN -20 AND 0"
+    # v1 failed: the LPV table has NO ra/dec (key+flags only); positions must
+    # come from gaia_source. (2026-12-23 fix)
 )
 OUT = pathlib.Path(__file__).resolve().parent.parent / "results" / "xsurvey"
 
