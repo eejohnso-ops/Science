@@ -4401,3 +4401,29 @@ a FRESH pre-registration for EB with explicitly-pairwise-qualified
 recipes is a clean new commitment - not a reinterpretation of this one.
 Rung 3 proceeds as pre-committed: rrlyrae x PS1 (135k joined), same
 harvest route, same ladder rules.
+
+## ENGINE DISCONTINUITY - Strata upgrade (logged 2026-12-25T03:22Z)
+
+User upgraded the Strata serving stack on the 3090 box: the NEW build's
+temperature-0 answers DIFFER from 0.2.33. Standing consequence:
+- ALL scored nights ever run (sdssq-1..16w, gaia-lpv-1, gaia-ps1-1/2/3)
+  ran on the PRE-upgrade build (0.2.33-era). All future nights run on
+  the new build. No experiment crosses the boundary: every prior night
+  is closed + closed-out, so nothing mixes versions mid-experiment.
+- Any future pre-registration must declare the engine FINGERPRINT
+  (build/version string, quantization, sampling params) before ask 1;
+  cross-night comparisons of ENGINE behavior (degeneration modes,
+  temperature-1.0 repetition) are invalid across the boundary and get
+  re-measured, not assumed.
+- Endpoint status as of this log: 100.78.20.80 reachable (ping 0.06 ms)
+  but NO serving instance answering on 8096/8100-8110 - the new engine
+  is not up yet (or moved). Not started from here: it is user-run
+  strata infrastructure. CPU-only rungs proceed meanwhile.
+WATCHER HYGIENE (minor miss, no harm): q32's probe finished ~20:30Z but
+its completion watcher had expired (4 h expiry vs ~2.6 h ETA + queue
+wait... actually the probe ran ~2.4h, watcher expired 22:08Z having
+polled while state was still running - the done-state fire window was
+missed because expiry came before the LAST poll interval boundary).
+Cost: the NO-GO verdict sat unprocessed ~9 h; user noticed the gap.
+New rule: watcher expiry >= 2x ETA, and any automation that fires
+'expired' without seeing terminal state gets flagged in its own log.
