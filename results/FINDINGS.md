@@ -4427,3 +4427,35 @@ missed because expiry came before the LAST poll interval boundary).
 Cost: the NO-GO verdict sat unprocessed ~9 h; user noticed the gap.
 New rule: watcher expiry >= 2x ETA, and any automation that fires
 'expired' without seeing terminal state gets flagged in its own log.
+
+## RRLYR x PS1 LADDER (rung 3) - GRAY ZONE; pairwise-qualified probe rule pre-committed (2026-12-25)
+
+q33 harvest: ruler80k_rrl.tsv 80000 rows 40k/40k md5
+850b1118ea16ff901256b4a73cf4db99 (nonrrl delivery 40000/46504). Ladder
+(same standing rules): logistic 0.8419 / boost60 0.9260 at prevalence
+0.50; **boost60 0.6464 at prevalence 0.10** -> gray zone again. The
+saturation prediction for RRLyr FAILED at 0.10 prevalence (0.926 at
+0.50 was the amplitude signal; diluted to operating prevalence the
+label is genuinely hard - non-variable contaminants dominate).
+Pattern banked: EB 0.6167 and RRLyr 0.6464 both land 0.60-0.70 at the
+judge point; PS1 stacks at 0.10 prevalence sit in a consistent hard-but-
+learnable band for Gaia-variability labels.
+INSPECTION (q_rrl_probe.py; published seeds 20270310-14; prevalence-0.10
+mix; train cap 15k). RULE, pre-committed HERE before the probe runs,
+pairwise-qualified per the EB ambiguity lesson - four named cells:
+  A1 = boost60 depth-5 on BARE 32 features
+  A2 = boost60 depth-5 on ENGINEERED features (ranges, std/err ratios, colors)
+  B1 = boost300 depth-7 on BARE 32 features
+  B2 = boost300 depth-7 on ENGINEERED features
+RRLyr advances to a scored-night candidate iff **B1 or B2** (seed-mean
+AP at prevalence 0.10) reaches >= 0.70. All four cell means reported
+either way. If BOTH RRLyr and EB clear their rules (EB's clean-number
+B2-equivalent was 0.7462; a fresh EB pre-reg remains a separate future
+commitment, not a reinterpretation), the night-ruler choice is made AT
+THAT PRE-REGISTRATION on stated criteria (join-eligible size, saturation
+risk, expected headroom) - recorded here as the commitment point so the
+choice cannot be cherry-picked after per-cell numbers are seen.
+Engine dependency: any scored night now ALSO requires the upgraded 3090
+engine UP and its FINGERPRINT declared in pre-reg (0.2.33-era results
+never mixed). Endpoint down as of this log; user will start it on
+demand.
