@@ -4378,3 +4378,26 @@ families) could occupy; if the ceiling of hand methods is ~0.65, the
 ruler is another near-ceiling ruler at low AP and gets NO-GO -> rung 3
 (rrlyrae, 135k) under the same ladder rules; if rung 3 also fails, the
 ruler hunt banks release v1 and rests - the census is not bottomless.
+
+## EB gray-zone probe - STRICT VERDICT NO-GO (2026-12-24; probe ran 2026-12-23, processed late)
+
+q32 probe (results/xsurvey/eb_probe.md), published seeds 20270310-14,
+prevalence-0.10 mix, means over seeds:
+  bare-32 features: boost60 0.6083 | boost300d7 0.6890
+  engineered    : boost60 0.6487 | boost300d7 0.7462
+Pre-committed rule (EB block): advance iff "boosted-300 depth-7, or
+boost60 on engineered features" reaches >= 0.70. The two NAMED recipes
+miss: 0.6890 (by 0.011) and 0.6487. The un-named COMBINATION
+(engineered + 300d7) clears at 0.7462 on 4/5 seeds - and the rule text
+is ambiguous about whether 300d7 was pinned to bare features (the probe
+docstring's "(c) boost60 on engineered features" contrast implies yes).
+DISCIPLINE CALL: judged as written = NO-GO; ambiguity recorded, not
+exploited. What the probe honestly established is kept on the record:
+EB x PS1 has LARGE headroom over the cap-fitting reference (0.61 ->
+0.75 via engineering + ladder size) - a scored night there would be an
+easy-PASS ruler, unlike every closed ruler so far. If the program ever
+wants that kind of night (measurement of climb, not frontier-pushing),
+a FRESH pre-registration for EB with explicitly-pairwise-qualified
+recipes is a clean new commitment - not a reinterpretation of this one.
+Rung 3 proceeds as pre-committed: rrlyrae x PS1 (135k joined), same
+harvest route, same ladder rules.
